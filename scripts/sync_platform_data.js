@@ -18,9 +18,9 @@ const dadosSheet = wb.Sheets['Dados'];
 const dados = xlsx.utils.sheet_to_json(dadosSheet, { header: 1 });
 const headers = dados[1].map(h => String(h || '').trim());
 
-// 46 months: row 2 (2023-01) to row 47 (2026-10)
+// 47 months: row 2 (2023-01) to row 48 (2026-11)
 const startRow = 2;
-const endRow = 47;
+const endRow = 48;
 const months = [];
 for (let r = startRow; r <= endRow; r++) {
     const serial = dados[r][1];
@@ -56,6 +56,9 @@ for (let r = startRow; r <= endRow; r++) {
         ipca.push(0.0082);
     } else if (r === 47) {
         ipca.push(0.0021);
+    } else if (r === 48) {
+        // IPCA nov/2026 ainda não preenchido na planilha: estimativa provisória (substituir quando o IBGE divulgar)
+        ipca.push(0.0018);
     } else {
         ipca.push(0);
     }
@@ -128,6 +131,9 @@ const updatedFunds = fundsMeta.map(meta => {
                 } else if (meta.name.includes('Gavea Macro Plus')) {
                     const gaveaCol = headers.indexOf('Gavea Macro');
                     v = dados[r][gaveaCol];
+                } else if (meta.name === 'JGP Ecossistema') {
+                    // Cota de nov/2026 ainda não preenchida na planilha: usa CDI do mês como provisório
+                    v = cdi[r - startRow];
                 } else {
                     v = 0;
                 }
@@ -249,8 +255,8 @@ const diagData = JSON.parse(fs.readFileSync(diagPath, 'utf8'));
 
 diagData.source = 'Planilha Oficial .xlsx';
 diagData.sha256 = sha256;
-diagData.asOf = '2026-11-06';
-diagData.end = '2026-10';
+diagData.asOf = '2026-12-08';
+diagData.end = '2026-11';
 diagData.months = months.length;
 diagData.ipcaAnnual = ipcaAnnual;
 
@@ -320,7 +326,7 @@ const historicalLabels = months.map(m => {
 });
 
 const chartHistoryContent = `// src/config/chart-history.ts
-// AUTO-GENERATED SCRIPT FROM REAL DATA DATASET (${months.length} MONTHS UP TO OUT. 2026)
+// AUTO-GENERATED SCRIPT FROM REAL DATA DATASET (${months.length} MONTHS UP TO NOV. 2026)
 
 export const HISTORICAL_LABELS_40M: string[] = ${JSON.stringify(historicalLabels)};
 

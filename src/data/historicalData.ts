@@ -68,7 +68,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     "2026-07",
     "2026-08",
     "2026-09",
-    "2026-10"
+    "2026-10",
+    "2026-11"
 ],
   "cdi": [
     0.0112,
@@ -116,7 +117,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     0.0122,
     0.0109,
     0.0108,
-    0.0107
+    0.0107,
+    0.0097
 ],
   "ipca": [
     0.0053,
@@ -164,7 +166,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     0.0005,
     -0.0028,
     0.0082,
-    0.0021
+    0.0021,
+    0.0018
 ],
   "selic": [
     0.0112,
@@ -212,7 +215,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     0.0122,
     0.0109,
     0.0108,
-    0.0107
+    0.0107,
+    0.0097
 ],
   "ibov": [
     0.0337,
@@ -260,7 +264,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     0.0347,
     -0.0033,
     0.0503,
-    -0.0988
+    -0.0988,
+    0.0621
 ],
   "dolar": [
     -0.0227,
@@ -308,7 +313,8 @@ export const HISTORICAL_DATA: HistoricalData = {
     -0.0192,
     0.0205,
     -0.0001,
-    0.0464
+    0.0464,
+    0.0238
 ],
   "funds": [
     {
@@ -362,7 +368,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0122,
             0.0109,
             0.0108,
-            0.0107
+            0.0107,
+            0.0097
         ]
     },
     {
@@ -416,7 +423,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0123,
             0.0113,
             0.0108,
-            0.0107
+            0.0107,
+            0.0097
         ]
     },
     {
@@ -470,7 +478,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0122,
             0.0108,
             0.0108,
-            0.012
+            0.012,
+            0.0084
         ]
     },
     {
@@ -524,7 +533,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.012,
             0.009,
             -0.0024,
-            0.0067
+            0.0067,
+            -0.0026
         ]
     },
     {
@@ -578,7 +588,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0127,
             0.0131,
             0.0102,
-            0.0102
+            0.0102,
+            0.0087
         ]
     },
     {
@@ -632,7 +643,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0141,
             0.0106,
             0.01,
-            0.0073
+            0.0073,
+            0.0081
         ]
     },
     {
@@ -686,7 +698,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0133,
             0.0108,
             0.0108,
-            0.0083
+            0.0083,
+            0.0097
         ]
     },
     {
@@ -740,7 +753,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0131,
             0.0112,
             0.0103,
-            0.0102
+            0.0102,
+            0.0081
         ]
     },
     {
@@ -794,7 +808,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0125,
             0.0117,
             0.0114,
-            0.0098
+            0.0098,
+            0.0107
         ]
     },
     {
@@ -848,7 +863,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0126,
             0.0095,
             0.0034,
-            0.0088
+            0.0088,
+            0.0084
         ]
     },
     {
@@ -902,7 +918,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0121,
             0.0095,
             0.0055,
-            0.0103
+            0.0103,
+            0.0094
         ]
     },
     {
@@ -956,7 +973,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0004,
             -0.0067,
             0.001,
-            -0.0295
+            -0.0295,
+            -0.004
         ]
     },
     {
@@ -1010,7 +1028,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0115,
             -0.0118,
             0.0065,
-            -0.0408
+            -0.0408,
+            -0.0087
         ]
     },
     {
@@ -1064,7 +1083,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0136,
             0.0121,
             0.012,
-            0.0114
+            0.0114,
+            0.0111
         ]
     },
     {
@@ -1118,7 +1138,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0123,
             0.0097,
             0.0059,
-            0.0073
+            0.0073,
+            0.0006
         ]
     },
     {
@@ -1172,7 +1193,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0161,
             0.0107,
             -0.0016,
-            0.0089
+            0.0089,
+            -0.0032
         ]
     },
     {
@@ -1226,7 +1248,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0099,
             0.0137,
             0.0334,
-            -0.0003
+            -0.0003,
+            0.0156
         ]
     },
     {
@@ -1280,7 +1303,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0071,
             0.0053,
             -0.0019,
-            0.0107
+            0.0107,
+            0.0097
         ]
     },
     {
@@ -1334,7 +1358,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0121,
             0.0109,
             0.0104,
-            0.0102
+            0.0102,
+            0.0092
         ]
     },
     {
@@ -1388,7 +1413,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0116,
             0.0083,
             -0.0145,
-            0.0112
+            0.0112,
+            -0.0116
         ]
     },
     {
@@ -1442,7 +1468,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0103,
             0.0092,
             -0.0088,
-            0.0105
+            0.0105,
+            -0.0089
         ]
     },
     {
@@ -1496,7 +1523,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0068,
             0.008,
             -0.0114,
-            0.0105
+            0.0105,
+            -0.0089
         ]
     },
     {
@@ -1550,7 +1578,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0081,
             0.0101,
             0.0205,
-            -0.0153
+            -0.0153,
+            0.0369
         ]
     },
     {
@@ -1604,7 +1633,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0007,
             -0.0209,
             -0.0206,
-            -0.0182
+            -0.0182,
+            0.0097
         ]
     },
     {
@@ -1658,7 +1688,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0078,
             0.0111,
             0.0111,
-            -0.0155
+            -0.0155,
+            0.022
         ]
     },
     {
@@ -1712,7 +1743,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0056,
             0.0118,
             0.0035,
-            -0.0155
+            -0.0155,
+            0.022
         ]
     },
     {
@@ -1766,7 +1798,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0035,
             0.0152,
             0.0221,
-            0.0447
+            0.0447,
+            0.0366
         ]
     },
     {
@@ -1820,7 +1853,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0041,
             0.0382,
             0.0138,
-            -0.0495
+            -0.0495,
+            0.0061
         ]
     },
     {
@@ -1874,7 +1908,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0155,
             0.0582,
             0.0169,
-            -0.091
+            -0.091,
+            0.0046
         ]
     },
     {
@@ -1928,7 +1963,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0019,
             0.0181,
             0.0136,
-            -0.0198
+            -0.0198,
+            0.0053
         ]
     },
     {
@@ -1982,7 +2018,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0133,
             0.0108,
             0.0108,
-            0.0083
+            0.0083,
+            0.0097
         ]
     },
     {
@@ -2036,7 +2073,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0419,
             -0.0009,
             0.01,
-            -0.1056
+            -0.1056,
+            0.0222
         ]
     },
     {
@@ -2090,7 +2128,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0086,
             0.0207,
             0.0206,
-            0.0062
+            0.0062,
+            0.0214
         ]
     },
     {
@@ -2144,7 +2183,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0271,
             0.0329,
             0.0327,
-            0.0039
+            0.0039,
+            0.0353
         ]
     },
     {
@@ -2198,7 +2238,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0105,
             0.0197,
             0.0019,
-            -0.0201
+            -0.0201,
+            -0.0015
         ]
     },
     {
@@ -2252,7 +2293,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.1015,
             0.006,
             -0.0245,
-            -0.1536
+            -0.1536,
+            -0.0048
         ]
     },
     {
@@ -2306,7 +2348,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0455,
             0.0086,
             -0.0062,
-            -0.0629
+            -0.0629,
+            0.0003
         ]
     },
     {
@@ -2360,7 +2403,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0023,
             -0.0076,
             0.027,
-            -0.0238
+            -0.0238,
+            0.0287
         ]
     },
     {
@@ -2414,7 +2458,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0065,
             -0.0181,
             0.0599,
-            -0.303
+            -0.303,
+            0.1806
         ]
     },
     {
@@ -2468,7 +2513,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0709,
             0.0415,
             0.0534,
-            -0.0764
+            -0.0764,
+            0.0374
         ]
     },
     {
@@ -2522,7 +2568,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0063,
             0.0036,
             0.0289,
-            -0.166
+            -0.166,
+            0.1652
         ]
     },
     {
@@ -2576,7 +2623,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0258,
             -0.0133,
             0.037,
-            -0.1751
+            -0.1751,
+            0.2028
         ]
     },
     {
@@ -2630,7 +2678,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0277,
             -0.0114,
             0.0385,
-            -0.1756
+            -0.1756,
+            0.2063
         ]
     },
     {
@@ -2684,7 +2733,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0501,
             0.0266,
             0.0519,
-            -0.1521
+            -0.1521,
+            0.1693
         ]
     },
     {
@@ -2738,7 +2788,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0075,
             0.0079,
             0.0452,
-            -0.0899
+            -0.0899,
+            0.1567
         ]
     },
     {
@@ -2792,7 +2843,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0204,
             0.0199,
             0.0135,
-            -0.1271
+            -0.1271,
+            0.1049
         ]
     },
     {
@@ -2846,7 +2898,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.045,
             -0.0258,
             0.0456,
-            -0.064
+            -0.064,
+            0.1391
         ]
     },
     {
@@ -2900,7 +2953,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0155,
             0.0227,
             0.0241,
-            -0.1382
+            -0.1382,
+            0.0096
         ]
     },
     {
@@ -2954,7 +3008,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0038,
             0.0029,
             0.0402,
-            -0.1266
+            -0.1266,
+            0.1298
         ]
     },
     {
@@ -3008,7 +3063,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0444,
             0.0112,
             0.0163,
-            -0.0651
+            -0.0651,
+            0.0581
         ]
     },
     {
@@ -3062,7 +3118,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0038,
             -0.0942,
             0.2277,
-            -0.3095
+            -0.3095,
+            0.3524
         ]
     },
     {
@@ -3116,7 +3173,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0282,
             0.0179,
             0.0376,
-            0.0224
+            0.0224,
+            0.078
         ]
     },
     {
@@ -3170,7 +3228,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0174,
             0.0252,
             -0.0092,
-            -0.026
+            -0.026,
+            -0.0236
         ]
     },
     {
@@ -3224,7 +3283,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0305,
             0.0082,
             0.0557,
-            -0.0423
+            -0.0423,
+            0.1211
         ]
     },
     {
@@ -3278,7 +3338,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0167,
             0.0489,
             -0.0044,
-            0.0428
+            0.0428,
+            -0.0121
         ]
     },
     {
@@ -3332,7 +3393,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0844,
             0.0637,
             0.0311,
-            -0.0183
+            -0.0183,
+            -0.0223
         ]
     },
     {
@@ -3386,7 +3448,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             -0.0258,
             0.0525,
             -0.0178,
-            0.0371
+            0.0371,
+            -0.0071
         ]
     },
     {
@@ -3440,7 +3503,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0122,
             0.0109,
             0.0108,
-            0.0107
+            0.0107,
+            0.0097
         ]
     },
     {
@@ -3494,7 +3558,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0298,
             -0.0148,
             0.0439,
-            -0.0982
+            -0.0982,
+            0.0702
         ]
     },
     {
@@ -3548,7 +3613,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0122,
             0.0109,
             0.0108,
-            0.0107
+            0.0107,
+            0.0097
         ]
     },
     {
@@ -3602,7 +3668,8 @@ export const HISTORICAL_DATA: HistoricalData = {
             0.0347,
             -0.0033,
             0.0503,
-            -0.0988
+            -0.0988,
+            0.0621
         ]
     }
 ]

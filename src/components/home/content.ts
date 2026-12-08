@@ -83,7 +83,7 @@ export const strategies = {
   eyebrow: "Estratégias ARVO",
   title: "Não existe a melhor carteira. Existe a certa para cada momento.",
   sub: "Quatro estratégias, do mais conservador ao mais arrojado. Com o resultado de cada uma aberto para você conferir.",
-  period: "Acumulado de jan. 2023 a out. 2026",
+  period: "Acumulado de jan. 2023 a nov. 2026",
   disclaimer: "Rentabilidade passada não representa garantia de resultados futuros.",
   cta: "Conhecer as carteiras",
   items: [

@@ -51,276 +51,276 @@ export const PERFIL_ORDER = [
 
 export const ASSET_METRICS: Record<string, { expectedReturn: number, volatility: number }> = {
   "CDI": {
-    "expectedReturn": 13.05,
-    "volatility": 0.47
-  },
-  "IPCA": {
-    "expectedReturn": 4.68,
-    "volatility": 1
-  },
-  "SELIC": {
-    "expectedReturn": 13.05,
-    "volatility": 0.47
-  },
-  "IBOV": {
-    "expectedReturn": 11.73,
-    "volatility": 16.76
-  },
-  "Dolar": {
-    "expectedReturn": 1,
-    "volatility": 10.3
-  },
-  "Tesouro Selic / Fundo Simples": {
     "expectedReturn": 13.04,
     "volatility": 0.47
   },
-  "ARX Fuji": {
-    "expectedReturn": 13.84,
-    "volatility": 0.43
+  "IPCA": {
+    "expectedReturn": 4.62,
+    "volatility": 0.99
   },
-  "VALORA GUARDIAN ADVISORY FIDC – RL": {
-    "expectedReturn": 14.45,
-    "volatility": 0.86
+  "SELIC": {
+    "expectedReturn": 13.04,
+    "volatility": 0.46
   },
-  "Valora Guardian Advisory Fidc": {
-    "expectedReturn": 14.45,
-    "volatility": 0.86
-  },
-  "Sparta Deb Inc FIC Incentivados": {
-    "expectedReturn": 13.52,
-    "volatility": 2.57
-  },
-  "JGP Corporate": {
-    "expectedReturn": 13.69,
-    "volatility": 1.03
-  },
-  "SPX Seahawk Credito Privado": {
-    "expectedReturn": 13.23,
-    "volatility": 1.31
-  },
-  "Kinea Oportunidade FIM": {
-    "expectedReturn": 14.2,
-    "volatility": 0.76
-  },
-  "BNP Paribas Rubi": {
-    "expectedReturn": 13.79,
-    "volatility": 0.55
-  },
-  "MAPFRE RF FIF": {
-    "expectedReturn": 13.25,
-    "volatility": 0.71
-  },
-  "Augme 30 CIC": {
-    "expectedReturn": 12.9,
-    "volatility": 1.52
-  },
-  "Augme 180 FIF": {
-    "expectedReturn": 13.07,
-    "volatility": 1.71
-  },
-  "Capitania Premium 45": {
-    "expectedReturn": 8.07,
-    "volatility": 2.66
-  },
-  "Capitania Radar 90": {
-    "expectedReturn": 6.38,
-    "volatility": 3.87
-  },
-  "Capitania Yield 120": {
-    "expectedReturn": 15.72,
-    "volatility": 0.43
-  },
-  "Ibiuna Credit": {
-    "expectedReturn": 12.99,
-    "volatility": 1.03
-  },
-  "JGP Select Premium": {
-    "expectedReturn": 14.34,
-    "volatility": 1.99
-  },
-  "Genoa Capital Radar": {
-    "expectedReturn": 13.34,
-    "volatility": 3.64
-  },
-  "Legacy Compound": {
-    "expectedReturn": 11.26,
-    "volatility": 3
-  },
-  "Bahia AM DI": {
-    "expectedReturn": 12.93,
-    "volatility": 0.47
-  },
-  "ARX Hedge Infra": {
-    "expectedReturn": 14.81,
-    "volatility": 3.44
-  },
-  "Kinea Deb Incentivadas": {
-    "expectedReturn": 11.87,
-    "volatility": 2.08
-  },
-  "Itau Deb Incentivadas": {
-    "expectedReturn": 7.75,
-    "volatility": 4.57
-  },
-  "Trend Pre Fixado": {
-    "expectedReturn": 10.88,
-    "volatility": 3.38
-  },
-  "JGP Ecossistema": {
-    "expectedReturn": 21.14,
-    "volatility": 6.23
-  },
-  "Gavea Macro": {
-    "expectedReturn": 6.99,
-    "volatility": 4.71
-  },
-  "Gavea Macro Plus": {
-    "expectedReturn": 5,
-    "volatility": 6.97
-  },
-  "Ibiuna Hedge ST": {
-    "expectedReturn": 9.38,
-    "volatility": 8.6
-  },
-  "Kapitalo Kappa": {
-    "expectedReturn": 11,
-    "volatility": 7.06
-  },
-  "Kapitalo Zeta": {
-    "expectedReturn": 9.36,
-    "volatility": 12.13
-  },
-  "Kinea Atlas": {
-    "expectedReturn": 11.71,
-    "volatility": 5.46
-  },
-  "Kinea Oportunidade FIF": {
-    "expectedReturn": 14.29,
-    "volatility": 0.72
-  },
-  "Mar Absoluto": {
-    "expectedReturn": -2.68,
-    "volatility": 15.14
-  },
-  "SPX Nimitz": {
-    "expectedReturn": 8.78,
-    "volatility": 5.54
-  },
-  "SPX Raptor": {
-    "expectedReturn": 5.04,
-    "volatility": 11.04
-  },
-  "Verde AM X60": {
-    "expectedReturn": 12.72,
-    "volatility": 4.82
-  },
-  "Vista Multiestrategia": {
-    "expectedReturn": -12.11,
-    "volatility": 27.51
-  },
-  "Vista Hedge": {
-    "expectedReturn": 0.55,
-    "volatility": 13.21
-  },
-  "Dahlia Total Return": {
-    "expectedReturn": 10.09,
-    "volatility": 9.99
-  },
-  "Encore Long Bias": {
-    "expectedReturn": -1.77,
-    "volatility": 24.84
-  },
-  "Truxt Long Bias": {
-    "expectedReturn": 17.23,
-    "volatility": 20.32
-  },
-  "Atmos Acoes": {
-    "expectedReturn": 6.94,
-    "volatility": 17.76
-  },
-  "Bogari Value": {
-    "expectedReturn": 0.74,
-    "volatility": 21.62
-  },
-  "Bogari Value Q FIC FIF Acoes RL": {
-    "expectedReturn": 1.65,
-    "volatility": 21.66
-  },
-  "Brasil Capital Institucional 30 FIC FIF Acoes RL": {
-    "expectedReturn": 1.36,
-    "volatility": 19.93
-  },
-  "Dynamo Cougar": {
-    "expectedReturn": 11.61,
-    "volatility": 19.05
-  },
-  "Hix Capital FIC FIA": {
-    "expectedReturn": 10.4,
-    "volatility": 19.05
-  },
-  "Hix Capital HS FIA": {
-    "expectedReturn": 17.16,
-    "volatility": 21.69
-  },
-  "Forpus Acoes FIC FIF Acoes RL": {
-    "expectedReturn": -3.88,
-    "volatility": 20
-  },
-  "Real Investor FIC FIF Acoes RL": {
-    "expectedReturn": 12.17,
-    "volatility": 17.02
-  },
-  "IP Participacoes FIC FIF Acoes RL": {
-    "expectedReturn": 14.43,
-    "volatility": 12.78
-  },
-  "Alaska Black FIF Cotas FIA": {
-    "expectedReturn": -6.46,
-    "volatility": 43.15
-  },
-  "SPX Falcon": {
-    "expectedReturn": 27.14,
-    "volatility": 11.28
-  },
-  "Wellington Ventura Advisory": {
-    "expectedReturn": 21.23,
-    "volatility": 12.05
-  },
-  "WELLINGTON VENTURA ADVISORY": {
-    "expectedReturn": 21.23,
-    "volatility": 12.05
-  },
-  "SPX Patriot FIF CIC Ações RL": {
-    "expectedReturn": 20.7,
+  "IBOV": {
+    "expectedReturn": 13.2,
     "volatility": 16.79
   },
-  "IVVB11": {
-    "expectedReturn": 20.95,
-    "volatility": 13.12
+  "Dolar": {
+    "expectedReturn": 1.59,
+    "volatility": 10.25
   },
-  "NASD11": {
-    "expectedReturn": 29.14,
-    "volatility": 18.05
-  },
-  "WRLD11": {
-    "expectedReturn": 18.48,
-    "volatility": 12.08
-  },
-  "CDBI11": {
+  "Tesouro Selic / Fundo Simples": {
     "expectedReturn": 13.02,
     "volatility": 0.47
   },
+  "ARX Fuji": {
+    "expectedReturn": 13.81,
+    "volatility": 0.43
+  },
+  "VALORA GUARDIAN ADVISORY FIDC – RL": {
+    "expectedReturn": 14.36,
+    "volatility": 0.86
+  },
+  "Valora Guardian Advisory Fidc": {
+    "expectedReturn": 14.36,
+    "volatility": 0.86
+  },
+  "Sparta Deb Inc FIC Incentivados": {
+    "expectedReturn": 13.14,
+    "volatility": 2.63
+  },
+  "JGP Corporate": {
+    "expectedReturn": 13.63,
+    "volatility": 1.03
+  },
+  "SPX Seahawk Credito Privado": {
+    "expectedReturn": 13.16,
+    "volatility": 1.31
+  },
+  "Kinea Oportunidade FIM": {
+    "expectedReturn": 14.16,
+    "volatility": 0.75
+  },
+  "BNP Paribas Rubi": {
+    "expectedReturn": 13.71,
+    "volatility": 0.56
+  },
+  "MAPFRE RF FIF": {
+    "expectedReturn": 13.26,
+    "volatility": 0.7
+  },
+  "Augme 30 CIC": {
+    "expectedReturn": 12.85,
+    "volatility": 1.51
+  },
+  "Augme 180 FIF": {
+    "expectedReturn": 13.05,
+    "volatility": 1.69
+  },
+  "Capitania Premium 45": {
+    "expectedReturn": 7.78,
+    "volatility": 2.69
+  },
+  "Capitania Radar 90": {
+    "expectedReturn": 6,
+    "volatility": 3.89
+  },
+  "Capitania Yield 120": {
+    "expectedReturn": 15.69,
+    "volatility": 0.43
+  },
+  "Ibiuna Credit": {
+    "expectedReturn": 12.72,
+    "volatility": 1.13
+  },
+  "JGP Select Premium": {
+    "expectedReturn": 13.92,
+    "volatility": 2.1
+  },
+  "Genoa Capital Radar": {
+    "expectedReturn": 13.48,
+    "volatility": 3.61
+  },
+  "Legacy Compound": {
+    "expectedReturn": 11.28,
+    "volatility": 2.97
+  },
+  "Bahia AM DI": {
+    "expectedReturn": 12.9,
+    "volatility": 0.47
+  },
+  "ARX Hedge Infra": {
+    "expectedReturn": 14.14,
+    "volatility": 3.6
+  },
+  "Kinea Deb Incentivadas": {
+    "expectedReturn": 11.35,
+    "volatility": 2.25
+  },
+  "Itau Deb Incentivadas": {
+    "expectedReturn": 7.33,
+    "volatility": 4.58
+  },
+  "Trend Pre Fixado": {
+    "expectedReturn": 11.67,
+    "volatility": 3.64
+  },
+  "JGP Ecossistema": {
+    "expectedReturn": 20.94,
+    "volatility": 6.17
+  },
+  "Gavea Macro": {
+    "expectedReturn": 7.43,
+    "volatility": 4.73
+  },
+  "Gavea Macro Plus": {
+    "expectedReturn": 5.47,
+    "volatility": 6.95
+  },
+  "Ibiuna Hedge ST": {
+    "expectedReturn": 10.18,
+    "volatility": 8.63
+  },
+  "Kapitalo Kappa": {
+    "expectedReturn": 10.92,
+    "volatility": 6.98
+  },
+  "Kapitalo Zeta": {
+    "expectedReturn": 9.28,
+    "volatility": 12
+  },
+  "Kinea Atlas": {
+    "expectedReturn": 11.6,
+    "volatility": 5.4
+  },
+  "Kinea Oportunidade FIF": {
+    "expectedReturn": 14.25,
+    "volatility": 0.72
+  },
+  "Mar Absoluto": {
+    "expectedReturn": -2.08,
+    "volatility": 15.02
+  },
+  "SPX Nimitz": {
+    "expectedReturn": 9.18,
+    "volatility": 5.53
+  },
+  "SPX Raptor": {
+    "expectedReturn": 5.87,
+    "volatility": 11.03
+  },
+  "Verde AM X60": {
+    "expectedReturn": 12.39,
+    "volatility": 4.81
+  },
+  "Vista Multiestrategia": {
+    "expectedReturn": -11.98,
+    "volatility": 27.2
+  },
+  "Vista Hedge": {
+    "expectedReturn": 0.55,
+    "volatility": 13.07
+  },
+  "Dahlia Total Return": {
+    "expectedReturn": 10.66,
+    "volatility": 9.94
+  },
+  "Encore Long Bias": {
+    "expectedReturn": 2.52,
+    "volatility": 26.18
+  },
+  "Truxt Long Bias": {
+    "expectedReturn": 17.93,
+    "volatility": 20.13
+  },
+  "Atmos Acoes": {
+    "expectedReturn": 11.04,
+    "volatility": 19.3
+  },
+  "Bogari Value": {
+    "expectedReturn": 5.59,
+    "volatility": 23.66
+  },
+  "Bogari Value Q FIC FIF Acoes RL": {
+    "expectedReturn": 6.6,
+    "volatility": 23.75
+  },
+  "Brasil Capital Institucional 30 FIC FIF Acoes RL": {
+    "expectedReturn": 5.46,
+    "volatility": 21.43
+  },
+  "Dynamo Cougar": {
+    "expectedReturn": 15.56,
+    "volatility": 20.23
+  },
+  "Hix Capital FIC FIA": {
+    "expectedReturn": 13.01,
+    "volatility": 19.44
+  },
+  "Hix Capital HS FIA": {
+    "expectedReturn": 20.71,
+    "volatility": 22.35
+  },
+  "Forpus Acoes FIC FIF Acoes RL": {
+    "expectedReturn": -3.57,
+    "volatility": 19.79
+  },
+  "Real Investor FIC FIF Acoes RL": {
+    "expectedReturn": 15.43,
+    "volatility": 17.88
+  },
+  "IP Participacoes FIC FIF Acoes RL": {
+    "expectedReturn": 15.75,
+    "volatility": 12.85
+  },
+  "Alaska Black FIF Cotas FIA": {
+    "expectedReturn": 1.18,
+    "volatility": 46.2
+  },
+  "SPX Falcon": {
+    "expectedReturn": 28.94,
+    "volatility": 11.52
+  },
+  "Wellington Ventura Advisory": {
+    "expectedReturn": 20,
+    "volatility": 12.09
+  },
+  "WELLINGTON VENTURA ADVISORY": {
+    "expectedReturn": 20,
+    "volatility": 12.09
+  },
+  "SPX Patriot FIF CIC Ações RL": {
+    "expectedReturn": 23.78,
+    "volatility": 17.42
+  },
+  "IVVB11": {
+    "expectedReturn": 20.09,
+    "volatility": 13.06
+  },
+  "NASD11": {
+    "expectedReturn": 27.71,
+    "volatility": 18
+  },
+  "WRLD11": {
+    "expectedReturn": 17.84,
+    "volatility": 12
+  },
+  "CDBI11": {
+    "expectedReturn": 13.01,
+    "volatility": 0.46
+  },
   "DIVO11": {
-    "expectedReturn": 13.9,
-    "volatility": 14.81
+    "expectedReturn": 15.57,
+    "volatility": 14.94
   },
   "Legacy V10": {
-    "expectedReturn": 13.05,
+    "expectedReturn": 13.04,
     "volatility": 0.47
   },
   "Velt Partners FIF Cotas FIA": {
-    "expectedReturn": 11.73,
-    "volatility": 16.76
+    "expectedReturn": 13.2,
+    "volatility": 16.79
   }
 };
 

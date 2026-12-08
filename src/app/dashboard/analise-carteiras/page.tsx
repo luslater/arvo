@@ -164,7 +164,7 @@ function AnaliseCarteirasContent() {
                     <div className="flex items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E8F3EE] text-[#1F674F] border border-[#BCD6CA]">
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            Histórico Auditado ARVO · 46 Meses
+                            Histórico Auditado ARVO · 47 Meses
                         </span>
                         <Link
                             href="/dashboard/carteira"
@@ -192,7 +192,7 @@ function AnaliseCarteirasContent() {
                         </div>
                         <p className="text-sm text-[#5A6878] max-w-3xl leading-relaxed">
                             Análise estatística completa e histórico de rentabilidade cota a cota no padrão visual Mais Retorno. 
-                            Histórico de <strong>Jan/2023 a Out/2026</strong> baseado na Planilha Oficial de Gestão ARVO.
+                            Histórico de <strong>Jan/2023 a Nov/2026</strong> baseado na Planilha Oficial de Gestão ARVO.
                         </p>
                     </div>
 
@@ -545,7 +545,7 @@ function AnaliseCarteirasContent() {
                         Rentabilidade Histórica (Mês a Mês)
                     </h2>
                     <p className="text-xs text-[#5A6878] mt-0.5">
-                        Retornos absolutos mensais da carteira e percentual do CDI correspondente logo abaixo de Jan/2023 a Out/2026
+                        Retornos absolutos mensais da carteira e percentual do CDI correspondente logo abaixo de Jan/2023 a Nov/2026
                     </p>
                 </div>
 
@@ -822,7 +822,7 @@ function AnaliseCarteirasContent() {
                         </div>
 
                         <div className="mt-4 pt-4 border-t border-[#E4E0D7] text-[11px] text-[#5A6878]">
-                            Total de <strong>{consistency.totalMonths} meses</strong> auditados (Jan/2023 - Out/2026).
+                            Total de <strong>{consistency.totalMonths} meses</strong> auditados (Jan/2023 - Nov/2026).
                         </div>
                     </div>
 

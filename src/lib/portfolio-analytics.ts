@@ -222,7 +222,7 @@ export function calculateWindowMetrics(
     const ytdCount = months.filter(m => m.startsWith(`${currentYear}-`)).length
 
     const definitions = [
-        { key: "1M", label: "No Mês (Out/26)", count: 1 },
+        { key: "1M", label: "No Mês (Nov/26)", count: 1 },
         { key: "YTD", label: "No Ano (2026)", count: ytdCount },
         { key: "3M", label: "3 Meses", count: 3 },
         { key: "6M", label: "6 Meses", count: 6 },
