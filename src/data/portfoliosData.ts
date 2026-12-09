@@ -368,9 +368,9 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.8,
       "ARX Fuji": 0.05,
-      "JGP Corporate": 0.05,
       "BNP Paribas Rubi": 0.05,
-      "Ibiuna Credit": 0.05
+      "Ibiuna Credit": 0.05,
+      "JGP Corporate": 0.05
     }
   },
   {
@@ -382,9 +382,10 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Máximo Histórico",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.7,
-      "ARX Fuji": 0.1,
-      "Sparta Deb Inc FIC Incentivados": 0.1,
-      "BNP Paribas Rubi": 0.1
+      "ARX Fuji": 0.08,
+      "BNP Paribas Rubi": 0.08,
+      "Ibiuna Credit": 0.07,
+      "JGP Corporate": 0.07
     }
   },
   {
@@ -396,16 +397,16 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.6,
+      "BNP Paribas Rubi": 0.06,
       "ARX Fuji": 0.04,
-      "Sparta Deb Inc FIC Incentivados": 0.09,
-      "BNP Paribas Rubi": 0.03,
+      "Sparta Deb Inc FIC Incentivados": 0.06,
       "Augme 30 CIC": 0.03,
       "Trend Pre Fixado": 0.03,
       "Kapitalo Kappa": 0.05,
       "Kinea Atlas": 0.03,
-      "IVVB11": 0.03,
+      "DIVO11": 0.03,
       "Wellington Ventura Advisory": 0.04,
-      "DIVO11": 0.03
+      "IVVB11": 0.03
     }
   },
   {
@@ -417,10 +418,11 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Máximo Histórico",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.5,
-      "ARX Fuji": 0.04,
+      "ARX Fuji": 0.08,
       "BNP Paribas Rubi": 0.06,
-      "ARX Hedge Infra": 0.1,
-      "Kinea Atlas": 0.1,
+      "ARX Hedge Infra": 0.06,
+      "Kinea Atlas": 0.06,
+      "Genoa Capital Radar": 0.04,
       "Hix Capital HS FIA": 0.1,
       "IVVB11": 0.1
     }
@@ -435,17 +437,19 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.4,
       "ARX Fuji": 0.07,
-      "Sparta Deb Inc FIC Incentivados": 0.08,
-      "BNP Paribas Rubi": 0.03,
+      "BNP Paribas Rubi": 0.05,
+      "Sparta Deb Inc FIC Incentivados": 0.06,
       "Kinea Deb Incentivadas": 0.03,
       "Trend Pre Fixado": 0.03,
-      "Kapitalo Kappa": 0.1,
-      "Kinea Atlas": 0.04,
+      "Kapitalo Kappa": 0.06,
+      "Kinea Atlas": 0.06,
+      "Genoa Capital Radar": 0.02,
       "Hix Capital HS FIA": 0.05,
+      "DIVO11": 0.03,
       "IVVB11": 0.05,
       "NASD11": 0.04,
-      "Wellington Ventura Advisory": 0.05,
-      "DIVO11": 0.03
+      "Wellington Ventura Advisory": 0.04,
+      "WRLD11": 0.01
     }
   },
   {
@@ -457,14 +461,16 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.3,
-      "ARX Fuji": 0.04,
-      "Sparta Deb Inc FIC Incentivados": 0.1,
-      "Kapitalo Kappa": 0.1,
+      "ARX Fuji": 0.08,
+      "Sparta Deb Inc FIC Incentivados": 0.06,
+      "Kapitalo Kappa": 0.06,
+      "Genoa Capital Radar": 0.04,
+      "DIVO11": 0.1,
       "SPX Patriot FIF CIC Ações RL": 0.1,
       "IVVB11": 0.1,
-      "NASD11": 0.06,
-      "Wellington Ventura Advisory": 0.1,
-      "DIVO11": 0.1
+      "WRLD11": 0.07,
+      "NASD11": 0.05,
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -477,18 +483,19 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.2,
       "ARX Fuji": 0.04,
-      "Sparta Deb Inc FIC Incentivados": 0.04,
       "BNP Paribas Rubi": 0.04,
+      "Sparta Deb Inc FIC Incentivados": 0.04,
       "Kinea Deb Incentivadas": 0.03,
       "Trend Pre Fixado": 0.03,
-      "Kapitalo Kappa": 0.09,
-      "Kinea Atlas": 0.03,
+      "Kapitalo Kappa": 0.06,
+      "Kinea Atlas": 0.06,
       "Dahlia Total Return": 0.03,
       "SPX Patriot FIF CIC Ações RL": 0.1,
+      "DIVO11": 0.09,
       "IVVB11": 0.1,
-      "NASD11": 0.08,
-      "Wellington Ventura Advisory": 0.1,
-      "DIVO11": 0.09
+      "WRLD11": 0.09,
+      "NASD11": 0.05,
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -523,11 +530,10 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.8,
-      "ARX Fuji": 0.03,
-      "JGP Corporate": 0.03,
-      "BNP Paribas Rubi": 0.08,
-      "Augme 30 CIC": 0.03,
-      "Ibiuna Credit": 0.03
+      "ARX Fuji": 0.05,
+      "BNP Paribas Rubi": 0.05,
+      "Ibiuna Credit": 0.05,
+      "JGP Corporate": 0.05
     }
   },
   {
@@ -539,12 +545,10 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.7,
-      "ARX Fuji": 0.05,
-      "JGP Corporate": 0.05,
-      "BNP Paribas Rubi": 0.06,
-      "Augme 30 CIC": 0.04,
-      "Ibiuna Credit": 0.05,
-      "ARX Hedge Infra": 0.05
+      "ARX Fuji": 0.08,
+      "BNP Paribas Rubi": 0.08,
+      "Ibiuna Credit": 0.07,
+      "JGP Corporate": 0.07
     }
   },
   {
@@ -556,16 +560,16 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.6,
-      "ARX Fuji": 0.03,
-      "Sparta Deb Inc FIC Incentivados": 0.04,
+      "ARX Fuji": 0.04,
       "BNP Paribas Rubi": 0.04,
       "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.07,
+      "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.04,
       "Verde AM X60": 0.05,
-      "IVVB11": 0.04,
-      "Wellington Ventura Advisory": 0.03,
       "DIVO11": 0.03,
-      "SPX Patriot FIF CIC Ações RL": 0.03
+      "SPX Patriot FIF CIC Ações RL": 0.03,
+      "IVVB11": 0.04,
+      "Wellington Ventura Advisory": 0.03
     }
   },
   {
@@ -578,15 +582,16 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.5,
       "ARX Fuji": 0.05,
-      "Sparta Deb Inc FIC Incentivados": 0.04,
-      "BNP Paribas Rubi": 0.04,
+      "BNP Paribas Rubi": 0.05,
       "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.07,
+      "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.04,
       "Verde AM X60": 0.06,
-      "IVVB11": 0.06,
-      "Wellington Ventura Advisory": 0.05,
+      "SPX Patriot FIF CIC Ações RL": 0.05,
       "DIVO11": 0.04,
-      "SPX Patriot FIF CIC Ações RL": 0.05
+      "IVVB11": 0.06,
+      "Wellington Ventura Advisory": 0.04,
+      "WRLD11": 0.01
     }
   },
   {
@@ -599,16 +604,17 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.4,
       "ARX Fuji": 0.06,
-      "Sparta Deb Inc FIC Incentivados": 0.05,
+      "Ibiuna Credit": 0.06,
       "BNP Paribas Rubi": 0.05,
-      "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.08,
+      "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.05,
       "Verde AM X60": 0.05,
+      "DIVO11": 0.05,
       "SPX Patriot FIF CIC Ações RL": 0.05,
       "IVVB11": 0.05,
       "NASD11": 0.05,
-      "Wellington Ventura Advisory": 0.07,
-      "DIVO11": 0.05
+      "Wellington Ventura Advisory": 0.04,
+      "WRLD11": 0.03
     }
   },
   {
@@ -620,18 +626,19 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.3,
+      "BNP Paribas Rubi": 0.06,
       "ARX Fuji": 0.05,
-      "Sparta Deb Inc FIC Incentivados": 0.05,
-      "BNP Paribas Rubi": 0.04,
       "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.08,
-      "Kapitalo Kappa": 0.02,
+      "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.05,
       "Kinea Atlas": 0.04,
+      "Kapitalo Kappa": 0.02,
+      "DIVO11": 0.08,
       "SPX Patriot FIF CIC Ações RL": 0.08,
       "IVVB11": 0.07,
-      "NASD11": 0.07,
-      "Wellington Ventura Advisory": 0.08,
-      "DIVO11": 0.08
+      "WRLD11": 0.06,
+      "NASD11": 0.05,
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -643,18 +650,19 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.2,
-      "ARX Fuji": 0.04,
-      "Sparta Deb Inc FIC Incentivados": 0.04,
       "BNP Paribas Rubi": 0.05,
+      "ARX Fuji": 0.04,
       "Ibiuna Credit": 0.04,
       "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.04,
       "Kapitalo Kappa": 0.04,
       "Kinea Atlas": 0.04,
+      "DIVO11": 0.1,
       "SPX Patriot FIF CIC Ações RL": 0.1,
       "IVVB11": 0.1,
-      "NASD11": 0.09,
-      "Wellington Ventura Advisory": 0.1,
-      "DIVO11": 0.1
+      "WRLD11": 0.1,
+      "NASD11": 0.05,
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -677,8 +685,8 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.9,
-      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05,
-      "ARX Fuji": 0.05
+      "ARX Fuji": 0.05,
+      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05
     }
   },
   {
@@ -690,11 +698,10 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.8,
-      "ARX Fuji": 0.03,
-      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.08,
-      "Kinea Oportunidade FIM": 0.03,
-      "Augme 30 CIC": 0.03,
-      "Ibiuna Credit": 0.03
+      "ARX Fuji": 0.05,
+      "Ibiuna Credit": 0.05,
+      "Kinea Oportunidade FIM": 0.05,
+      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05
     }
   },
   {
@@ -706,12 +713,11 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.7,
-      "ARX Fuji": 0.05,
-      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.06,
-      "Kinea Oportunidade FIM": 0.04,
-      "Augme 30 CIC": 0.05,
-      "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.06
+      "ARX Fuji": 0.06,
+      "Ibiuna Credit": 0.06,
+      "JGP Corporate": 0.06,
+      "Kinea Oportunidade FIM": 0.06,
+      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.06
     }
   },
   {
@@ -723,16 +729,16 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.6,
-      "ARX Hedge Infra": 0.04,
-      "Kinea Oportunidade FIF": 0.04,
       "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05,
+      "Kinea Oportunidade FIF": 0.04,
       "ARX Fuji": 0.03,
       "Ibiuna Credit": 0.03,
+      "ARX Hedge Infra": 0.04,
       "Verde AM X60": 0.03,
-      "Wellington Ventura Advisory": 0.04,
       "SPX Patriot FIF CIC Ações RL": 0.06,
+      "DIVO11": 0.03,
       "IVVB11": 0.05,
-      "DIVO11": 0.03
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -744,17 +750,17 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.5,
-      "ARX Hedge Infra": 0.05,
+      "ARX Fuji": 0.05,
       "Kinea Oportunidade FIF": 0.05,
       "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05,
-      "ARX Fuji": 0.05,
       "Ibiuna Credit": 0.04,
+      "ARX Hedge Infra": 0.05,
       "Verde AM X60": 0.06,
-      "Wellington Ventura Advisory": 0.04,
+      "DIVO11": 0.04,
       "SPX Patriot FIF CIC Ações RL": 0.04,
       "IVVB11": 0.04,
-      "DIVO11": 0.04,
-      "NASD11": 0.04
+      "NASD11": 0.04,
+      "Wellington Ventura Advisory": 0.04
     }
   },
   {
@@ -766,19 +772,20 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.4,
-      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.04,
-      "Sparta Deb Inc FIC Incentivados": 0.04,
+      "Kinea Oportunidade FIF": 0.05,
       "BNP Paribas Rubi": 0.04,
       "Ibiuna Credit": 0.04,
+      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.04,
       "ARX Hedge Infra": 0.06,
-      "Kinea Oportunidade FIF": 0.05,
-      "Truxt Long Bias": 0.04,
+      "Sparta Deb Inc FIC Incentivados": 0.04,
       "Verde AM X60": 0.06,
+      "Truxt Long Bias": 0.04,
       "SPX Patriot FIF CIC Ações RL": 0.06,
+      "DIVO11": 0.04,
       "IVVB11": 0.04,
       "NASD11": 0.04,
-      "Wellington Ventura Advisory": 0.05,
-      "DIVO11": 0.04
+      "Wellington Ventura Advisory": 0.04,
+      "WRLD11": 0.01
     }
   },
   {
@@ -790,20 +797,21 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.3,
-      "ARX Fuji": 0.03,
       "VALORA GUARDIAN ADVISORY FIDC – RL": 0.05,
-      "Sparta Deb Inc FIC Incentivados": 0.05,
+      "ARX Fuji": 0.04,
       "BNP Paribas Rubi": 0.04,
       "Ibiuna Credit": 0.04,
-      "ARX Hedge Infra": 0.07,
       "Kinea Oportunidade FIF": 0.04,
-      "Truxt Long Bias": 0.05,
-      "Verde AM X60": 0.07,
+      "ARX Hedge Infra": 0.06,
+      "Sparta Deb Inc FIC Incentivados": 0.05,
+      "Truxt Long Bias": 0.06,
+      "Verde AM X60": 0.06,
       "SPX Patriot FIF CIC Ações RL": 0.07,
       "DIVO11": 0.05,
-      "Wellington Ventura Advisory": 0.05,
+      "IVVB11": 0.05,
       "NASD11": 0.04,
-      "IVVB11": 0.05
+      "Wellington Ventura Advisory": 0.04,
+      "WRLD11": 0.01
     }
   },
   {
@@ -815,18 +823,19 @@ export const RECOMMENDED_PORTFOLIOS: RecommendedPortfolio[] = [
     "strategy": "Robustez 360",
     "weights": {
       "Tesouro Selic / Fundo Simples": 0.2,
-      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.03,
-      "ARX Hedge Infra": 0.04,
-      "BNP Paribas Rubi": 0.02,
       "Kinea Oportunidade FIF": 0.05,
-      "Truxt Long Bias": 0.05,
-      "Verde AM X60": 0.08,
-      "IVVB11": 0.1,
-      "NASD11": 0.08,
-      "Wellington Ventura Advisory": 0.1,
+      "VALORA GUARDIAN ADVISORY FIDC – RL": 0.03,
+      "BNP Paribas Rubi": 0.02,
+      "ARX Hedge Infra": 0.04,
+      "Truxt Long Bias": 0.06,
+      "Verde AM X60": 0.06,
+      "Genoa Capital Radar": 0.01,
       "DIVO11": 0.1,
       "SPX Patriot FIF CIC Ações RL": 0.1,
-      "WRLD11": 0.05
+      "WRLD11": 0.14,
+      "IVVB11": 0.1,
+      "NASD11": 0.05,
+      "Wellington Ventura Advisory": 0.04
     }
   }
 ];

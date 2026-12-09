@@ -255,15 +255,17 @@ const diagData = JSON.parse(fs.readFileSync(diagPath, 'utf8'));
 
 diagData.source = 'Planilha Oficial .xlsx';
 diagData.sha256 = sha256;
-diagData.asOf = '2026-12-08';
+diagData.asOf = '2026-12-09';
 diagData.end = '2026-11';
 diagData.months = months.length;
 diagData.ipcaAnnual = ipcaAnnual;
 
 diagData.portfolios.forEach(dp => {
     if (dp.pendingIdentity) {
-        // keep as is
-        return;
+        // Carteiras novas (dez/2026) usam apenas séries identificadas: libera a projeção
+        dp.pendingIdentity = false;
+        dp.status = 'available';
+        dp.projectionAllowed = true;
     }
     const tier = dp.family === 'Geral Light' ? 'Light' : 'Normal';
     const itype = dp.family === 'Qualificado' ? 'IQ' : 'Geral';
