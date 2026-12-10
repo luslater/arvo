@@ -115,7 +115,7 @@ export default function DashboardAssinaturaPage() {
                             "Acompanhamento em tempo real",
                             "Vídeos exclusivos da equipe",
                             "Suporte prioritário",
-                            "Relatórios trimestrais de performance",
+                            "Relatórios trimestrais de desempenho",
                         ].map((feature) => (
                             <div key={feature} className="flex items-center gap-2.5" style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>
                                 <CheckCircle2 style={{ width: 16, height: 16, color: '#FFFFFF', flexShrink: 0 }} />

@@ -188,15 +188,18 @@ export function DashboardCharts({
                         </div>
                         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                             <div className="flex items-center bg-dash-surface-active rounded-lg p-1 border border-dash-border mr-2">
-                                {(["1M", "YTD", "12M", "24M", "36M", "MAX"] as TimeFilter[]).map(tf => (
-                                    <button
-                                        key={tf}
-                                        onClick={() => setTimeFilter(tf)}
-                                        className={`px-3 py-1 text-[11px] font-medium rounded-md transition-all ${timeFilter === tf ? 'bg-white shadow-sm text-dash-text' : 'text-dash-text-muted hover:text-dash-text'}`}
-                                    >
-                                        {tf}
-                                    </button>
-                                ))}
+                                {(["1M", "YTD", "12M", "24M", "36M", "MAX"] as TimeFilter[]).map(tf => {
+                                    const tfLabel = tf === "YTD" ? "No ano" : tf === "MAX" ? "Máx." : tf === "1M" ? "1 mês" : tf === "12M" ? "12 meses" : tf === "24M" ? "24 meses" : "36 meses"
+                                    return (
+                                        <button
+                                            key={tf}
+                                            onClick={() => setTimeFilter(tf)}
+                                            className={`px-3 py-1 text-xs font-medium rounded-md transition-all cursor-pointer ${timeFilter === tf ? 'bg-white shadow-sm text-dash-text font-semibold' : 'text-dash-text-muted hover:text-dash-text'}`}
+                                        >
+                                            {tfLabel}
+                                        </button>
+                                    )
+                                })}
                             </div>
                             <span className="text-[11.5px] text-dash-text-light">
                                 Acumulado desde {monthsLabels[0] || "o início"}

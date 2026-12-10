@@ -33,15 +33,15 @@ export const hero = {
 export const simulator = {
   label: "Simule agora",
   title: "Quando seu dinheiro pode trabalhar por você?",
-  realRate: 0.06, // 6% a.a. acima da inflação
+  realRate: 0.04, // 4% a.a. acima da inflação
   withdrawalRate: 0.04, // regra dos 4%
   fields: [
-    { key: "invested", label: "Quanto você já tem investido", min: 0, max: 5_000_000, step: 5_000, value: 50_000 },
-    { key: "monthly", label: "Quanto investe por mês", min: 500, max: 50_000, step: 100, value: 2_000 },
-    { key: "income", label: "Quanto quer ter por mês no futuro", min: 2_000, max: 60_000, step: 500, value: 5_000 },
+    { key: "invested", label: "Quanto você já tem investido", min: 0, max: 1_000_000, step: 5_000, value: 50_000 },
+    { key: "monthly", label: "Quanto investe por mês", min: 0, max: 20_000, step: 100, value: 2_000 },
+    { key: "income", label: "Quanto quer ter por mês no futuro", min: 1_000, max: 40_000, step: 500, value: 5_000 },
   ],
   cta: "Receber meu mapa gratuito",
-  note: "Projeção com 6% a.a. de rendimento real, acima da inflação, em valores de hoje. Não é garantia de retorno.",
+  note: "Projeção com 4% a.a. de rendimento real, acima da inflação, em valores de hoje. Não é garantia de retorno.",
 };
 
 export const method = {

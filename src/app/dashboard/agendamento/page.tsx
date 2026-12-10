@@ -1,9 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
+import { useSession } from "next-auth/react"
 import { CalendarDays, Clock, Video, Mail, ExternalLink, ShieldCheck, CheckCircle2, Settings, Link as LinkIcon, Send, Sparkles } from "lucide-react"
 
 export default function DashboardAgendamentoPage() {
+    const { data: session } = useSession()
+    const isAdmin = Boolean(session?.user?.email?.toLowerCase().includes("lucas"))
     const [bookingUrl, setBookingUrl] = useState<string>("")
     const [inputUrl, setInputUrl] = useState<string>("")
     const [showConfig, setShowConfig] = useState<boolean>(false)
@@ -13,7 +16,7 @@ export default function DashboardAgendamentoPage() {
         email: "",
         data: "",
         turno: "tarde",
-        assunto: "Revisão dos 7 Marcos e Diagnóstico Patrimonial",
+        assunto: "Revisão dos 6 Marcos e Diagnóstico Patrimonial",
         mensagem: ""
     })
 
@@ -64,23 +67,25 @@ export default function DashboardAgendamentoPage() {
                 <div className="space-y-1">
                     <div className="text-2xl sm:text-3xl font-bold text-dash-text tracking-tight">Agendamento de Reunião</div>
                     <div className="text-sm text-dash-text-muted">
-                        Marque uma sessão individual com seu planejador CFP® para calibrar sua carteira e os 7 marcos da sua jornada.
+                        Marque uma sessão individual com seu planejador CFP® para calibrar sua carteira e os 6 marcos da sua jornada.
                     </div>
                 </div>
 
-                <button
-                    type="button"
-                    onClick={() => setShowConfig(!showConfig)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-dash-border bg-dash-surface hover:bg-dash-surface-active text-dash-text-muted hover:text-dash-text text-xs font-semibold transition-colors self-start sm:self-auto cursor-pointer"
-                    title="Configurar link da Página de Agendamento (Google Appointment Schedule ou Calendly)"
-                >
-                    <Settings className="w-3.5 h-3.5" />
-                    <span>Configurar Link da Agenda</span>
-                </button>
+                {isAdmin && (
+                    <button
+                        type="button"
+                        onClick={() => setShowConfig(!showConfig)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-dash-border bg-dash-surface hover:bg-dash-surface-active text-dash-text-muted hover:text-dash-text text-xs font-semibold transition-colors self-start sm:self-auto cursor-pointer"
+                        title="Configurar link da Página de Agendamento (Google Appointment Schedule ou Calendly)"
+                    >
+                        <Settings className="w-3.5 h-3.5" />
+                        <span>Configurar Link da Agenda</span>
+                    </button>
+                )}
             </div>
 
-            {/* Modal / Painel de Configuração do Link de Agendamento */}
-            {showConfig && (
+            {/* Modal / Painel de Configuração do Link de Agendamento (somente administrador) */}
+            {isAdmin && showConfig && (
                 <div className="bg-white border border-[#2B6E76]/30 rounded-2xl p-5 shadow-md animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="flex items-start justify-between gap-4 mb-3">
                         <div>
@@ -147,7 +152,7 @@ export default function DashboardAgendamentoPage() {
                                     <p className="text-xs text-dash-accent font-medium">Planejador Patrimonial Exclusivo</p>
                                     <div className="flex items-center gap-1.5 mt-1 text-[11px] text-dash-text-muted">
                                         <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                                        <span>Orientação Fee-Only Independente</span>
+                                        <span>Orientação fee-only independente</span>
                                     </div>
                                 </div>
                             </div>
@@ -189,7 +194,7 @@ export default function DashboardAgendamentoPage() {
                                         <ul className="text-xs text-dash-text-muted space-y-1 mt-1">
                                             <li className="flex items-center gap-1.5">
                                                 <CheckCircle2 className="w-3.5 h-3.5 text-dash-accent" />
-                                                <span>Revisão do diagnóstico dos 7 marcos</span>
+                                                <span>Revisão do diagnóstico dos 6 marcos</span>
                                             </li>
                                             <li className="flex items-center gap-1.5">
                                                 <CheckCircle2 className="w-3.5 h-3.5 text-dash-accent" />
@@ -263,31 +268,33 @@ export default function DashboardAgendamentoPage() {
                                 />
                             </div>
                         ) : (
-                            /* FORMULÁRIO DE SOLICITAÇÃO DIRETA COM INSTRUÇÕES DA PÁGINA DE AGENDAMENTO */
+                            /* FORMULÁRIO DE SOLICITAÇÃO DIRETA */
                             <div className="flex-1 flex flex-col justify-between space-y-6">
-                                <div className="bg-[#faf9f5] border border-[#e4dfd5] rounded-2xl p-5">
-                                    <div className="flex items-start gap-3">
-                                        <div className="w-9 h-9 rounded-xl bg-[#1F674F]/10 text-[#1F674F] flex items-center justify-center shrink-0 mt-0.5">
-                                            <Sparkles className="w-5 h-5" />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-xs font-bold text-[#123044] uppercase tracking-wider mb-1">
-                                                Sincronização em Tempo Real com Bloqueio de Conflitos
-                                            </h4>
-                                            <p className="text-xs text-[#667085] leading-relaxed">
-                                                Para que o sistema bloqueie automaticamente os horários onde você já tem compromissos na sua agenda, utilize o link do <strong>Agendamento de horários do Google Calendar</strong> (Página de Agendamento) ou do <strong>Calendly</strong>.
-                                            </p>
-                                            <button
-                                                type="button"
-                                                onClick={() => setShowConfig(true)}
-                                                className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-[#1F674F] hover:underline cursor-pointer"
-                                            >
-                                                <span>Clique aqui para colar seu link de agendamento</span>
-                                                <ExternalLink className="w-3 h-3" />
-                                            </button>
+                                {isAdmin && (
+                                    <div className="bg-[var(--arvo-paper)] border border-[var(--arvo-line)] rounded-[16px] p-5">
+                                        <div className="flex items-start gap-3">
+                                            <div className="w-9 h-9 rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)] flex items-center justify-center shrink-0 mt-0.5">
+                                                <Sparkles className="w-5 h-5" />
+                                            </div>
+                                            <div>
+                                                <h4 className="text-xs font-semibold text-[var(--arvo-ink)] uppercase tracking-wider mb-1">
+                                                    Sincronização em Tempo Real com Bloqueio de Conflitos
+                                                </h4>
+                                                <p className="text-xs text-[var(--arvo-muted)] leading-relaxed">
+                                                    Para que o sistema bloqueie automaticamente os horários onde você já tem compromissos na sua agenda, utilize o link do <strong>Agendamento de horários do Google Calendar</strong> ou do <strong>Calendly</strong>.
+                                                </p>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setShowConfig(true)}
+                                                    className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--arvo-primary)] hover:underline cursor-pointer"
+                                                >
+                                                    <span>Clique aqui para colar seu link de agendamento</span>
+                                                    <ExternalLink className="w-3 h-3" />
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                )}
 
                                 {/* Formulário de solicitação de horário pelo cliente */}
                                 <form onSubmit={handleSendRequest} className="bg-white border border-dash-border rounded-2xl p-5 space-y-4">

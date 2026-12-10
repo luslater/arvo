@@ -692,7 +692,7 @@ export default function BussolaPage() {
                             <span>Seu Perfil: <strong>{clientProfile}</strong></span>
                         </div>
                         <Link href="/dashboard/jornada" className="text-[11px] font-bold text-[#2b6e76] hover:underline flex items-center gap-1">
-                            Refazer Etapa 7 da Jornada <ArrowRight size={12} />
+                            Refazer Suitability na Jornada <ArrowRight size={12} />
                         </Link>
                     </div>
                 </header>

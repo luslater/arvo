@@ -70,7 +70,7 @@ export function Strategies() {
 
     const startStr = formatMonthYear(HISTORICAL_DATA.months[0]);
     const endStr = formatMonthYear(HISTORICAL_DATA.months[numMonths - 1]);
-    const dynamicPeriod = `Acumulado de ${startStr} a ${endStr}`;
+    const dynamicPeriod = `Investidor Qualificado · Acumulado de ${startStr} a ${endStr}`;
 
     return { items: calculated, period: dynamicPeriod };
   }, []);

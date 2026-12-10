@@ -21,6 +21,7 @@ import {
     getAlignmentLabel,
     calculateRealReturn,
 } from "@/lib/financial-planning"
+import { brl, pct, anos } from "@/lib/format"
 
 // ─── Formatação ────────────────────────────────────────────────────────────────
 const formatBRL = (val: number) =>
@@ -154,10 +155,11 @@ function PlanejamentoContent() {
     const [currentValue, setCurrentValue] = useState(100000)
     const [monthlyContribution, setMonthlyContribution] = useState(3000)
     const [investmentPeriod, setInvestmentPeriod] = useState(20)
-    const [nominalReturn, setNominalReturn] = useState(12)
+    // 9,1% nominal com IPCA de 4,87% equivale a ~4,0% a.a. de retorno real (mesma premissa da página inicial)
+    const [nominalReturn, setNominalReturn] = useState(9.1)
     const [desiredLifestyleCost, setDesiredLifestyleCost] = useState(10000)
     const [desiredLifestyleCostInput, setDesiredLifestyleCostInput] = useState(formatNumber(10000))
-    const [viewMode, setViewMode] = useState<"NOMINAL" | "REAL">("NOMINAL")
+    const [viewMode, setViewMode] = useState<"NOMINAL" | "REAL">("REAL")
     const [saved, setSaved] = useState(false)
 
     useEffect(() => {
@@ -175,7 +177,11 @@ function PlanejamentoContent() {
                         setDesiredLifestyleCost(data.desiredLifestyleCost)
                         setMonthlyContribution(data.monthlyContribution)
                         setInvestmentPeriod(data.investmentPeriod)
-                        if (data.expectedReturn) setNominalReturn(data.expectedReturn)
+                        if (data.expectedReturn) {
+                            // Garante que valores antigos fora da faixa do slider (ex.: 21,5%) sejam mantidos dentro de premissas realistas
+                            const normalizedRet = data.expectedReturn > 20 ? 9.1 : Math.max(4, data.expectedReturn)
+                            setNominalReturn(normalizedRet)
+                        }
                         if (data.currentCapital) setCurrentValue(data.currentCapital)
                     } else if (data.riskProfile) {
                         const profile = data.riskProfile.toUpperCase()
@@ -187,7 +193,7 @@ function PlanejamentoContent() {
                         }
 
                         if (!data.expectedReturn) {
-                            setNominalReturn(returnByProfile[profile] ?? 12)
+                            setNominalReturn(returnByProfile[profile] ?? 9.1)
                         }
                     }
                 }
@@ -291,7 +297,7 @@ function PlanejamentoContent() {
                             value={investmentPeriod}
                             min={1} max={50}
                             onChange={setInvestmentPeriod}
-                            unit=" anos"
+                            unit={investmentPeriod === 1 ? " ano" : " anos"}
                             icon={<CalendarDays className="w-4 h-4" />}
                         />
                         <ArvoSliderControl
@@ -388,7 +394,7 @@ function PlanejamentoContent() {
 
                             <div className="space-y-1">
                                 <p className="text-[10px] uppercase font-bold tracking-[0.2em]" style={{ color: "#94a3b8" }}>
-                                    Patrimônio em {investmentPeriod} anos {viewMode === "REAL" ? "(Poder de Compra de Hoje)" : "(Nominal)"}
+                                    Patrimônio em {anos(investmentPeriod)} {viewMode === "REAL" ? "(Poder de Compra de Hoje)" : "(Nominal)"}
                                 </p>
                                 <motion.h2 key={`${projection?.projectedValue}-${viewMode}`} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="text-2xl sm:text-4xl lg:text-[40px] font-light tracking-tight leading-tight text-white break-words">
                                     {projection ? formatBRL(viewMode === "NOMINAL" ? projection.projectedValue : projection.projectedValueReal) : "R$ 0"}

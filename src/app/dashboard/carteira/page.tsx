@@ -2852,7 +2852,7 @@ export default function MinhaCarteiraPage() {
                         className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#1f674f]/30 bg-[#e8f3ee] hover:bg-[#d5e8de] text-xs font-bold text-[#1f674f] shadow-2xs transition-colors"
                     >
                         <BarChart3 className="w-3.5 h-3.5" />
-                        Visão Mais Retorno
+                        Análise Detalhada
                     </Link>
                     <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#cee2d9] bg-[#edf6f2] px-3 py-1.5 text-xs font-semibold text-[#1f674f]">
                         <ShieldCheck className="w-3.5 h-3.5" /> Alterações salvas
@@ -3398,12 +3398,12 @@ export default function MinhaCarteiraPage() {
               </div>
               <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:20px;">
                 <div class="chart-period-tabs" id="chartPeriodTabs" style="margin:0;">
-                  <button type="button" class="cp-tab" data-months="1">1M</button>
-                  <button type="button" class="cp-tab" data-months="YTD">YTD</button>
-                  <button type="button" class="cp-tab" data-months="12">12M</button>
-                  <button type="button" class="cp-tab" data-months="24">24M</button>
-                  <button type="button" class="cp-tab" data-months="36">36M</button>
-                  <button type="button" class="cp-tab active" data-months="0">MAX</button>
+                  <button type="button" class="cp-tab" data-months="1">1 mês</button>
+                  <button type="button" class="cp-tab" data-months="YTD">No ano</button>
+                  <button type="button" class="cp-tab" data-months="12">12 meses</button>
+                  <button type="button" class="cp-tab" data-months="24">24 meses</button>
+                  <button type="button" class="cp-tab" data-months="36">36 meses</button>
+                  <button type="button" class="cp-tab active" data-months="0">Máx.</button>
                 </div>
                 <p class="sub" id="chartDateRange" style="margin:0; font-size:12px; font-weight:600;">Acumulado desde jan. 23</p>
               </div>

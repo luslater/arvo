@@ -1,6 +1,7 @@
 "use client"
 
-import { Play, PiggyBank, BarChart3, TrendingUp, Globe2, Home, FileText, Lock } from "lucide-react"
+import { Play, PiggyBank, BarChart3, TrendingUp, Globe2, Home, FileText, Lock, Video } from "lucide-react"
+import { EmptyState } from "@/components/ui/arvo-primitives"
 
 export default function EducacaoPage() {
     return (
@@ -110,40 +111,17 @@ export default function EducacaoPage() {
             </div>
 
             {/* Vídeos particulares da equipe */}
-            <div className="bg-dash-surface border border-dash-border rounded-2xl p-6 shadow-sm">
-                <div className="flex items-center justify-between mb-4">
-                    <div className="text-sm font-medium text-dash-text">Vídeos da Equipe ARVO</div>
-                    <div className="text-xs text-dash-text-light">Equipe ARVO (Resp: Lucas Matos, CFP®) · Exclusivos para você</div>
+            <div className="bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] p-6 shadow-[var(--arvo-shadow)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+                    <div className="font-display text-lg font-semibold text-[var(--arvo-ink)]">Vídeos da Equipe ARVO</div>
+                    <div className="text-xs text-[var(--arvo-muted)]">Equipe ARVO · Lucas Matos, CFP®</div>
                 </div>
 
-                <div className="flex flex-col gap-2.5">
-                    <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-dash-border cursor-pointer hover:bg-dash-surface-active transition-colors group">
-                        <div className="w-[72px] h-[44px] bg-dash-accent-light rounded-lg flex flex-shrink-0 items-center justify-center text-[18px] text-dash-accent group-hover:scale-105 transition-transform"><Play className="w-5 h-5" fill="currentColor" /></div>
-                        <div className="flex-1">
-                            <div className="text-[13px] font-medium mb-0.5">Sua carteira em março: análise e próximos passos</div>
-                            <div className="text-[11px] text-dash-text-light">Enviado em 12/03/2026 · 8 min</div>
-                        </div>
-                        <div className="flex-shrink-0"><span className="bg-emerald-100 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-medium border border-emerald-200">Novo</span></div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-dash-border cursor-pointer hover:bg-dash-surface-active transition-colors group">
-                        <div className="w-[72px] h-[44px] bg-dash-accent-light rounded-lg flex flex-shrink-0 items-center justify-center text-[18px] text-dash-accent group-hover:scale-105 transition-transform"><Play className="w-5 h-5" fill="currentColor" /></div>
-                        <div className="flex-1">
-                            <div className="text-[13px] font-medium mb-0.5">Por que seu aporte de R$ 900/mês está no caminho certo</div>
-                            <div className="text-[11px] text-dash-text-light">Enviado em 18/02/2026 · 5 min</div>
-                        </div>
-                        <div className="flex-shrink-0"><span className="bg-emerald-100 text-emerald-700 text-[10px] px-2 py-0.5 rounded-full font-medium border border-emerald-200">Novo</span></div>
-                    </div>
-
-                    <div className="flex items-center gap-3.5 p-3.5 rounded-xl border border-dash-border cursor-pointer hover:bg-dash-surface-active transition-colors group">
-                        <div className="w-[72px] h-[44px] bg-dash-surface-active rounded-lg flex flex-shrink-0 items-center justify-center text-[18px] text-dash-text-muted group-hover:scale-105 transition-transform"><Play className="w-5 h-5" fill="currentColor" /></div>
-                        <div className="flex-1">
-                            <div className="text-[13px] font-medium mb-0.5 text-dash-text-muted">Revisão de objetivos: entrada do apartamento em 2027</div>
-                            <div className="text-[11px] text-dash-text-light">Enviado em 05/01/2026 · 11 min</div>
-                        </div>
-                        <div className="flex-shrink-0"><span className="bg-slate-100 text-slate-500 text-[10px] px-2 py-0.5 rounded-full font-medium border border-slate-200">Assistido</span></div>
-                    </div>
-                </div>
+                <EmptyState
+                    icon={<Video className="w-5 h-5" />}
+                    title="Os vídeos da equipe aparecem aqui"
+                    description="Assim que novos conteúdos e revisões exclusivas em vídeo forem publicados pela equipe ARVO, eles ficarão disponíveis nesta seção."
+                />
             </div>
         </div>
     )

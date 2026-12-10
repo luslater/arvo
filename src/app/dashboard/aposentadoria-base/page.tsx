@@ -4,7 +4,7 @@ import { ArrowLeft, Calculator } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Aposentadoria Base | ARVO",
+  title: "Aposentadoria Base",
   description: "Calculadora de Aposentadoria Base e Coast FIRE com as carteiras de modelo ARVO.",
 };
 

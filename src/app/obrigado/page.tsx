@@ -3,7 +3,7 @@ import { CheckCircle2, Clock, Map, Compass, Calculator, ArrowRight, ShieldCheck 
 import { ArvoLogo } from "@/components/brand/ArvoLogo";
 
 export const metadata = {
-    title: "Mensagem Recebida | ARVO Orientação Financeira",
+    title: "Mensagem Recebida",
     description: "Recebemos seu contato com sucesso. Nossa equipe entrará em contato em até 24 horas úteis.",
 };
 

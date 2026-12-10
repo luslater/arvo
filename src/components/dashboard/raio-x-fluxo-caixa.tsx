@@ -741,16 +741,16 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
       if (savingsRate >= 25) {
         list.push({
           type: "success",
-          title: "Taxa de Poupança de Alta Performance",
-          desc: `Você poupa ${savingsRate.toFixed(1)}% da sua renda líquida todo mês (${formatBRL(monthlySavings)}). Ritmo excepcional de acumulação patrimonial.`,
-          metric: `${savingsRate.toFixed(1)}% poupado`
+          title: "Taxa de Poupança Elevada",
+          desc: `Você poupa ${savingsRate.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da sua renda líquida todo mês (${formatBRL(monthlySavings)}). Ritmo excepcional de acumulação patrimonial.`,
+          metric: `${savingsRate.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% poupado`
         });
       } else if (savingsRate < 10 && totalExpenses <= totalIncomes) {
         list.push({
           type: "warning",
           title: "Capacidade de Poupança Limitada",
-          desc: `Você está poupando apenas ${savingsRate.toFixed(1)}% da renda. Ajustar 1 ou 2 grupos permitirá acelerar sua rota para a independência.`,
-          metric: `${savingsRate.toFixed(1)}% poupado`
+          desc: `Você está poupando apenas ${savingsRate.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% da renda. Ajustar 1 ou 2 grupos permitirá acelerar sua rota para a independência.`,
+          metric: `${savingsRate.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% poupado`
         });
       } else if (totalExpenses > totalIncomes) {
         list.push({
@@ -1845,12 +1845,12 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                               : "bg-emerald-100 text-emerald-700"
                           }`}>
                             {personalInflationMetrics.diffIpca >= 0 ? "+" : ""}
-                            {personalInflationMetrics.diffIpca.toFixed(2)} pp
+                            {personalInflationMetrics.diffIpca.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} pp
                           </span>
                         )}
                       </div>
-                      <div className="text-lg sm:text-xl md:text-2xl font-black text-[#123044] my-1 tabular-nums tracking-tight">
-                        {personalInflationMetrics.ipcaBenchmark.toFixed(2)}%
+                      <div className="text-lg sm:text-xl md:text-2xl font-semibold text-[#123044] my-1 num tracking-tight">
+                        {personalInflationMetrics.ipcaBenchmark.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                       </div>
                       <div className="text-[11px] text-[#667085] truncate">
                         ao ano (referência nacional IBGE)

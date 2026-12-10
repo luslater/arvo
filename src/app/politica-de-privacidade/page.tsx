@@ -3,7 +3,7 @@ import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, CheckCircle2, AlertCircle,
 import { ArvoLogo } from "@/components/brand/ArvoLogo";
 
 export const metadata = {
-    title: "Política de Privacidade e Proteção de Dados | ARVO",
+    title: "Política de Privacidade e Proteção de Dados",
     description: "Política de Privacidade e Proteção de Dados da ARVO / Meu Arvo em estrita conformidade com a LGPD (Lei nº 13.709/2018).",
 };
 

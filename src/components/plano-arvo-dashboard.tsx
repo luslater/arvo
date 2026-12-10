@@ -725,7 +725,7 @@ export default function PlanoArvoDashboard({
                   className="flex items-center gap-1.5 text-xs font-bold text-[#667085] hover:text-[#123044] bg-white border border-[#e4e0d7] px-3.5 py-1.5 rounded-full shadow-xs cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-3.5 h-3.5 rotate-180" />
-                  Voltar para os 7 Marcos
+                  Voltar para os 6 Marcos
                 </button>
               )}
               <span className="text-[11px] font-extrabold text-[#1f674f] uppercase tracking-wider flex items-center gap-1.5">
@@ -764,7 +764,7 @@ export default function PlanoArvoDashboard({
             }`}
           >
             <Eye size={15} />
-            1. Diagnóstico dos 7 Marcos
+            1. Diagnóstico dos 6 Marcos
           </button>
           
           <button 
@@ -847,14 +847,14 @@ export default function PlanoArvoDashboard({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#123044]">
-                    Status Técnico dos 7 Marcos da Rota
+                    Status Técnico dos 6 Marcos da Rota
                   </h3>
                   <p className="text-xs text-[#667085] mt-0.5">
                     Avaliação individualizada baseada exclusivamente nas suas respostas registradas na Jornada.
                   </p>
                 </div>
                 <span className="text-xs font-bold text-[#1f674f] bg-[#e8f1ed] px-3.5 py-1.5 rounded-full border border-[#d6e5de]">
-                  7 de 7 Marcos Analisados
+                  6 Marcos + Suitability Analisados
                 </span>
               </div>
 
@@ -1281,7 +1281,7 @@ export default function PlanoArvoDashboard({
                 onClick={onBack}
                 className="hover:underline text-[#1f674f] cursor-pointer"
               >
-                Revisar os 7 Marcos
+                Revisar os 6 Marcos
               </button>
             )}
           </div>

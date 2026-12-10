@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Calculadora de Inflação | ARVO",
+  title: "Calculadora de Inflação",
   description: "Estime o impacto real da inflação no seu padrão de vida e cesta de consumo com a ARVO.",
 };
 

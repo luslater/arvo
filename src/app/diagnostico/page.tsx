@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import Diagnostic from './report';
 
 export const metadata = {
-  title: 'Seu mapa de independência | ARVO',
+  title: 'Seu mapa de independência',
   robots: { index: false, follow: false }
 };
 

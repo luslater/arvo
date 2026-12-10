@@ -10,7 +10,7 @@ import {
 
 interface FAQItem {
     id: string
-    category: "Metodologia & Fee-Only" | "Bússola & Carteiras" | "Tributação & Previdência" | "Segurança & Conta"
+    category: "Metodologia & fee-only" | "Bússola & Carteiras" | "Tributação & Previdência" | "Segurança & Conta"
     question: string
     answer: string
 }
@@ -18,13 +18,13 @@ interface FAQItem {
 const FAQS: FAQItem[] = [
     {
         id: "fee-only-1",
-        category: "Metodologia & Fee-Only",
-        question: "O que é o modelo Fee-Only e por que a ARVO não recebe comissões?",
-        answer: "No modelo Fee-Only (remuneração direta e transparente), nós não recebemos nenhum rebate, corretagem ou comissão sobre os produtos financeiros recomendados. Isso elimina 100% dos conflitos de interesse habituais do mercado financeiro tradicional, garantindo que toda recomendação seja formulada exclusivamente no melhor interesse do cliente."
+        category: "Metodologia & fee-only",
+        question: "O que é o modelo fee-only e por que a ARVO não recebe comissões?",
+        answer: "No modelo fee-only (remuneração direta e transparente), nós não recebemos nenhum rebate, corretagem ou comissão sobre os produtos financeiros recomendados. Isso elimina 100% dos conflitos de interesse habituais do mercado financeiro tradicional, garantindo que toda recomendação seja formulada exclusivamente no melhor interesse do cliente."
     },
     {
         id: "fee-only-2",
-        category: "Metodologia & Fee-Only",
+        category: "Metodologia & fee-only",
         question: "Qual a diferença entre a consultoria ARVO e uma assessoria de investimentos de corretora?",
         answer: "Assessorias tradicionais ganham comissões por produtos vendidos (spreads, taxas de carregamento, rebates de fundos). Na ARVO, atuamos com planejamento financeiro patrimonial independente, suitability fiduciário e alocação de carteiras sem vínculos com produtos embutidos."
     },
@@ -32,7 +32,7 @@ const FAQS: FAQItem[] = [
         id: "bussola-1",
         category: "Bússola & Carteiras",
         question: "Como a Bússola calcula as proporções entre Abrigo, Ritmo, Visão e Oceano?",
-        answer: "A Bússola utiliza as respostas do seu diagnóstico de 7 Marcos (em especial o Marco 7 de Suitability) para mensurar 4 dimensões técnicas: tolerância emocional a oscilações, capacidade de absorver perdas de curto prazo, horizonte de tempo dos objetivos e necessidade de liquidez. A partir desses vetores, os pesos de cada classe de ativo são calibrados dinamicamente."
+        answer: "A Bússola utiliza as respostas do seu diagnóstico de 6 Marcos e do Suitability para mensurar 4 dimensões técnicas: tolerância emocional a oscilações, capacidade de absorver perdas de curto prazo, horizonte de tempo dos objetivos e necessidade de liquidez. A partir desses vetores, os pesos de cada classe de ativo são calibrados dinamicamente."
     },
     {
         id: "bussola-2",
@@ -71,7 +71,7 @@ export default function AjudaPage() {
     const [openFaq, setOpenFaq] = useState<string | null>("fee-only-1")
     const [selectedCategory, setSelectedCategory] = useState<string>("Todos")
 
-    const categories = ["Todos", "Metodologia & Fee-Only", "Bússola & Carteiras", "Tributação & Previdência", "Segurança & Conta"]
+    const categories = ["Todos", "Metodologia & fee-only", "Bússola & Carteiras", "Tributação & Previdência", "Segurança & Conta"]
 
     const filteredFaqs = useMemo(() => {
         return FAQS.filter(faq => {
@@ -105,7 +105,7 @@ export default function AjudaPage() {
                     <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-dash-text-light" />
                     <input 
                         type="text" 
-                        placeholder="Buscar dúvidas por palavra-chave (ex: Fee-Only, PGBL, Bússola, Rebalanceamento)..."
+                        placeholder="Buscar dúvidas por palavra-chave (ex: fee-only, PGBL, Bússola, Rebalanceamento)..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-white border border-dash-border shadow-xs text-sm text-dash-text placeholder:text-dash-text-light/60 outline-none focus:border-dash-accent transition-colors"

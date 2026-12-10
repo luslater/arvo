@@ -98,25 +98,25 @@ export default function DashboardPortfoliosPage() {
                         className={`px-3.5 py-1.5 text-[12px] font-semibold rounded-lg transition-colors ${isIQ ? "bg-dash-accent text-white shadow-sm" : "text-dash-text-muted hover:text-dash-text"
                             }`}
                     >
-                        Qualificado
+                        Investidor Qualificado
                     </button>
                 </div>
             </div>
 
-            {/* Banner para Visão Mais Retorno */}
-            <div className="mb-6 bg-[#FAF8F5] border border-[#E4E0D7] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+            {/* Banner para Análise Detalhada */}
+            <div className="mb-6 bg-[var(--arvo-paper)] border border-[var(--arvo-line)] rounded-[16px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#E8F3EE] text-[#1F674F] flex items-center justify-center font-bold shrink-0">
+                    <div className="w-10 h-10 rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)] flex items-center justify-center font-semibold shrink-0">
                         <BarChart3 className="w-5 h-5" />
                     </div>
                     <div>
-                        <div className="text-xs font-bold text-[#123044]">Nova Visão Analítica (Estilo Mais Retorno)</div>
-                        <div className="text-[11px] text-[#5A6878]">Veja rentabilidade mês a mês, volatilidade, Sharpe e consistência das 27 carteiras ARVO.</div>
+                        <div className="text-sm font-semibold text-[var(--arvo-ink)]">Análise Detalhada de Carteiras</div>
+                        <div className="text-xs text-[var(--arvo-muted)]">Veja rentabilidade mês a mês, volatilidade, Sharpe e consistência das 27 carteiras ARVO.</div>
                     </div>
                 </div>
                 <Link
                     href={`/dashboard/analise-carteiras?family=${isIQ ? "Qualificado" : "Geral"}`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1F674F] hover:bg-[#174F3D] text-white text-xs font-bold transition-colors whitespace-nowrap self-start sm:self-auto"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[12px] bg-[var(--arvo-primary)] hover:bg-[var(--arvo-primary-hover)] text-white text-xs font-semibold transition-colors whitespace-nowrap self-start sm:self-auto"
                 >
                     Abrir Análise de Carteiras
                     <ArrowRight className="w-3.5 h-3.5" />

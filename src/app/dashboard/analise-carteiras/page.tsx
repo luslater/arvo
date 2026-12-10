@@ -43,9 +43,9 @@ import {
 } from "@/lib/portfolio-analytics"
 
 const FAMILY_OPTIONS = [
-    { id: "Geral", label: "Geral Normal", description: "Acima de R$ 100k" },
-    { id: "Geral Light", label: "Geral Light", description: "Até R$ 100k" },
-    { id: "Qualificado", label: "Qualificado (IQ)", description: "Acima de R$ 1M" },
+    { id: "Geral Light", label: "Geral Light", description: "Até R$ 100 mil" },
+    { id: "Geral", label: "Investidor Geral", description: "Acima de R$ 100 mil" },
+    { id: "Qualificado", label: "Investidor Qualificado", description: "Acima de R$ 1 milhão" },
 ]
 
 function formatPct(val: number | null | undefined, digits: number = 2, withSign: boolean = true): string {
@@ -153,12 +153,12 @@ function AnaliseCarteirasContent() {
             {/* Header / Identity Banner */}
             <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-3xl p-6 md:p-8 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-4 mb-5 border-b border-[#E4E0D7]/60 pb-4">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-[#8D97A5] tracking-wide uppercase">
-                        <Link href="/dashboard" className="hover:text-[#123044] transition-colors">Dashboard</Link>
+                    <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6B75] tracking-wide uppercase">
+                        <Link href="/dashboard" className="hover:text-[#123044] transition-colors">Painel</Link>
                         <ChevronRight className="w-3.5 h-3.5" />
                         <Link href="/dashboard/carteira" className="hover:text-[#123044] transition-colors">Carteiras</Link>
                         <ChevronRight className="w-3.5 h-3.5" />
-                        <span className="text-[#1F674F] font-bold">Análise Detalhada (Estilo Mais Retorno)</span>
+                        <span className="text-[var(--arvo-primary)] font-semibold">Análise Detalhada</span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -183,29 +183,29 @@ function AnaliseCarteirasContent() {
                             <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#123044] tracking-tight">
                                 ARVO {selectedProfile}
                             </h1>
-                            <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-[#123044] text-[#FAF8F5]">
-                                {selectedFamily === "Geral Light" ? "Light (até R$ 100k)" : selectedFamily === "Qualificado" ? "Qualificado (IQ)" : "Geral Normal (> R$ 100k)"}
+                            <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#123044] text-[#FFFFFF]">
+                                {selectedFamily === "Geral Light" ? "Geral Light" : selectedFamily === "Qualificado" ? "Investidor Qualificado" : "Investidor Geral"}
                             </span>
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F0ECE1] text-[#123044] border border-[#E4E0D7]">
-                                Benchmark: CDI
+                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--arvo-paper)] text-[#123044] border border-[var(--arvo-line)]">
+                                Referência: CDI
                             </span>
                         </div>
-                        <p className="text-sm text-[#5A6878] max-w-3xl leading-relaxed">
-                            Análise estatística completa e histórico de rentabilidade cota a cota no padrão visual Mais Retorno. 
+                        <p className="text-sm text-[var(--arvo-muted)] max-w-3xl leading-relaxed">
+                            Análise estatística completa e histórico de rentabilidade cota a cota das carteiras ARVO.
                             Histórico de <strong>Jan/2023 a Nov/2026</strong> baseado na Planilha Oficial de Gestão ARVO.
                         </p>
                     </div>
 
                     {/* Quick Profile Summary Badge */}
-                    <div className="shrink-0 flex items-center gap-4 bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs">
-                        <div className="w-12 h-12 rounded-xl bg-[#E8F3EE] text-[#1F674F] flex items-center justify-center font-bold text-lg font-serif">
+                    <div className="shrink-0 flex items-center gap-4 bg-[#FFFFFF] border border-[var(--arvo-line)] rounded-[16px] p-4 shadow-[var(--arvo-shadow)]">
+                        <div className="w-12 h-12 rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)] flex items-center justify-center font-semibold text-lg font-display">
                             {selectedProfile.charAt(0)}
                         </div>
                         <div>
-                            <div className="text-[11px] font-bold text-[#8D97A5] uppercase tracking-wider">Estratégia ARVO</div>
-                            <div className="text-base font-bold text-[#123044]">Robustez 360°</div>
-                            <div className="text-xs font-semibold text-[#1F674F]">
-                                {assets.length} ativos selecionados
+                            <div className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-wider">Composição</div>
+                            <div className="text-base font-semibold text-[var(--arvo-ink)] num">{assets.length} ativos selecionados</div>
+                            <div className="text-xs font-medium text-[var(--arvo-primary)]">
+                                {selectedFamily === "Geral Light" ? "Geral Light" : selectedFamily === "Qualificado" ? "Investidor Qualificado" : "Investidor Geral"}
                             </div>
                         </div>
                     </div>
@@ -381,8 +381,8 @@ function AnaliseCarteirasContent() {
                         <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
                             Evolução da Rentabilidade da Carteira
                         </h2>
-                        <p className="text-xs text-[#5A6878] mt-0.5">
-                            Comparativo histórico de retorno acumulado (base 0%) contra benchmarks de mercado
+                        <p className="text-xs text-[var(--arvo-muted)] mt-0.5">
+                            Comparativo histórico de retorno acumulado (base 0%) contra referências de mercado
                         </p>
                     </div>
 
@@ -422,11 +422,11 @@ function AnaliseCarteirasContent() {
                         {/* Time Windows */}
                         <div className="flex items-center gap-1 bg-[#FAF8F5] border border-[#E4E0D7] rounded-xl p-1">
                             {[
-                                { label: "6M", val: 6 },
-                                { label: "12M", val: 12 },
-                                { label: "24M", val: 24 },
-                                { label: "36M", val: 36 },
-                                { label: "MÁX", val: 0 },
+                                { label: "6 meses", val: 6 },
+                                { label: "12 meses", val: 12 },
+                                { label: "24 meses", val: 24 },
+                                { label: "36 meses", val: 36 },
+                                { label: "Máx.", val: 0 },
                             ].map(item => (
                                 <button
                                     key={item.label}
@@ -658,8 +658,8 @@ function AnaliseCarteirasContent() {
                     <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
                         Índices de Rentabilidade & Volatilidade
                     </h2>
-                    <p className="text-xs text-[#5A6878] mt-0.5">
-                        Performance consolidada por janelas móveis de investimento
+                    <p className="text-xs text-[var(--arvo-muted)] mt-0.5">
+                        Desempenho consolidado por janelas móveis de investimento
                     </p>
                 </div>
 
