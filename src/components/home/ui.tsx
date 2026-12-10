@@ -11,10 +11,9 @@ export function Diag({ className = "" }: { className?: string }) {
 
 export function Eyebrow({ children, tone = "ve" }: { children: React.ReactNode; tone?: "ve" | "light" }) {
   return (
-    <p className={`ah-eyebrow ah-eyebrow--${tone}`}>
-      <Diag />
-      <span>{children}</span>
-    </p>
+    <span className={`ah-eyebrow ah-eyebrow--${tone}`}>
+      {children}
+    </span>
   );
 }
 
@@ -54,9 +53,9 @@ export function Icon({ name, size = 24, className = "" }: { name: keyof typeof p
       height={size}
       fill="none"
       stroke="currentColor"
-      strokeWidth={2}
-      strokeLinejoin="miter"
-      strokeLinecap="butt"
+      strokeWidth={1.6}
+      strokeLinejoin="round"
+      strokeLinecap="round"
       aria-hidden="true"
     >
       {paths[name]}
