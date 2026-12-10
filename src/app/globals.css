@@ -1,249 +1,167 @@
 @import "tailwindcss";
+@import "../styles/arvo-tokens.css";
 
 @theme {
-  /* Dashboard Colors — ARVO Official Design Tokens */
-  --color-cartula: #f5f6f4;
-  --color-profundo: #123044;
-  --color-farol: #C08A34;
-  --color-farol-light: #FBF4E8;
-  --color-recife: #B34A3C;
-  --color-recife-light: #FBEAEA;
-  --color-espuma: #FFFFFF;
-  --color-grafite: #4b5560;
-  --color-marola: #dde1e3;
-  --color-alga: #2b6e76;
-  --color-alga-light: #e3eeef;
-  --color-nevoeiro: #8a949e;
+  /* Superfícies & Estrutura — ARVO Design Tokens */
+  --color-arvo-bg: #FDFCFB;
+  --color-arvo-paper: #F5F6F4;
+  --color-arvo-surface: #FFFFFF;
+  --color-arvo-line: #DDE1E3;
+  --color-arvo-line-soft: #EEF0F1;
 
-  /* Aliases for consistency across Dashboard */
-  --color-dash-bg: #f5f6f4;
+  /* Texto */
+  --color-arvo-ink: #123044;
+  --color-arvo-ink-2: #3F515C;
+  --color-arvo-muted: #5B6B75;
+
+  /* Marca */
+  --color-arvo-primary: #2B6E76;
+  --color-arvo-primary-hover: #245E65;
+  --color-arvo-primary-tint: #E3EEEF;
+  --color-arvo-navy: #123044;
+
+  /* Estados */
+  --color-arvo-positive: #2F8466;
+  --color-arvo-positive-tint: #E8F1ED;
+  --color-arvo-attention: #A0772F;
+  --color-arvo-attention-tint: #F6EEDF;
+  --color-arvo-negative: #B42318;
+  --color-arvo-negative-tint: #FBEAE8;
+
+  /* Carteiras (paleta única em todo o site e plataforma) */
+  --color-carteira-abrigo: #BFA075;
+  --color-carteira-ritmo: #4FA080;
+  --color-carteira-visao: #123044;
+  --color-carteira-oceano: #2B6E76;
+
+  /* Aliases semânticos usados no Dashboard */
+  --color-cartula: #F5F6F4;
+  --color-profundo: #123044;
+  --color-farol: #A0772F;
+  --color-farol-light: #F6EEDF;
+  --color-recife: #B42318;
+  --color-recife-light: #FBEAE8;
+  --color-espuma: #FFFFFF;
+  --color-grafite: #3F515C;
+  --color-marola: #DDE1E3;
+  --color-alga: #2B6E76;
+  --color-alga-light: #E3EEEF;
+  --color-nevoeiro: #5B6B75;
+
+  --color-dash-bg: #FDFCFB;
   --color-dash-surface: #FFFFFF;
-  --color-dash-surface-active: #eef0ee;
-  --color-dash-border: #dde1e3;
+  --color-dash-surface-active: #F5F6F4;
+  --color-dash-border: #DDE1E3;
   --color-dash-border-strong: rgba(18, 48, 68, 0.18);
   --color-dash-text: #123044;
-  --color-dash-text-muted: #4b5560;
-  --color-dash-text-light: #8a949e;
-  --color-dash-accent: #2b6e76;
-  --color-dash-accent-light: #e3eeef;
-  --color-dash-accent-mid: #235c63;
-  --color-dash-danger: #B34A3C;
-  --color-dash-danger-light: #FBEAEA;
-  --color-dash-amber: #C08A34;
-  --color-dash-amber-light: #FBF4E8;
+  --color-dash-text-muted: #3F515C;
+  --color-dash-text-light: #5B6B75;
+  --color-dash-accent: #2B6E76;
+  --color-dash-accent-light: #E3EEEF;
+  --color-dash-accent-mid: #245E65;
+  --color-dash-danger: #B42318;
+  --color-dash-danger-light: #FBEAE8;
+  --color-dash-amber: #A0772F;
+  --color-dash-amber-light: #F6EEDF;
   --color-dash-blue: #123044;
-  --color-dash-blue-light: #e8eeef;
+  --color-dash-blue-light: #E3EEEF;
 
-  /* Fonts */
-  --font-serif: var(--font-inter-tight, 'Inter Tight'), 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-inter-tight, 'Inter Tight'), var(--font-inter, 'Inter'), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter, 'Inter'), 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  /* ARVO Primary & Profiles */
-  --color-arvo-primary: #2b6e76;
-
-  --color-abrigo-primary: #C9B8A3;
-  --color-abrigo-secondary: #A89178;
-  --color-abrigo-accent: #8B7355;
-
-  --color-ritmo-primary: #A8C5A1;
-  --color-ritmo-secondary: #7FA876;
-  --color-ritmo-accent: #5D8C54;
-
-  --color-visao-primary: #A3BFD9;
-  --color-visao-secondary: #7BA3C4;
-  --color-visao-accent: #5687AF;
-
-  --color-oceano-primary: #89C4D4;
-  --color-oceano-secondary: #5EADC0;
-  --color-oceano-accent: #3D96AB;
+  /* Tipografia — apenas Inter Tight (títulos) e Inter (corpo e números tabulares) */
+  --font-serif: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-/* ARVO Design System - Pastel Palette */
-:root {
-  --font-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  --font-dm-serif: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-  --font-dm-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-
-  /* Base Colors */
-  --arvo-white: #FDFCFB;
-  --arvo-beige: #F5F1E8;
-  --arvo-cream: #E8E4D9;
-  --arvo-gray-50: #F9FAFB;
-  --arvo-gray-100: #F3F4F6;
-  --arvo-gray-200: #E5E7EB;
-  --arvo-gray-600: #6B7280;
-  --arvo-gray-900: #111827;
-
-  /* Abrigo (Conservadora) - Tons de Bege/Marrom */
-  --abrigo-primary: #C9B8A3;
-  --abrigo-secondary: #A89178;
-  --abrigo-accent: #8B7355;
-
-  /* Ritmo (Moderada) - Tons de Verde Suave */
-  --ritmo-primary: #A8C5A1;
-  --ritmo-secondary: #7FA876;
-  --ritmo-accent: #5D8C54;
-
-  /* Visão (Arrojada) - Tons de Azul */
-  --visao-primary: #A3BFD9;
-  --visao-secondary: #7BA3C4;
-  --visao-accent: #5687AF;
-
-  /* Oceano (Internacional) - Tons de Azul Oceano */
-  --oceano-primary: #89C4D4;
-  --oceano-secondary: #5EADC0;
-  --oceano-accent: #3D96AB;
-
-  /* Modern Accent Colors - Inspired by Nubank, Revolut */
-  --primary: #4F46E5;
-  /* Indigo vibrante */
-  --primary-hover: #4338CA;
-  --success: #10B981;
-  /* Verde */
-  --warning: #F59E0B;
-  /* Âmbar */
-  --danger: #EF4444;
-  /* Vermelho */
-  --info: #3B82F6;
-  /* Azul */
-
-  /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-success: linear-gradient(135deg, #10B981 0%, #059669 100%);
-  --gradient-purple: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
-}
-
-/* Light theme (default) - Always use dark text on light backgrounds */
+/* Base global clara e consistente */
 * {
-  border-color: var(--arvo-gray-200);
+  border-color: var(--arvo-line);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--arvo-white);
-  color: var(--arvo-gray-900);
+  background-color: var(--arvo-bg);
+  color: var(--arvo-ink);
+  font-family: var(--arvo-font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Force light mode - override any dark mode classes */
 .light,
 body.light {
-  background-color: var(--arvo-white) !important;
-  color: var(--arvo-gray-900) !important;
+  background-color: var(--arvo-bg) !important;
+  color: var(--arvo-ink) !important;
 }
 
-/* ─── GARANTIA GLOBAL DE ALTO CONTRASTE EM FUNDOS AZUIS E ESCUROS EM TODO O SITE ─── */
+/* Números sempre tabulares mesmo quando classes legadas font-mono forem encontradas */
+.font-mono {
+  font-family: var(--arvo-font-sans) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Garantia de contraste em botões/avatares/etiquetas azul-marinho */
 .bg-\[\#123044\],
-.bg-\[\#0F2A3D\],
-.bg-\[\#1E3A5F\],
-.bg-\[\#0A192F\],
-.bg-\[\#0A0A0A\],
 .bg-dash-text,
 .bg-dash-blue,
-.bg-profundo,
-.bg-slate-900,
-.bg-slate-950,
-[data-theme="dark"] {
-  color: #FFFFFF !important;
-}
-
-/* Garante texto branco legível em containers azuis/escuros sem sobrescrever classes de cor explícitas */
-.bg-\[\#123044\] div:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] span:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] p:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] h1:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] h2:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] h3:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] h4:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#123044\] strong:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] div:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] span:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] p:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] h1:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] h2:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] h3:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0F2A3D\] strong:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#1E3A5F\] div:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#1E3A5F\] span:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#1E3A5F\] p:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0A192F\] div:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0A192F\] span:not([class*="text-"]):not([style*="color"]),
-.bg-\[\#0A192F\] p:not([class*="text-"]):not([style*="color"]) {
+.bg-profundo {
   color: #FFFFFF;
 }
 
-/* Recharts Tooltips com contraste garantido */
+/* Recharts Tooltips no padrão ARVO */
 .recharts-default-tooltip {
   border-radius: 12px !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25) !important;
+  border: 1px solid var(--arvo-line) !important;
+  background-color: var(--arvo-surface) !important;
+  box-shadow: var(--arvo-shadow) !important;
+  font-family: var(--arvo-font-sans) !important;
+  font-variant-numeric: tabular-nums;
 }
 .recharts-tooltip-label {
-  color: inherit !important;
+  color: var(--arvo-ink) !important;
+  font-weight: 600 !important;
 }
 .recharts-tooltip-item {
-  color: inherit !important;
+  color: var(--arvo-ink-2) !important;
 }
 
-[data-theme="dark"],
-[data-theme="dark"] * {
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Dark theme */
-.dark {
-  --arvo-white: #0F0F0F;
-  --arvo-beige: #1C1C1C;
-  --arvo-cream: #2A2A2A;
-  --arvo-gray-50: #18181B;
-  --arvo-gray-100: #27272A;
-  --arvo-gray-200: #3F3F46;
-  --arvo-gray-600: #A1A1AA;
-  --arvo-gray-900: #FAFAFA;
-}
-
-.dark * {
-  border-color: rgb(63 63 70);
-}
-
-.dark body {
-  background-color: #0A0A0A;
-  color: rgb(250 250 250);
-}
-
-/* Utility classes for portfolio colors */
+/* Classes utilitárias unificadas das carteiras ARVO */
 .bg-abrigo {
-  background-color: var(--abrigo-primary);
+  background-color: var(--carteira-abrigo);
 }
-
 .bg-ritmo {
-  background-color: var(--ritmo-primary);
+  background-color: var(--carteira-ritmo);
 }
-
 .bg-visao {
-  background-color: var(--visao-primary);
+  background-color: var(--carteira-visao);
 }
-
 .bg-oceano {
-  background-color: var(--oceano-primary);
+  background-color: var(--carteira-oceano);
 }
-
 .text-abrigo {
-  color: var(--abrigo-accent);
+  color: var(--carteira-abrigo);
 }
-
 .text-ritmo {
-  color: var(--ritmo-accent);
+  color: var(--carteira-ritmo);
 }
-
 .text-visao {
-  color: var(--visao-accent);
+  color: var(--carteira-visao);
+}
+.text-oceano {
+  color: var(--carteira-oceano);
 }
 
-.text-oceano {
-  color: var(--oceano-accent);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Print Stylesheet for ARVO Diagnostic Report */
@@ -252,14 +170,14 @@ body.light {
     size: A4;
     margin: 14mm 12mm;
   }
-  
+
   .no-print {
     display: none !important;
   }
 
   body, html {
     background: #ffffff !important;
-    color: #112b3b !important;
+    color: #123044 !important;
     font-size: 10pt !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;

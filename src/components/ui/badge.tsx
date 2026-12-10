@@ -3,21 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-    "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold leading-5 transition-colors",
     {
         variants: {
             variant: {
-                default:
-                    "border-transparent bg-primary text-primary-foreground hover:bg-primary/80",
-                secondary:
-                    "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-                destructive:
-                    "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80",
-                outline: "text-foreground",
+                default: "border-transparent bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)]",
+                primary: "border-transparent bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)]",
+                neutral: "border-[var(--arvo-line)] bg-[var(--arvo-paper)] text-[var(--arvo-ink-2)]",
+                secondary: "border-[var(--arvo-line)] bg-[var(--arvo-paper)] text-[var(--arvo-ink-2)]",
+                positive: "border-transparent bg-[var(--arvo-positive-tint)] text-[var(--arvo-positive)]",
+                attention: "border-transparent bg-[var(--arvo-attention-tint)] text-[var(--arvo-attention)]",
+                negative: "border-transparent bg-[var(--arvo-negative-tint)] text-[var(--arvo-negative)]",
+                destructive: "border-transparent bg-[var(--arvo-negative-tint)] text-[var(--arvo-negative)]",
+                outline: "border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)]",
             },
         },
         defaultVariants: {
-            variant: "default",
+            variant: "primary",
         },
     }
 )

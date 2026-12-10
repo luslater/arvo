@@ -1,0 +1,162 @@
+/* ARVO — Fonte única de tokens de design (site público + área logada).
+ * Referência: plano-antigravity-site-arvo.md (Fase 0) e arvo-home-v2.html.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Superfícies */
+  --arvo-bg: #FDFCFB;
+  --arvo-paper: #F5F6F4;
+  --arvo-surface: #FFFFFF;
+  --arvo-line: #DDE1E3;
+  --arvo-line-soft: #EEF0F1;
+
+  /* Texto */
+  --arvo-ink: #123044;
+  --arvo-ink-2: #3F515C;
+  --arvo-muted: #5B6B75;
+
+  /* Marca */
+  --arvo-primary: #2B6E76;
+  --arvo-primary-hover: #245E65;
+  --arvo-primary-tint: #E3EEEF;
+  --arvo-navy: #123044;
+  --arvo-navy-hover: #1A3F57;
+
+  /* Estados — somente para significado, nunca decoração */
+  --arvo-positive: #2F8466;
+  --arvo-positive-tint: #E8F1ED;
+  --arvo-attention: #A0772F;
+  --arvo-attention-tint: #F6EEDF;
+  --arvo-negative: #B42318;
+  --arvo-negative-tint: #FBEAE8;
+
+  /* Carteiras — mesmas cores em todo o site e plataforma */
+  --carteira-abrigo: #BFA075;
+  --carteira-ritmo: #4FA080;
+  --carteira-visao: #123044;
+  --carteira-oceano: #2B6E76;
+
+  /* Referências (benchmarks) */
+  --ref-cdi: #8A918A;
+  --ref-ipca: #A0772F;
+  --ref-ibov: #5B6B75;
+
+  /* Classes de ativo (alocação) */
+  --classe-rf: #123044;
+  --classe-inflacao: #2B6E76;
+  --classe-multi: #4FA080;
+  --classe-acoes-br: #7FA9AE;
+  --classe-intl: #BFA075;
+  --classe-caixa: #C9D6D8;
+
+  /* Tipografia */
+  --arvo-font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --arvo-font-display: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Forma e sombra */
+  --arvo-radius-card: 16px;
+  --arvo-radius-control: 12px;
+  --arvo-radius-pill: 999px;
+  --arvo-shadow: 0 1px 2px rgba(18, 48, 68, 0.04), 0 8px 24px rgba(18, 48, 68, 0.06);
+  --arvo-shadow-nav: 0 6px 24px rgba(18, 48, 68, 0.06);
+}
+
+/* Utilitários globais de tipografia e marca */
+.num {
+  font-family: var(--arvo-font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.arvo-heading {
+  font-family: var(--arvo-font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--arvo-ink);
+}
+
+.arvo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--arvo-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--arvo-primary);
+  line-height: 1.2;
+}
+
+.arvo-eyebrow::before {
+  content: "";
+  width: 3px;
+  height: 12px;
+  background: var(--arvo-primary);
+  transform: skewX(-20deg);
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.arvo-card {
+  background: var(--arvo-surface);
+  border: 1px solid var(--arvo-line);
+  border-radius: var(--arvo-radius-card);
+  box-shadow: var(--arvo-shadow);
+}
+
+.arvo-card-tint {
+  background: var(--arvo-primary-tint);
+  border: 1px solid var(--arvo-line);
+  border-radius: var(--arvo-radius-card);
+  box-shadow: none;
+}
+
+/* Sliders nativos padronizados */
+input[type="range"].arvo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 36px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+}
+
+input[type="range"].arvo-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--arvo-primary) var(--p, 0%), #E3E7E9 var(--p, 0%));
+}
+
+input[type="range"].arvo-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #E3E7E9;
+}
+
+input[type="range"].arvo-range::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--arvo-primary);
+}
+
+input[type="range"].arvo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--arvo-surface);
+  border: 2px solid var(--arvo-primary);
+  margin-top: -9px;
+  box-shadow: 0 2px 6px rgba(18, 48, 68, 0.12);
+}
+
+input[type="range"].arvo-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--arvo-surface);
+  border: 2px solid var(--arvo-primary);
+}

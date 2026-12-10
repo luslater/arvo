@@ -4,30 +4,33 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-    "inline-flex items-center justify-center whitespace-nowrap rounded-full text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 active:scale-95",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[12px] text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--arvo-primary)] disabled:pointer-events-none disabled:opacity-50",
     {
         variants: {
             variant: {
-                default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl hover:shadow-primary/20",
-                destructive:
-                    "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-                outline:
-                    "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+                default: "bg-[var(--arvo-primary)] text-white hover:bg-[var(--arvo-primary-hover)]",
+                primary: "bg-[var(--arvo-primary)] text-white hover:bg-[var(--arvo-primary-hover)]",
+                conclude: "bg-[var(--arvo-navy)] text-[var(--arvo-paper)] hover:bg-[var(--arvo-navy-hover)]",
                 secondary:
-                    "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-                ghost: "hover:bg-accent hover:text-accent-foreground",
-                link: "text-primary underline-offset-4 hover:underline",
-                premium: "bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-lg hover:shadow-xl hover:shadow-purple-500/25 border-0",
+                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[#B9C3C7] hover:bg-[var(--arvo-paper)]",
+                outline:
+                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[#B9C3C7] hover:bg-[var(--arvo-paper)]",
+                ghost: "bg-transparent text-[var(--arvo-primary)] hover:bg-[var(--arvo-primary-tint)]",
+                destructive:
+                    "bg-[var(--arvo-negative)] text-white hover:opacity-90",
+                link: "text-[var(--arvo-primary)] underline-offset-4 hover:underline",
+                premium: "bg-[var(--arvo-primary)] text-white hover:bg-[var(--arvo-primary-hover)]",
             },
             size: {
-                default: "h-10 px-6 py-2",
-                sm: "h-9 rounded-md px-3",
-                lg: "h-12 rounded-full px-8 text-base",
+                default: "h-11 px-5 text-sm",
+                sm: "h-9 px-3.5 text-xs",
+                compact: "h-9 px-3.5 text-sm",
+                lg: "h-12 px-6 text-base",
                 icon: "h-10 w-10",
             },
         },
         defaultVariants: {
-            variant: "default",
+            variant: "primary",
             size: "default",
         },
     }
