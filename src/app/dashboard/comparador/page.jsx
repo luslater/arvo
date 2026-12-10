@@ -8,12 +8,12 @@ import { Scale, CheckCircle, Plus, Trash2, Shield, TrendingUp, HelpCircle, Eye, 
 
 // ARVO Theme Tokens
 const T = {
-  bg: "#f6f4ef",
+  bg: "#F5F6F4",
   card: "#ffffff",
-  border: "#e4e0d7",
-  borderLight: "#f0ece1",
+  border: "#DDE1E3",
+  borderLight: "#EEF0F1",
   text: "#123044",
-  textMuted: "#667085",
+  textMuted: "#5B6B75",
   textDim: "#475467",
   accent: "#4fa080",
   accentSoft: "#4fa08018",
@@ -232,8 +232,8 @@ function Slider({ label, unit, value, min, max, step, onChange, color = T.accent
   return (
     <div className="mb-3">
       <div className="flex justify-between items-baseline mb-1">
-        <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider">{label}</span>
-        <span className="font-mono text-xs font-bold" style={{ color }}>
+        <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">{label}</span>
+        <span className="num text-xs font-bold" style={{ color }}>
           {String(value).replace(".", ",")} {unit}
         </span>
       </div>
@@ -343,7 +343,7 @@ function ComparadorContent() {
   }, [deferRate, deferFee, months, initial]);
 
   return (
-    <div className="min-h-screen bg-[#f6f4ef] font-sans pb-12">
+    <div className="min-h-screen bg-[#F5F6F4] font-sans pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         
         {/* HEADER */}
@@ -372,7 +372,7 @@ function ComparadorContent() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
               <div>
-                <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Aporte Inicial</label>
+                <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Aporte Inicial</label>
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 font-bold text-sm">R$</span>
                   <input
@@ -393,16 +393,16 @@ function ComparadorContent() {
               </div>
             </div>
             <div className="flex gap-2 mt-4 pt-4 border-t border-gray-100">
-              <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider mt-1 mr-2">Cenários:</span>
-              <button onClick={() => applyScenario(14.15, 5.30)} className="px-3 py-1.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Juros de Hoje</button>
-              <button onClick={() => applyScenario(13.00, 4.75)} className="px-3 py-1.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Focus 12-24m</button>
-              <button onClick={() => applyScenario(10.50, 3.70)} className="px-3 py-1.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Convergência</button>
+              <span className="text-xs font-bold text-gray-500 uppercase tracking-wider mt-1 mr-2">Cenários:</span>
+              <button onClick={() => applyScenario(14.15, 5.30)} className="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Juros de Hoje</button>
+              <button onClick={() => applyScenario(13.00, 4.75)} className="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Focus 12-24m</button>
+              <button onClick={() => applyScenario(10.50, 3.70)} className="px-3 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200">Convergência</button>
             </div>
           </div>
           
           {best && (
             <div className="bg-white rounded-2xl border p-6 shadow-sm flex flex-col justify-center" style={{ borderColor: colorOf(assets.findIndex((a) => a.id === best.asset.id)), borderWidth: '2px' }}>
-              <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Melhor líquido</p>
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Melhor líquido</p>
               <div className="font-sans text-2xl font-bold mb-1" style={{ color: T.text }}>
                 {fmtBRL(best.net)}
               </div>
@@ -452,7 +452,7 @@ function ComparadorContent() {
                   </select>
                   
                   {!presentMode && (
-                    <div className="text-[10px] text-gray-500 font-medium mb-4 leading-tight bg-gray-50 p-2 rounded-lg flex items-start gap-1.5">
+                    <div className="text-xs text-gray-500 font-medium mb-4 leading-tight bg-gray-50 p-2 rounded-lg flex items-start gap-1.5">
                       <Shield size={12} className="flex-shrink-0 mt-0.5 opacity-50" />
                       <span>{t.regime}</span>
                     </div>
@@ -462,7 +462,7 @@ function ComparadorContent() {
                     {t.fields.map((f) =>
                       f.kind === "select" ? (
                         <div key={f.key}>
-                          <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">{f.label}</label>
+                          <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">{f.label}</label>
                           <select
                             value={a.params[f.key]}
                             onChange={(e) => updateParam(a.id, f.key, e.target.value)}
@@ -501,13 +501,13 @@ function ComparadorContent() {
           <div className="h-[400px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                <CartesianGrid stroke="#f0ece1" strokeDasharray="3 3" vertical={false} />
-                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#667085", fontWeight: 600 }} tickFormatter={(m) => `${m}m`} axisLine={false} tickLine={false} dy={10} />
-                <YAxis tick={{ fontSize: 11, fill: "#667085", fontFamily: "monospace" }} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : v)} axisLine={false} tickLine={false} width={45} />
+                <CartesianGrid stroke="#EEF0F1" strokeDasharray="3 3" vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#5B6B75", fontWeight: 600 }} tickFormatter={(m) => `${m}m`} axisLine={false} tickLine={false} dy={10} />
+                <YAxis tick={{ fontSize: 11, fill: "#5B6B75", fontFamily: "monospace" }} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : v)} axisLine={false} tickLine={false} width={45} />
                 <Tooltip
                   formatter={(v, name) => [fmtBRL2(v), <span className="font-bold text-[#123044]">{name}</span>]}
                   labelFormatter={(m) => `Mês ${m} (aprox. ${m * 30} dias)`}
-                  contentStyle={{ borderRadius: 12, border: '1px solid #e4e0d7', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', fontSize: 12, padding: '12px' }}
+                  contentStyle={{ borderRadius: 12, border: '1px solid #DDE1E3', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', fontSize: 12, padding: '12px' }}
                 />
                 <Legend wrapperStyle={{ fontSize: 12, paddingTop: 20, fontWeight: 600, color: '#475467' }} />
                 <ReferenceLine y={initial} stroke="#cbd5e1" strokeDasharray="4 4" />
@@ -527,7 +527,7 @@ function ComparadorContent() {
           <div className="bg-white rounded-2xl border shadow-sm p-6 mb-8" style={{ borderColor: T.borderLight }}>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Laboratório Fiscal</p>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Laboratório Fiscal</p>
                 <h2 className="text-xl font-bold text-[#123044]">Mesma taxa bruta, três regimes: quanto vale adiar o imposto?</h2>
               </div>
               <div className="flex flex-col sm:flex-row gap-6">
@@ -543,13 +543,13 @@ function ComparadorContent() {
             <div className="h-[350px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={deferData.rows} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                  <CartesianGrid stroke="#f0ece1" strokeDasharray="3 3" vertical={false} />
-                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#667085", fontWeight: 600 }} tickFormatter={(m) => `${m}m`} axisLine={false} tickLine={false} dy={10} />
-                  <YAxis tick={{ fontSize: 11, fill: "#667085", fontFamily: "monospace" }} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : v)} axisLine={false} tickLine={false} width={45} domain={['dataMin - 1000', 'dataMax + 1000']} />
+                  <CartesianGrid stroke="#EEF0F1" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="month" tick={{ fontSize: 11, fill: "#5B6B75", fontWeight: 600 }} tickFormatter={(m) => `${m}m`} axisLine={false} tickLine={false} dy={10} />
+                  <YAxis tick={{ fontSize: 11, fill: "#5B6B75", fontFamily: "monospace" }} tickFormatter={(v) => (v >= 1000 ? `${Math.round(v / 1000)}k` : v)} axisLine={false} tickLine={false} width={45} domain={['dataMin - 1000', 'dataMax + 1000']} />
                   <Tooltip
                     formatter={(v, name) => [fmtBRL2(v), <span className="font-bold text-[#123044]">{name}</span>]}
                     labelFormatter={(m) => `Mês ${m}`}
-                    contentStyle={{ borderRadius: 12, border: '1px solid #e4e0d7', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', fontSize: 12, padding: '12px' }}
+                    contentStyle={{ borderRadius: 12, border: '1px solid #DDE1E3', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)', fontSize: 12, padding: '12px' }}
                   />
                   <ReferenceLine y={initial} stroke="#cbd5e1" strokeDasharray="4 4" />
                   
@@ -563,18 +563,18 @@ function ComparadorContent() {
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
-              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#e4e0d7] border-l-4" style={{ borderLeftColor: "#123044" }}>
-                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Custo do Come-Cotas</div>
+              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#DDE1E3] border-l-4" style={{ borderLeftColor: "#123044" }}>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Custo do Come-Cotas</div>
                 <div className="font-sans text-lg font-bold text-[#123044] mb-1">{fmtBRL(deferData.cdbLast.net - deferData.flpLast.net)}</div>
                 <div className="text-xs text-gray-500">{fmtPct(eqRate(deferData.cdbLast.net, initial, months) - eqRate(deferData.flpLast.net, initial, months))} a.a. perdidos no período</div>
               </div>
-              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#e4e0d7] border-l-4" style={{ borderLeftColor: "#2b6e76" }}>
-                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Diferença VGBL vs CDB</div>
+              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#DDE1E3] border-l-4" style={{ borderLeftColor: "#2b6e76" }}>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Diferença VGBL vs CDB</div>
                 <div className="font-sans text-lg font-bold text-[#123044] mb-1">{(deferData.vgblLast.net - deferData.cdbLast.net >= 0 ? "+" : "-")}{fmtBRL(Math.abs(deferData.vgblLast.net - deferData.cdbLast.net))}</div>
                 <div className="text-xs text-gray-500">{(deferData.vgblLast.net - deferData.cdbLast.net >= 0) ? "VGBL vence CDB com alíquota regressiva exclusiva." : "CDB vence VGBL (alíquota maior ou custo da previdência)."}</div>
               </div>
-              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#e4e0d7] border-l-4" style={{ borderLeftColor: "#4fa080" }}>
-                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">VGBL vs Fundo LP</div>
+              <div className="bg-[#fcfbf9] rounded-xl p-4 border border-[#DDE1E3] border-l-4" style={{ borderLeftColor: "#4fa080" }}>
+                <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">VGBL vs Fundo LP</div>
                 <div className="font-sans text-lg font-bold text-[#123044] mb-1">{(deferData.vgblLast.net - deferData.flpLast.net >= 0 ? "+" : "-")}{fmtBRL(Math.abs(deferData.vgblLast.net - deferData.flpLast.net))}</div>
                 <div className="text-xs text-gray-500">{(deferData.vgblLast.net - deferData.flpLast.net >= 0) ? "O diferimento compensa a desvantagem." : "Fundo de Longo Prazo ainda ganha."}</div>
               </div>
@@ -587,15 +587,15 @@ function ComparadorContent() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
               <thead>
-                <tr className="bg-[#fcfbf9] border-b border-[#e4e0d7]">
+                <tr className="bg-[#fcfbf9] border-b border-[#DDE1E3]">
                   {["#", "Ativo", "Bruto", "Imposto de Renda", !presentMode && "Alíq. Efetiva", "Saldo Líquido", "Líquido a.a.", "Lucro Líquido"].filter(Boolean).map((h, i) => (
-                    <th key={h} className={`py-4 px-5 text-[10px] font-bold text-gray-500 uppercase tracking-wider ${i > 1 ? 'text-right' : ''}`}>
+                    <th key={h} className={`py-4 px-5 text-xs font-bold text-gray-500 uppercase tracking-wider ${i > 1 ? 'text-right' : ''}`}>
                       {h}
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f0ece1]">
+              <tbody className="divide-y divide-[#EEF0F1]">
                 {results.map((r, rank) => {
                   const i = assets.findIndex((a) => a.id === r.asset.id);
                   const isWinner = rank === 0;
@@ -626,7 +626,7 @@ function ComparadorContent() {
 
         {/* Assumptions */}
         {!presentMode && (
-          <div className="bg-[#f0ece1] rounded-2xl p-6 flex gap-4 items-start">
+          <div className="bg-[#EEF0F1] rounded-2xl p-6 flex gap-4 items-start">
             <HelpCircle size={20} className="text-gray-500 flex-shrink-0 mt-0.5" />
             <div className="text-xs text-gray-600 leading-relaxed space-y-3">
               <p>
@@ -637,7 +637,7 @@ function ComparadorContent() {
                 <strong className="text-[#123044]">Come-Cotas e Fundos:</strong> O come-cotas (15% ou 20%) incide semestralmente (mês 6, 12...) sobre o ganho gerado desde a última tributação, diminuindo o número de cotas. No resgate, calcula-se o IR pela tabela regressiva sobre o ganho total e subtrai-se o imposto já pago. 
                 ETFs são tributados na alíquota correta do prazo médio, sem come-cotas.
               </p>
-              <p className="text-[11px] text-gray-500">
+              <p className="text-xs text-gray-500">
                 * Nota: Simulação teórica determinística. Não considera variação estocástica, IOF, spread de corretoras, diferimento em reinvestimentos ou Risco Emissor/FGC. Meses calculados como exatos 30 dias.
               </p>
             </div>
@@ -651,7 +651,7 @@ function ComparadorContent() {
 
 export default function ComparadorPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#f6f4ef]">Carregando...</div>}>
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F5F6F4]">Carregando...</div>}>
       <ComparadorContent />
     </Suspense>
   );

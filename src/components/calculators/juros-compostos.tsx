@@ -97,7 +97,7 @@ const formatBRL = (v: number) =>
   v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 const formatCompact = (v: number) => {
-  if (v >= 1_000_000) return `R$ ${(v / 1_000_000).toFixed(1)}M`;
+  if (v >= 1_000_000) return `R$ ${(v / 1_000_000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   if (v >= 1_000) return `R$ ${(v / 1_000).toFixed(0)}k`;
   return formatBRL(v);
 };
@@ -329,9 +329,9 @@ export function CalculadoraJurosCompostos() {
                   <div className="mt-2 bg-dash-surface-active/50 border border-dash-border rounded-md p-2">
                     <p className="text-sm font-semibold text-dash-accent flex items-center justify-between">
                       <span>Taxa mensal equivalente:</span>
-                      <span>{(taxa * 100).toFixed(2)}% a.m.</span>
+                      <span>{(taxa * 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.m.</span>
                     </p>
-                    <p className="text-[10px] text-dash-text-muted mt-0.5 leading-tight">
+                    <p className="text-xs text-dash-text-muted mt-0.5 leading-tight">
                       * Calculada usando juros compostos sobre a taxa anual {mostrarReal ? "real" : "nominal"}.
                     </p>
                   </div>
@@ -689,7 +689,7 @@ export function CalculadoraJurosCompostos() {
                           </td>
                           <td className="px-4 py-3 text-right text-purple-600">
                             {d.saldo > 0
-                              ? ((d.jurosAcumulados / d.saldo) * 100).toFixed(1)
+                              ? ((d.jurosAcumulados / d.saldo) * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })
                               : 0}
                             %
                           </td>

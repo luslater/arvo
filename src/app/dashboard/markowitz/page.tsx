@@ -297,7 +297,7 @@ export default function MarkowitzDashboardPage() {
 
                         <div className="flex flex-col md:flex-row gap-4 mt-2">
                             <div className="bg-[#F8FAFC] border border-dash-border/60 rounded-xl p-4 flex-1">
-                                <div className="text-[10px] font-bold text-dash-text-light mb-3 uppercase tracking-widest">Legenda Carteiras</div>
+                                <div className="text-xs font-bold text-dash-text-light mb-3 uppercase tracking-widest">Legenda Carteiras</div>
                                 <div className="flex flex-wrap gap-x-5 gap-y-2">
                                     {filteredPortfolios.map(p => {
                                         const cleanName = p.name.replace(" (Geral)", "").replace(" (IQ)", "");
@@ -312,7 +312,7 @@ export default function MarkowitzDashboardPage() {
                             </div>
 
                             <div className="bg-[#F8FAFC] border border-dash-border/60 rounded-xl p-4 flex-1">
-                                <div className="text-[10px] font-bold text-dash-text-light mb-3 uppercase tracking-widest">Legenda Fundos</div>
+                                <div className="text-xs font-bold text-dash-text-light mb-3 uppercase tracking-widest">Legenda Fundos</div>
                                 <div className="flex flex-wrap gap-x-4 gap-y-2">
                                     {Object.entries(CATEGORY_COLORS).map(([label, color]) => (
                                         <div key={label} className="flex items-center gap-2">
@@ -333,7 +333,7 @@ export default function MarkowitzDashboardPage() {
                                 <div className="w-[120px] shrink-0" />
                                 {activeFunds.map((f, j) => (
                                     <div key={j} className="w-[38px] shrink-0 relative mt-16 mb-2">
-                                        <div className="absolute bottom-0 text-[10px] left-1/2 font-semibold text-dash-text-light origin-bottom-left -rotate-45 whitespace-nowrap">
+                                        <div className="absolute bottom-0 text-xs left-1/2 font-semibold text-dash-text-light origin-bottom-left -rotate-45 whitespace-nowrap">
                                             {f.short}
                                         </div>
                                     </div>
@@ -341,13 +341,13 @@ export default function MarkowitzDashboardPage() {
                             </div>
                             {activeFunds.map((fi, i) => (
                                 <div key={i} className="flex items-center">
-                                    <div className="w-[120px] text-[10px] font-semibold text-dash-text text-right pr-3 truncate shrink-0">
+                                    <div className="w-[120px] text-xs font-semibold text-dash-text text-right pr-3 truncate shrink-0">
                                         {fi.short}
                                     </div>
                                     {activeFunds.map((_, j) => {
                                         const val = activeCorr[i][j];
                                         return (
-                                            <div key={j} className={`w-[38px] h-[34px] flex items-center justify-center text-[9px] font-bold border-l border-t shrink-0 ${getCorrelationColor(val)}`}>
+                                            <div key={j} className={`w-[38px] h-[34px] flex items-center justify-center text-xs font-bold border-l border-t shrink-0 ${getCorrelationColor(val)}`}>
                                                 {val.toFixed(2)}
                                             </div>
                                         );
@@ -358,13 +358,13 @@ export default function MarkowitzDashboardPage() {
                             <div className="flex w-full mt-0 border-t border-dash-border/60" />
 
                             <div className="flex items-center mt-6 gap-3 justify-center">
-                                <span className="text-[10px] font-bold text-dash-text-light">-0.3</span>
+                                <span className="text-xs font-bold text-dash-text-light">-0.3</span>
                                 <div className="flex rounded-md overflow-hidden ring-1 ring-dash-border">
                                     {["bg-blue-500", "bg-blue-100", "bg-gray-100", "bg-red-100", "bg-red-300", "bg-red-500", "bg-red-700"].map((c, i) => (
                                         <div key={i} className={`w-8 h-3.5 ${c}`} />
                                     ))}
                                 </div>
-                                <span className="text-[10px] font-bold text-dash-text-light">+1.0</span>
+                                <span className="text-xs font-bold text-dash-text-light">+1.0</span>
                             </div>
                         </div>
                     </div>
@@ -374,7 +374,7 @@ export default function MarkowitzDashboardPage() {
                     <div>
                         <div className="overflow-x-auto rounded-xl border border-dash-border/60 bg-white">
                             <table className="w-full text-left text-sm text-dash-text">
-                                <thead className="bg-[#F8FAFC] text-[11px] uppercase tracking-wider text-dash-text-light">
+                                <thead className="bg-[#F8FAFC] text-xs uppercase tracking-wider text-dash-text-light">
                                     <tr>
                                         <th className="px-5 py-3.5 font-bold border-b border-dash-border">Fundo</th>
                                         <th className="px-5 py-3.5 font-bold border-b border-dash-border">Categoria</th>
@@ -410,7 +410,7 @@ export default function MarkowitzDashboardPage() {
                         </h3>
                         <div className="overflow-x-auto rounded-xl border border-dash-border/60 bg-white">
                             <table className="w-full text-left text-sm text-dash-text">
-                                <thead className="bg-[#F8FAFC] text-[11px] uppercase tracking-wider text-dash-text-light">
+                                <thead className="bg-[#F8FAFC] text-xs uppercase tracking-wider text-dash-text-light">
                                     <tr>
                                         <th className="px-5 py-3.5 font-bold border-b border-dash-border">Carteira</th>
                                         <th className="px-5 py-3.5 font-bold border-b border-dash-border">Tipo</th>

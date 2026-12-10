@@ -36,7 +36,7 @@ function formatBRL(value: number): string {
 }
 
 function formatPct(value: number): string {
-  return `${value.toFixed(1)}%`
+  return `${value.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
 }
 
 // ============================================================
@@ -73,17 +73,17 @@ function CalcMemoryModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 10 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl border border-[#e4e0d7] shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6"
+        className="bg-white rounded-[16px] border border-[#DDE1E3] shadow-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6"
       >
-        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#e4e0d7]">
+        <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#DDE1E3]">
           <div>
-            <span className="text-[11px] font-extrabold text-[#1f674f] uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider block mb-1">
               Memória de Cálculo Técnica
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-[#123044]">
               {info.title}
             </h3>
-            <div className="text-2xl font-extrabold text-[#1f674f] mt-1">
+            <div className="text-2xl font-semibold text-[#2B6E76] mt-1">
               {info.metricValue}
             </div>
           </div>
@@ -91,7 +91,7 @@ function CalcMemoryModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar memória de cálculo"
-            className="w-9 h-9 rounded-full bg-[#f6f4ef] hover:bg-[#e4e0d7] text-[#123044] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-[#F5F6F4] hover:bg-[#DDE1E3] text-[#123044] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -102,10 +102,10 @@ function CalcMemoryModal({
           <h4 className="text-xs font-bold text-[#123044] uppercase tracking-wider">
             1. Dados do seu formulário utilizados
           </h4>
-          <div className="grid sm:grid-cols-2 gap-2 bg-[#f6f4ef] p-3.5 rounded-2xl border border-[#e4e0d7]">
+          <div className="grid sm:grid-cols-2 gap-2 bg-[#F5F6F4] p-3.5 rounded-[16px] border border-[#DDE1E3]">
             {info.inputs.map((inp, i) => (
               <div key={i} className="text-xs">
-                <span className="text-[#667085] block">{inp.label}:</span>
+                <span className="text-[#5B6B75] block">{inp.label}:</span>
                 <span className="font-bold text-[#123044]">{inp.value}</span>
               </div>
             ))}
@@ -117,7 +117,7 @@ function CalcMemoryModal({
           <h4 className="text-xs font-bold text-[#123044] uppercase tracking-wider">
             2. Fórmula Matemática Aplicada
           </h4>
-          <div className="bg-[#123044] text-[#4fa080] font-mono text-xs p-3.5 rounded-2xl border border-[#123044] leading-relaxed">
+          <div className="bg-[#123044] text-[#4fa080] num text-xs p-3.5 rounded-[16px] border border-[#123044] leading-relaxed">
             {info.formula}
           </div>
         </div>
@@ -127,10 +127,10 @@ function CalcMemoryModal({
           <h4 className="text-xs font-bold text-[#123044] uppercase tracking-wider">
             3. Premissas de Planejamento Adotadas
           </h4>
-          <ul className="space-y-1.5 text-xs text-[#667085]">
+          <ul className="space-y-1.5 text-xs text-[#5B6B75]">
             {info.assumptions.map((ass, i) => (
               <li key={i} className="flex items-start gap-2">
-                <Check size={14} className="text-[#1f674f] shrink-0 mt-0.5" />
+                <Check size={14} className="text-[#2B6E76] shrink-0 mt-0.5" />
                 <span>{ass}</span>
               </li>
             ))}
@@ -142,7 +142,7 @@ function CalcMemoryModal({
           <h4 className="text-xs font-bold text-[#123044] uppercase tracking-wider">
             4. Ressalvas e Limitações
           </h4>
-          <div className="p-3 bg-[#fff9e6] border border-[#fce49c] rounded-2xl text-xs text-[#92400e] space-y-1">
+          <div className="p-3 bg-[#fff9e6] border border-[#fce49c] rounded-[16px] text-xs text-[#92400e] space-y-1">
             {info.caveats.map((cav, i) => (
               <p key={i}>• {cav}</p>
             ))}
@@ -150,8 +150,8 @@ function CalcMemoryModal({
         </div>
 
         {/* Action button to edit data */}
-        <div className="pt-4 border-t border-[#e4e0d7] flex items-center justify-between gap-3">
-          <span className="text-[11px] text-[#667085]">
+        <div className="pt-4 border-t border-[#DDE1E3] flex items-center justify-between gap-3">
+          <span className="text-xs text-[#5B6B75]">
             Origem: Marco {info.stepId} da Rota ARVO
           </span>
           {onGoToStep && (
@@ -198,24 +198,24 @@ function MetricCard({
   }
 }) {
   const statusColors = {
-    good: "bg-[#e8f1ed] text-[#1f674f] border-[#d6e5de]",
+    good: "bg-[#E3EEEF] text-[#2B6E76] border-[#d6e5de]",
     warning: "bg-[#fff9e6] text-[#b45309] border-[#fce49c]",
     alert: "bg-red-50 text-red-700 border-red-200",
-    info: "bg-[#f6f4ef] text-[#123044] border-[#e4e0d7]"
+    info: "bg-[#F5F6F4] text-[#123044] border-[#DDE1E3]"
   }
 
   return (
-    <div className="bg-white rounded-3xl border border-[#e4e0d7] p-5 sm:p-6 shadow-sm flex flex-col justify-between hover:border-[#1f674f]/40 transition-colors">
+    <div className="bg-white rounded-[16px] border border-[#DDE1E3] p-5 sm:p-6 shadow-sm flex flex-col justify-between hover:border-[#2B6E76]/40 transition-colors">
       <div>
         <div className="flex items-center justify-between mb-3">
-          <div className="w-10 h-10 rounded-xl bg-[#e8f1ed] text-[#1f674f] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#E3EEEF] text-[#2B6E76] flex items-center justify-center">
             <Icon size={20} />
           </div>
           {onOpenCalc && (
             <button
               type="button"
               onClick={onOpenCalc}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-[#1f674f] hover:text-[#123044] bg-[#f6f4ef] hover:bg-[#e4e0d7] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#2B6E76] hover:text-[#123044] bg-[#F5F6F4] hover:bg-[#DDE1E3] px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
               title="Ver memória de cálculo detalhada"
             >
               <HelpCircle size={12} />
@@ -224,7 +224,7 @@ function MetricCard({
           )}
         </div>
 
-        <div className="text-xs font-bold uppercase tracking-wider text-[#667085] mb-1">
+        <div className="text-xs font-bold uppercase tracking-wider text-[#5B6B75] mb-1">
           {label}
         </div>
         <div className="text-xl sm:text-2xl font-bold font-sans text-[#123044] tracking-tight truncate">
@@ -233,22 +233,22 @@ function MetricCard({
       </div>
 
       {progress ? (
-        <div className="mt-4 pt-3 border-t border-[#f0ece1] space-y-2">
-          <div className="h-2 bg-[#e4e0d7] rounded-full overflow-hidden">
+        <div className="mt-4 pt-3 border-t border-[#EEF0F1] space-y-2">
+          <div className="h-2 bg-[#DDE1E3] rounded-full overflow-hidden">
             <motion.div 
-              className="h-full bg-[#1f674f] rounded-full"
+              className="h-full bg-[#2B6E76] rounded-full"
               initial={{ width: 0 }}
               animate={{ width: `${Math.min(100, Math.max(0, progress.pct))}%` }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             />
           </div>
-          <div className="flex justify-between items-center text-[11px] text-[#667085] font-semibold">
+          <div className="flex justify-between items-center text-xs text-[#5B6B75] font-semibold">
             <span>{progress.currentFormatted} ({progress.pct}%)</span>
             <span className="text-[#123044] font-bold">Meta: {progress.targetFormatted}</span>
           </div>
         </div>
       ) : subtitle ? (
-        <div className="text-xs text-[#667085] mt-3 pt-2 border-t border-[#f0ece1] font-medium truncate">
+        <div className="text-xs text-[#5B6B75] mt-3 pt-2 border-t border-[#EEF0F1] font-medium truncate">
           {subtitle}
         </div>
       ) : null}
@@ -478,7 +478,7 @@ export default function PlanoArvoDashboard({
         { label: "Carteira da Bússola", value: `${financialData.investorProfile} (${financialData.taxaNominal}% nominal / ${financialData.taxaReal}% real)` },
         { label: "Prazo de Acumulação", value: `${financialData.anosRestantes} anos (${financialData.anosRestantes * 12} meses)` }
       ],
-      formula: `FV = PV × (1 + r)^n + PMT × [((1 + r)^n - 1) ÷ r], onde r = ${(financialData.taxaReal / 12).toFixed(2)}% a.m. real`,
+      formula: `FV = PV × (1 + r)^n + PMT × [((1 + r)^n - 1) ÷ r], onde r = ${(financialData.taxaReal / 12).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.m. real`,
       assumptions: [
         `Considera a rentabilidade real líquida da Carteira ${financialData.investorProfile} descontada a inflação média histórica do IPCA (${financialData.inflacaoMediaIpca}% a.a.).`,
         `Patrimônio projetado aos ${financialData.idadeAposentadoria} anos: ${formatBRL(financialData.patrimonioProjetadoReal)}.`
@@ -490,7 +490,7 @@ export default function PlanoArvoDashboard({
     }
   }
 
-  // ─── MARCOS STATUS DIAGNOSTICS (7 MARCOS OBJETIVOS) ─────────────────────────
+  // ─── MARCOS STATUS DIAGNOSTICS (6 MARCOS OBJETIVOS) ─────────────────────────
   const marcosDiagnostics = [
     {
       id: 1,
@@ -703,7 +703,7 @@ export default function PlanoArvoDashboard({
   const allocationData = useMemo(() => {
     const alloc = financialData.suitabilityDiagnostic.recommendedAssetAllocation
     return [
-      { name: "Renda Fixa & Caixa", value: alloc.rendaFixaCaixa, color: "#1f674f" },
+      { name: "Renda Fixa & Caixa", value: alloc.rendaFixaCaixa, color: "#2B6E76" },
       { name: "Ações Globais", value: alloc.acoesGlobais, color: "#0284c7" },
       { name: "Ações Brasil", value: alloc.acoesBrasil, color: "#2b6e76" },
       { name: "Multimercados", value: alloc.multimercados, color: "#c08a34" },
@@ -711,56 +711,56 @@ export default function PlanoArvoDashboard({
   }, [financialData])
 
   return (
-    <div className="min-h-screen font-sans p-4 sm:p-6 md:p-8 bg-[#f6f4ef] text-[#123044]">
+    <div className="min-h-screen font-sans p-4 sm:p-6 md:p-8 bg-[#F5F6F4] text-[#123044]">
       <div className="max-w-[1200px] mx-auto space-y-6 sm:space-y-8">
         
         {/* ─── TOP HEADER ──────────────────────────────────────────────────────── */}
-        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#e4e0d7]">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DDE1E3]">
           <div>
             <div className="flex flex-wrap items-center gap-3 mb-2">
               {onBack && (
                 <button 
                   type="button"
                   onClick={onBack}
-                  className="flex items-center gap-1.5 text-xs font-bold text-[#667085] hover:text-[#123044] bg-white border border-[#e4e0d7] px-3.5 py-1.5 rounded-full shadow-xs cursor-pointer transition-colors"
+                  className="flex items-center gap-1.5 text-xs font-bold text-[#5B6B75] hover:text-[#123044] bg-white border border-[#DDE1E3] px-3.5 py-1.5 rounded-full shadow-xs cursor-pointer transition-colors"
                 >
                   <ChevronRight className="w-3.5 h-3.5 rotate-180" />
                   Voltar para os 6 Marcos
                 </button>
               )}
-              <span className="text-[11px] font-extrabold text-[#1f674f] uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider flex items-center gap-1.5">
                 <CheckCircle2 size={14} />
                 Diagnóstico Consolidado
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-[#123044]">
-              Meu Plano <span className="font-semibold text-[#123044]">ARVO</span>
+            <h1 className="font-display text-[28px] sm:text-[32px] font-semibold tracking-[-0.02em] text-[var(--arvo-ink)]">
+              Meu Plano ARVO
             </h1>
-            <p className="text-[#667085] text-sm sm:text-base mt-1 max-w-xl leading-relaxed">
+            <p className="text-[#5B6B75] text-sm sm:text-base mt-1 max-w-xl leading-relaxed">
               Relatório financeiro transparente calculado a partir dos seus dados reais, premissas de mercado e metas de independência.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 bg-white border border-[#e4e0d7] rounded-2xl px-4 py-2.5 shadow-xs">
-              <Compass size={18} className="text-[#1f674f]" />
+            <div className="flex items-center gap-2 bg-white border border-[#DDE1E3] rounded-[16px] px-4 py-2.5 shadow-xs">
+              <Compass size={18} className="text-[#2B6E76]" />
               <div>
-                <span className="text-[10px] uppercase font-bold text-[#667085] block leading-none">Perfil Oficial</span>
-                <span className="text-xs font-extrabold text-[#123044]">{financialData.investorProfile}</span>
+                <span className="text-xs uppercase font-bold text-[#5B6B75] block leading-none">Perfil Oficial</span>
+                <span className="text-xs font-semibold text-[#123044]">{financialData.investorProfile}</span>
               </div>
             </div>
           </div>
         </header>
 
         {/* ─── TAB NAVIGATION ─────────────────────────────────────────────────── */}
-        <nav aria-label="Navegação do Relatório" className="flex overflow-x-auto no-scrollbar gap-2 bg-white border border-[#e4e0d7] rounded-2xl p-1.5 shadow-xs max-w-fit">
+        <nav aria-label="Navegação do Relatório" className="flex overflow-x-auto no-scrollbar gap-2 bg-white border border-[#DDE1E3] rounded-[16px] p-1.5 shadow-xs max-w-fit">
           <button 
             type="button"
             onClick={() => setActiveTab("diagnostico")}
             className={`flex items-center gap-2 py-2 px-5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "diagnostico" 
                 ? "bg-[#123044] text-white shadow-sm" 
-                : "text-[#667085] hover:bg-[#f6f4ef] hover:text-[#123044]"
+                : "text-[#5B6B75] hover:bg-[#F5F6F4] hover:text-[#123044]"
             }`}
           >
             <Eye size={15} />
@@ -773,7 +773,7 @@ export default function PlanoArvoDashboard({
             className={`flex items-center gap-2 py-2 px-5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "patrimonio" 
                 ? "bg-[#123044] text-white shadow-sm" 
-                : "text-[#667085] hover:bg-[#f6f4ef] hover:text-[#123044]"
+                : "text-[#5B6B75] hover:bg-[#F5F6F4] hover:text-[#123044]"
             }`}
           >
             <TrendingUp size={15} />
@@ -786,7 +786,7 @@ export default function PlanoArvoDashboard({
             className={`flex items-center gap-2 py-2 px-5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeTab === "acoes" 
                 ? "bg-[#123044] text-white shadow-sm" 
-                : "text-[#667085] hover:bg-[#f6f4ef] hover:text-[#123044]"
+                : "text-[#5B6B75] hover:bg-[#F5F6F4] hover:text-[#123044]"
             }`}
           >
             <Zap size={15} />
@@ -794,7 +794,7 @@ export default function PlanoArvoDashboard({
           </button>
         </nav>
 
-        {/* ─── TAB 1: DIAGNÓSTICO DOS 7 MARCOS ────────────────────────────────── */}
+        {/* ─── TAB 1: DIAGNÓSTICO DOS 6 MARCOS ────────────────────────────────── */}
         {activeTab === "diagnostico" && (
           <motion.div 
             initial={{ opacity: 0, y: 8 }}
@@ -842,18 +842,18 @@ export default function PlanoArvoDashboard({
               </div>
             </section>
 
-            {/* Diagnóstico dos 7 Marcos da Rota ARVO */}
-            <section className="bg-white rounded-3xl border border-[#e4e0d7] p-6 sm:p-8 shadow-sm">
+            {/* Diagnóstico dos 6 Marcos da Rota ARVO */}
+            <section className="bg-white rounded-[16px] border border-[#DDE1E3] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#123044]">
                     Status Técnico dos 6 Marcos da Rota
                   </h3>
-                  <p className="text-xs text-[#667085] mt-0.5">
+                  <p className="text-xs text-[#5B6B75] mt-0.5">
                     Avaliação individualizada baseada exclusivamente nas suas respostas registradas na Jornada.
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#1f674f] bg-[#e8f1ed] px-3.5 py-1.5 rounded-full border border-[#d6e5de]">
+                <span className="text-xs font-bold text-[#2B6E76] bg-[#E3EEEF] px-3.5 py-1.5 rounded-full border border-[#d6e5de]">
                   6 Marcos + Suitability Analisados
                 </span>
               </div>
@@ -862,7 +862,7 @@ export default function PlanoArvoDashboard({
                 {marcosDiagnostics.map((marco) => {
                   const Icon = marco.icon
                   const statusBg = {
-                    green: "bg-[#e8f1ed] text-[#1f674f] border-[#d6e5de]",
+                    green: "bg-[#E3EEEF] text-[#2B6E76] border-[#d6e5de]",
                     amber: "bg-[#fff9e6] text-[#b45309] border-[#fce49c]",
                     blue: "bg-[#e8f2f4] text-[#2b6e76] border-[#2b6e76]/30"
                   }[marco.statusColor]
@@ -870,9 +870,9 @@ export default function PlanoArvoDashboard({
                   return (
                     <div 
                       key={marco.id} 
-                      className="p-4 rounded-2xl border border-[#e4e0d7] hover:border-[#1f674f]/40 transition-colors flex items-start gap-3.5 bg-[#fbfaf8]"
+                      className="p-4 rounded-[16px] border border-[#DDE1E3] hover:border-[#2B6E76]/40 transition-colors flex items-start gap-3.5 bg-[#F5F6F4]"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-white border border-[#e4e0d7] text-[#123044] flex items-center justify-center shrink-0 shadow-xs">
+                      <div className="w-10 h-10 rounded-xl bg-white border border-[#DDE1E3] text-[#123044] flex items-center justify-center shrink-0 shadow-xs">
                         <Icon size={18} />
                       </div>
 
@@ -881,11 +881,11 @@ export default function PlanoArvoDashboard({
                           <span className="text-xs font-bold text-[#123044] truncate">
                             Marco {marco.id}: {marco.name}
                           </span>
-                          <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md border shrink-0 ${statusBg}`}>
+                          <span className={`text-xs font-semibold uppercase px-2 py-0.5 rounded-md border shrink-0 ${statusBg}`}>
                             {marco.status}
                           </span>
                         </div>
-                        <p className="text-xs text-[#667085] leading-relaxed">
+                        <p className="text-xs text-[#5B6B75] leading-relaxed">
                           {marco.summary}
                         </p>
                       </div>
@@ -896,16 +896,16 @@ export default function PlanoArvoDashboard({
             </section>
 
             {/* Top 3 Decisões Prioritárias Imediatas */}
-            <section className="bg-[#f6f4ef] border border-[#e4e0d7] rounded-3xl p-6 sm:p-8 text-[#123044] space-y-6 shadow-xs">
+            <section className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-6 sm:p-8 text-[#123044] space-y-6 shadow-xs">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#e8f1ed] text-[#1f674f] flex items-center justify-center">
-                  <Zap size={20} className="text-[#1f674f]" />
+                <div className="w-10 h-10 rounded-xl bg-[#E3EEEF] text-[#2B6E76] flex items-center justify-center">
+                  <Zap size={20} className="text-[#2B6E76]" />
                 </div>
                 <div>
                   <h3 className="text-lg sm:text-xl font-bold text-[#123044]">
                     Top 3 Decisões Prioritárias Imediatas
                   </h3>
-                  <p className="text-xs text-[#667085]">
+                  <p className="text-xs text-[#5B6B75]">
                     Os passos que geram maior impacto na sua segurança e crescimento neste momento.
                   </p>
                 </div>
@@ -913,30 +913,30 @@ export default function PlanoArvoDashboard({
 
               <div className="grid md:grid-cols-3 gap-4">
                 {actionPlan.slice(0, 3).map((act, i) => (
-                  <div key={act.id} className="bg-white rounded-2xl p-5 border border-[#e4e0d7] shadow-xs flex flex-col justify-between hover:border-[#1f674f]/30 transition-all">
+                  <div key={act.id} className="bg-white rounded-[16px] p-5 border border-[#DDE1E3] shadow-xs flex flex-col justify-between hover:border-[#2B6E76]/30 transition-all">
                     <div>
                       <div className="flex items-center justify-between mb-2.5">
-                        <span className="w-6 h-6 rounded-md bg-[#1f674f] text-white font-extrabold text-xs flex items-center justify-center">
+                        <span className="w-6 h-6 rounded-md bg-[#2B6E76] text-white font-semibold text-xs flex items-center justify-center">
                           {i + 1}
                         </span>
-                        <span className="text-[10px] font-extrabold uppercase text-[#1f674f] tracking-wider">
+                        <span className="text-xs font-semibold uppercase text-[#2B6E76] tracking-wider">
                           {act.pillar}
                         </span>
                       </div>
                       <h4 className="text-sm font-bold text-[#123044] leading-snug mb-1.5">
                         {act.title}
                       </h4>
-                      <p className="text-xs text-[#667085] leading-relaxed line-clamp-3">
+                      <p className="text-xs text-[#5B6B75] leading-relaxed line-clamp-3">
                         {act.reason}
                       </p>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#f0ece1] flex justify-between items-center text-[11px] font-semibold">
-                      <span className="text-[#667085]">Impacto <strong className="text-[#1f674f] font-bold">{act.impact}</strong></span>
+                    <div className="mt-4 pt-3 border-t border-[#EEF0F1] flex justify-between items-center text-xs font-semibold">
+                      <span className="text-[#5B6B75]">Impacto <strong className="text-[#2B6E76] font-bold">{act.impact}</strong></span>
                       <button 
                         type="button" 
                         onClick={() => setActiveTab("acoes")}
-                        className="text-[#1f674f] hover:text-[#19533f] hover:underline flex items-center gap-1 cursor-pointer font-bold"
+                        className="text-[#2B6E76] hover:text-[#19533f] hover:underline flex items-center gap-1 cursor-pointer font-bold"
                       >
                         Ver no Plano <ArrowRight size={11} />
                       </button>
@@ -997,18 +997,18 @@ export default function PlanoArvoDashboard({
             </section>
 
             {/* Projeção Gráfica em 3 Cenários Reais */}
-            <section className="bg-white rounded-3xl border border-[#e4e0d7] p-6 sm:p-8 shadow-sm">
+            <section className="bg-white rounded-[16px] border border-[#DDE1E3] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
                 <div>
                   <h3 className="text-xl font-bold text-[#123044]">
                     Projeção de Acumulação em Cenários Reais
                   </h3>
-                  <p className="text-xs text-[#667085] mt-0.5">
+                  <p className="text-xs text-[#5B6B75] mt-0.5">
                     Valores em <strong>Poder de Compra de Hoje</strong> (descontada a inflação média histórica do IPCA de {financialData.inflacaoMediaIpca}% a.a.).
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-[#1f674f] bg-[#e8f1ed] px-3.5 py-1 rounded-full border border-[#d6e5de]">
+                  <span className="text-xs font-bold text-[#2B6E76] bg-[#E3EEEF] px-3.5 py-1 rounded-full border border-[#d6e5de]">
                     Carteira {financialData.investorProfile} ({financialData.taxaReal}% real a.a.)
                   </span>
                 </div>
@@ -1024,15 +1024,15 @@ export default function PlanoArvoDashboard({
                         <stop offset="95%" stopColor="#123044" stopOpacity={0.2} />
                       </linearGradient>
                       <linearGradient id="colorRend" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#1f674f" stopOpacity={0.8} />
-                        <stop offset="95%" stopColor="#1f674f" stopOpacity={0.2} />
+                        <stop offset="5%" stopColor="#2B6E76" stopOpacity={0.8} />
+                        <stop offset="95%" stopColor="#2B6E76" stopOpacity={0.2} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#f0ece1" vertical={false} />
-                    <XAxis dataKey="ano" tick={{ fill: "#667085", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} dy={8} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#EEF0F1" vertical={false} />
+                    <XAxis dataKey="ano" tick={{ fill: "#5B6B75", fontSize: 12, fontWeight: 600 }} axisLine={false} tickLine={false} dy={8} />
                     <YAxis 
-                      tickFormatter={(v) => `${(v / 1000000).toFixed(1)}M`} 
-                      tick={{ fill: "#667085", fontSize: 11, fontWeight: 600 }} 
+                      tickFormatter={(v) => `${(v / 1000000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`} 
+                      tick={{ fill: "#5B6B75", fontSize: 11, fontWeight: 600 }} 
                       axisLine={false} 
                       tickLine={false} 
                       dx={-8} 
@@ -1044,7 +1044,7 @@ export default function PlanoArvoDashboard({
                       itemStyle={{ color: "#ffffff" }} 
                     />
                     <Area type="monotone" dataKey="aportes" stackId="1" stroke="#123044" fill="url(#colorAportes)" name="Aportes Acumulados" />
-                    <Area type="monotone" dataKey="rendimentosBase" stackId="1" stroke="#1f674f" fill="url(#colorRend)" name="Juros Compostos Reais" />
+                    <Area type="monotone" dataKey="rendimentosBase" stackId="1" stroke="#2B6E76" fill="url(#colorRend)" name="Juros Compostos Reais" />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
@@ -1053,22 +1053,22 @@ export default function PlanoArvoDashboard({
               <div className="mt-8 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#e4e0d7] text-[#667085]">
+                    <tr className="border-b border-[#DDE1E3] text-[#5B6B75]">
                       <th className="py-2.5 font-bold">Ano / Marco</th>
                       <th className="py-2.5 font-bold">Aportes Acumulados</th>
                       <th className="py-2.5 font-bold">Cenário Conservador (IPCA+4%)</th>
-                      <th className="py-2.5 font-bold text-[#1f674f]">Cenário Base (Bússola {financialData.investorProfile})</th>
+                      <th className="py-2.5 font-bold text-[#2B6E76]">Cenário Base (Bússola {financialData.investorProfile})</th>
                       <th className="py-2.5 font-bold">Cenário Otimista (IPCA+8%)</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#f0ece1]">
+                  <tbody className="divide-y divide-[#EEF0F1]">
                     {scenariosData.map((row, i) => (
-                      <tr key={i} className="hover:bg-[#fbfaf8]">
+                      <tr key={i} className="hover:bg-[#F5F6F4]">
                         <td className="py-2.5 font-bold text-[#123044]">{row.ano} ({row.anosDecorrido} anos)</td>
-                        <td className="py-2.5 text-[#667085]">{formatBRL(row.aportes)}</td>
-                        <td className="py-2.5 text-[#667085]">{formatBRL(row.conservador)}</td>
-                        <td className="py-2.5 font-bold text-[#1f674f] bg-[#e8f1ed]/40 px-2 rounded-md">{formatBRL(row.base)}</td>
-                        <td className="py-2.5 text-[#667085]">{formatBRL(row.otimista)}</td>
+                        <td className="py-2.5 text-[#5B6B75]">{formatBRL(row.aportes)}</td>
+                        <td className="py-2.5 text-[#5B6B75]">{formatBRL(row.conservador)}</td>
+                        <td className="py-2.5 font-bold text-[#2B6E76] bg-[#E3EEEF]/40 px-2 rounded-md">{formatBRL(row.base)}</td>
+                        <td className="py-2.5 text-[#5B6B75]">{formatBRL(row.otimista)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1077,18 +1077,18 @@ export default function PlanoArvoDashboard({
             </section>
 
             {/* Alocação Alvo da Bússola ARVO */}
-            <section className="bg-white rounded-3xl border border-[#e4e0d7] p-6 sm:p-8 shadow-sm">
+            <section className="bg-white rounded-[16px] border border-[#DDE1E3] p-6 sm:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5 mb-1">
                     <h3 className="text-xl font-bold text-[#123044]">
                       Alocação Estratégica Recomendada pela Bússola
                     </h3>
-                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#e8f1ed] text-[#1f674f] border border-[#1f674f]/20 uppercase tracking-wide">
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#E3EEEF] text-[#2B6E76] border border-[#2B6E76]/20 uppercase tracking-wide">
                       Alocação Alvo Sugerida
                     </span>
                   </div>
-                  <p className="text-xs text-[#667085]">
+                  <p className="text-xs text-[#5B6B75]">
                     Carteira modelo de referência calibrada para o seu perfil <strong>{financialData.investorProfile}</strong> diagnosticado na etapa de suitability.
                   </p>
                 </div>
@@ -1121,7 +1121,7 @@ export default function PlanoArvoDashboard({
                                 style={{ backgroundColor: allocationData.find(a => a.name === data.name)?.color || "#ffffff" }} 
                               />
                               <span className="font-semibold text-white/95">{data.name}:</span>
-                              <span className="font-extrabold text-white">{data.value}%</span>
+                              <span className="font-semibold text-white">{data.value}%</span>
                             </div>
                           )
                         }
@@ -1133,7 +1133,7 @@ export default function PlanoArvoDashboard({
                       y={104} 
                       textAnchor="middle" 
                       dominantBaseline="middle" 
-                      className="text-xs font-black fill-[#123044] tracking-wider uppercase"
+                      className="text-xs font-semibold fill-[#123044] tracking-wider uppercase"
                     >
                       {financialData.investorProfile}
                     </text>
@@ -1142,7 +1142,7 @@ export default function PlanoArvoDashboard({
                       y={120} 
                       textAnchor="middle" 
                       dominantBaseline="middle" 
-                      className="text-[10px] font-medium fill-[#667085]"
+                      className="text-xs font-medium fill-[#5B6B75]"
                     >
                       Alvo Sugerido
                     </text>
@@ -1154,12 +1154,12 @@ export default function PlanoArvoDashboard({
 
                 <div className="grid sm:grid-cols-2 gap-3">
                   {allocationData.map((item, i) => (
-                    <div key={i} className="p-3.5 bg-[#fbfaf8] border border-[#e4e0d7] rounded-2xl flex items-center justify-between">
+                    <div key={i} className="p-3.5 bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
                         <span className="w-3 h-3 rounded-full shrink-0 shadow-xs" style={{ backgroundColor: item.color }} />
                         <span className="text-xs font-bold text-[#123044]">{item.name}</span>
                       </div>
-                      <span className="text-xs font-extrabold text-[#123044]">{item.value}%</span>
+                      <span className="text-xs font-semibold text-[#123044]">{item.value}%</span>
                     </div>
                   ))}
                 </div>
@@ -1176,17 +1176,17 @@ export default function PlanoArvoDashboard({
             transition={{ duration: 0.25 }}
             className="space-y-6 sm:space-y-8"
           >
-            <section className="bg-white rounded-3xl border border-[#e4e0d7] p-6 sm:p-8 shadow-sm">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-[#e4e0d7]">
+            <section className="bg-white rounded-[16px] border border-[#DDE1E3] p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-6 border-b border-[#DDE1E3]">
                 <div>
                   <h3 className="text-xl font-bold text-[#123044]">
                     Plano de Ação Sequenciado (Hierarquia CFP)
                   </h3>
-                  <p className="text-xs text-[#667085] mt-0.5">
+                  <p className="text-xs text-[#5B6B75] mt-0.5">
                     Ações ordenadas pela prioridade técnica de proteção, liquidez, disciplina de aportes e otimização fiscal.
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#1f674f] bg-[#e8f1ed] px-3.5 py-1.5 rounded-full border border-[#d6e5de]">
+                <span className="text-xs font-bold text-[#2B6E76] bg-[#E3EEEF] px-3.5 py-1.5 rounded-full border border-[#d6e5de]">
                   {Object.values(completedActions).filter(Boolean).length} de {actionPlan.length} concluídas
                 </span>
               </div>
@@ -1198,10 +1198,10 @@ export default function PlanoArvoDashboard({
                   return (
                     <div 
                       key={act.id} 
-                      className={`p-5 rounded-2xl border transition-all ${
+                      className={`p-5 rounded-[16px] border transition-all ${
                         isDone 
                           ? "bg-[#f8fcfb] border-[#d6e5de] opacity-75" 
-                          : "bg-white border-[#e4e0d7] hover:border-[#1f674f]/40 shadow-xs"
+                          : "bg-white border-[#DDE1E3] hover:border-[#2B6E76]/40 shadow-xs"
                       }`}
                     >
                       <div className="flex items-start gap-4">
@@ -1212,8 +1212,8 @@ export default function PlanoArvoDashboard({
                           aria-label={`Marcar ação "${act.title}" como ${isDone ? "pendente" : "concluída"}`}
                           className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-colors cursor-pointer ${
                             isDone 
-                              ? "bg-[#1f674f] border-[#1f674f] text-white" 
-                              : "border-[#e4e0d7] bg-[#f6f4ef] hover:border-[#1f674f]"
+                              ? "bg-[#2B6E76] border-[#2B6E76] text-white" 
+                              : "border-[#DDE1E3] bg-[#F5F6F4] hover:border-[#2B6E76]"
                           }`}
                         >
                           {isDone && <Check size={14} strokeWidth={3} />}
@@ -1222,31 +1222,31 @@ export default function PlanoArvoDashboard({
                         <div className="flex-1 min-w-0 space-y-1.5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="text-xs font-extrabold text-[#123044] px-2 py-0.5 rounded-md bg-[#f6f4ef]">
+                              <span className="text-xs font-semibold text-[#123044] px-2 py-0.5 rounded-md bg-[#F5F6F4]">
                                 Prioridade {act.priority}
                               </span>
-                              <h4 className={`text-sm font-bold ${isDone ? "line-through text-[#667085]" : "text-[#123044]"}`}>
+                              <h4 className={`text-sm font-bold ${isDone ? "line-through text-[#5B6B75]" : "text-[#123044]"}`}>
                                 {act.title}
                               </h4>
                             </div>
-                            <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md ${
+                            <span className={`text-xs font-semibold uppercase px-2 py-0.5 rounded-md ${
                               act.impact === "Alto" ? "bg-red-50 text-red-700 border border-red-200" :
                               act.impact === "Médio" ? "bg-[#fff9e6] text-[#b45309] border border-[#fce49c]" :
-                              "bg-[#e8f1ed] text-[#1f674f] border border-[#d6e5de]"
+                              "bg-[#E3EEEF] text-[#2B6E76] border border-[#d6e5de]"
                             }`}>
                               Impacto {act.impact}
                             </span>
                           </div>
 
-                          <p className="text-xs text-[#667085] leading-relaxed">
+                          <p className="text-xs text-[#5B6B75] leading-relaxed">
                             {act.reason}
                           </p>
 
-                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs border-t border-[#f0ece1]">
-                            <span className="font-semibold text-[#1f674f]">
+                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs border-t border-[#EEF0F1]">
+                            <span className="font-semibold text-[#2B6E76]">
                               👉 {act.action}
                             </span>
-                            <span className="text-[11px] text-[#a09e99]">
+                            <span className="text-xs text-[#a09e99]">
                               {act.pillar}
                             </span>
                           </div>
@@ -1261,9 +1261,9 @@ export default function PlanoArvoDashboard({
         )}
 
         {/* ─── PRIVACY & GOVERNANCE FOOTER ────────────────────────────────────── */}
-        <footer className="pt-6 border-t border-[#e4e0d7] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#667085]">
+        <footer className="pt-6 border-t border-[#DDE1E3] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B6B75]">
           <div className="flex items-center gap-2">
-            <Lock size={14} className="text-[#1f674f]" />
+            <Lock size={14} className="text-[#2B6E76]" />
             <span>Dados protegidos por criptografia e conformidade LGPD. Planejamento 100% Fee-Only sem comissões ocultas.</span>
           </div>
 
@@ -1279,7 +1279,7 @@ export default function PlanoArvoDashboard({
               <button 
                 type="button"
                 onClick={onBack}
-                className="hover:underline text-[#1f674f] cursor-pointer"
+                className="hover:underline text-[#2B6E76] cursor-pointer"
               >
                 Revisar os 6 Marcos
               </button>

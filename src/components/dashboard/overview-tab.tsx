@@ -116,7 +116,7 @@ export function OverviewTab({
                         <ContributionModal
                             userAssets={userAssets}
                             userProfile={(userProfile as PortfolioType) || "RITMO"}
-                            className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-md hover:shadow-lg transition-all px-8"
+                            className="bg-[#2B6E76] hover:bg-[#245E65] text-white shadow-md hover:shadow-lg transition-all px-8"
                             onTransactionComplete={onTransactionComplete}
                         />
                         <Button size="lg" variant="outline" className="border-gray-300 hover:bg-gray-50" onClick={onNavigateToPlanning}>
@@ -159,11 +159,11 @@ export function OverviewTab({
 
                                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                         <div className="p-3 rounded-xl bg-dash-surface-active border border-dash-border">
-                                            <p className="text-[11px] text-dash-text-light uppercase tracking-wider font-semibold mb-1">Objetivo</p>
+                                            <p className="text-xs text-dash-text-light uppercase tracking-wider font-semibold mb-1">Objetivo</p>
                                             <p className="text-[13px] font-medium text-dash-text">{profileInfo.subtitle}</p>
                                         </div>
                                         <div className="p-3 rounded-xl bg-dash-surface-active border border-dash-border">
-                                            <p className="text-[11px] text-dash-text-light uppercase tracking-wider font-semibold mb-1">Retorno (Est.)</p>
+                                            <p className="text-xs text-dash-text-light uppercase tracking-wider font-semibold mb-1">Retorno (Est.)</p>
                                             <p className="text-[13px] font-medium text-dash-text">
                                                 {userProfile === "ABRIGO" ? "IPCA + 10,5% a.a." :
                                                     userProfile === "RITMO" ? "IPCA + 12,2% a.a." :
@@ -172,7 +172,7 @@ export function OverviewTab({
                                             </p>
                                         </div>
                                         <div className="p-3 rounded-xl bg-dash-surface-active border border-dash-border">
-                                            <p className="text-[11px] text-dash-text-light uppercase tracking-wider font-semibold mb-1">Risco e Volatil.</p>
+                                            <p className="text-xs text-dash-text-light uppercase tracking-wider font-semibold mb-1">Risco e Volatil.</p>
                                             <p className="text-[13px] font-medium text-dash-text">
                                                 {userProfile === "ABRIGO" ? "Baixo" :
                                                     userProfile === "RITMO" ? "Moderado" :
@@ -181,7 +181,7 @@ export function OverviewTab({
                                             </p>
                                         </div>
                                         <div className="p-3 rounded-xl bg-dash-surface-active border border-dash-border">
-                                            <p className="text-[11px] text-dash-text-light uppercase tracking-wider font-semibold mb-1">Moeda / Foco</p>
+                                            <p className="text-xs text-dash-text-light uppercase tracking-wider font-semibold mb-1">Moeda / Foco</p>
                                             <p className="text-[13px] font-medium text-dash-text">
                                                 {userProfile === "OCEANO" ? "USD / BRL" : "BRL (Brasil)"}
                                             </p>
@@ -227,13 +227,13 @@ export function OverviewTab({
                                             ) : (
                                                 <div className="flex flex-col gap-2">
                                                     <div className="flex justify-between items-end mb-1">
-                                                        <div className="text-[10px] text-dash-text-light font-semibold uppercase tracking-widest">Alocação vs Sugerida</div>
+                                                        <div className="text-xs text-dash-text-light font-semibold uppercase tracking-widest">Alocação vs Sugerida</div>
                                                         <div className="text-xl font-bold text-dash-text">82%</div>
                                                     </div>
                                                     <div className="h-2.5 w-full bg-dash-border rounded-full overflow-hidden">
                                                         <div className="h-full bg-green-500 rounded-full transition-all duration-1000" style={{ width: '82%' }}></div>
                                                     </div>
-                                                    <div className="text-[11px] text-dash-text-muted mt-1">Aderência calculada com base na divergência de classe de ativos.</div>
+                                                    <div className="text-xs text-dash-text-muted mt-1">Aderência calculada com base na divergência de classe de ativos.</div>
                                                 </div>
                                             )}
                                         </div>
@@ -245,7 +245,7 @@ export function OverviewTab({
                                         Descubra qual é o seu perfil de investidor para receber recomendações personalizadas.
                                     </p>
                                     <Link href="/questionnaire">
-                                        <Button variant="default" className="bg-indigo-600 text-white hover:bg-indigo-700">
+                                        <Button variant="default" className="bg-[#2B6E76] text-white hover:bg-[#245E65]">
                                             Descobrir Perfil
                                             <ArrowRight className="ml-2 h-4 w-4" />
                                         </Button>

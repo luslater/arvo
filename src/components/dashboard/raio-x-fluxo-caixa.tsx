@@ -36,6 +36,7 @@ import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 import { InvoiceImportModal } from "./invoice-import-modal";
 import { ExtractedInvoiceTransaction } from "@/app/api/extract/invoice/route";
 import Link from "next/link";
+import { num as fmtNum, pct as fmtPct } from "@/lib/format";
 
 interface RaioXFluxoCaixaProps {
   formData: Record<string, string>;
@@ -73,7 +74,7 @@ export const EXPENSE_GROUPS_DEF: ExpenseGroupDef[] = [
     id: "alimentacao",
     label: "Alimentação",
     icon: Utensils,
-    color: "#1F674F",
+    color: "#2B6E76",
     desc: "Mercado, feira, delivery e refeições fora",
     items: [
       { id: "supermercado", label: "Supermercado, açougue e feira" },
@@ -670,15 +671,15 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
       list.push({
         type: "danger",
         title: "Comprometimento Excessivo com Moradia",
-        desc: `Seus custos habitacionais consom ${housingPct.toFixed(1)}% da sua renda líquida (o teto prudencial é 30%). Isso engessa seu orçamento.`,
-        metric: `${housingPct.toFixed(1)}% da renda`
+        desc: `Seus custos habitacionais consomem ${fmtNum(housingPct, 1)}% da sua renda líquida (o teto prudencial é 30%). Isso engessa seu orçamento.`,
+        metric: `${fmtNum(housingPct, 1)}% da renda`
       });
     } else if (housingPct > 30) {
       list.push({
         type: "warning",
         title: "Atenção aos Custos com Moradia",
-        desc: `Moradia em ${housingPct.toFixed(1)}% da renda. Monitore contas de energia, condomínio e manutenção.`,
-        metric: `${housingPct.toFixed(1)}% da renda`
+        desc: `Moradia em ${fmtNum(housingPct, 1)}% da renda. Monitore contas de energia, condomínio e manutenção.`,
+        metric: `${fmtNum(housingPct, 1)}% da renda`
       });
     }
 
@@ -689,8 +690,8 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
       list.push({
         type: "danger",
         title: "Pressão Crítica de Dívidas / Financiamentos",
-        desc: `Compromissos financeiros consom ${debtPct.toFixed(1)}% do seu fluxo mensal. Priorize amortizações extraordinárias antes de alocações de risco.`,
-        metric: `${debtPct.toFixed(1)}% da renda`
+        desc: `Compromissos financeiros consomem ${fmtNum(debtPct, 1)}% do seu fluxo mensal. Priorize amortizações extraordinárias antes de alocações de risco.`,
+        metric: `${fmtNum(debtPct, 1)}% da renda`
       });
     }
 
@@ -705,7 +706,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
       list.push({
         type: "warning",
         title: "Ralos Invisíveis em Delivery, Streaming e Compras",
-        desc: `Gastos discricionários recorrentes somam ${formatBRL(hiddenLeaks)}/mês (${hiddenLeaksPct.toFixed(1)}% da renda). Pequenas otimizações aqui destravam grandes aportes.`,
+        desc: `Gastos discricionários recorrentes somam ${formatBRL(hiddenLeaks)}/mês (${fmtNum(hiddenLeaksPct, 1)}% da renda). Pequenas otimizações aqui destravam grandes aportes.`,
         metric: formatBRL(hiddenLeaks) + "/mês"
       });
     }
@@ -716,22 +717,22 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
         list.push({
           type: "danger",
           title: "Reserva de Emergência em Nível Vulnerável",
-          desc: `Você possui cobertura para apenas ${reserveMonthsCoverage.toFixed(1)} meses de custo de vida. Sua meta técnica recomendada é de ${recommendedMonths} meses (${formatBRL(targetReserve)}).`,
-          metric: `${reserveMonthsCoverage.toFixed(1)} meses`
+          desc: `Você possui cobertura para apenas ${fmtNum(reserveMonthsCoverage, 1)} meses de custo de vida. Sua meta técnica recomendada é de ${recommendedMonths} meses (${formatBRL(targetReserve)}).`,
+          metric: `${fmtNum(reserveMonthsCoverage, 1)} meses`
         });
       } else if (reserveMonthsCoverage < recommendedMonths) {
         list.push({
           type: "warning",
           title: "Reserva em Construção",
-          desc: `Você tem ${reserveMonthsCoverage.toFixed(1)} de ${recommendedMonths} meses recomendados para o seu perfil profissional (${formData.tipoVinculo || "CLT"}).`,
-          metric: `${reserveMonthsCoverage.toFixed(1)}/${recommendedMonths} meses`
+          desc: `Você tem ${fmtNum(reserveMonthsCoverage, 1)} de ${recommendedMonths} meses recomendados para o seu perfil profissional (${formData.tipoVinculo || "CLT"}).`,
+          metric: `${fmtNum(reserveMonthsCoverage, 1)}/${recommendedMonths} meses`
         });
       } else {
         list.push({
           type: "success",
           title: "Reserva de Emergência Blindada",
-          desc: `Excelente! Sua reserva de ${formatBRL(currentReserve)} cobre ${reserveMonthsCoverage.toFixed(1)} meses de custos de vida, garantindo estabilidade para investir no longo prazo.`,
-          metric: `${reserveMonthsCoverage.toFixed(1)} meses`
+          desc: `Excelente! Sua reserva de ${formatBRL(currentReserve)} cobre ${fmtNum(reserveMonthsCoverage, 1)} meses de custos de vida, garantindo estabilidade para investir no longo prazo.`,
+          metric: `${fmtNum(reserveMonthsCoverage, 1)} meses`
         });
       }
     }
@@ -1035,22 +1036,22 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
         <button
           type="button"
           onClick={() => setActiveTab("entradas")}
-          className={`text-left bg-white rounded-2xl p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
+          className={`text-left bg-white rounded-[16px] p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
             activeTab === "entradas"
-              ? "border-l-[#1f674f] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] shadow-sm ring-1 ring-[#1f674f]/10"
-              : "border-l-[#e4e0d7] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] hover:border-l-[#1f674f]/40 hover:shadow"
+              ? "border-l-[#2B6E76] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] shadow-sm ring-1 ring-[#2B6E76]/10"
+              : "border-l-[#DDE1E3] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] hover:border-l-[#2B6E76]/40 hover:shadow"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Entradas Líquidas</span>
+            <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Entradas Líquidas</span>
             <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#123044] tabular-nums leading-tight">
+          <div className="text-xl sm:text-2xl font-semibold text-[#123044] tabular-nums leading-tight">
             {formatBRL(totalIncomes)}
           </div>
-          <div className="text-[11px] text-[#667085] mt-1">
+          <div className="text-xs text-[#5B6B75] mt-1">
             {formData.tipoVinculo ? `${formData.tipoVinculo} apurado` : "Renda total mensal"}
           </div>
         </button>
@@ -1059,26 +1060,26 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
         <button
           type="button"
           onClick={() => setActiveTab("gastos")}
-          className={`text-left bg-white rounded-2xl p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
+          className={`text-left bg-white rounded-[16px] p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
             activeTab === "gastos"
-              ? "border-l-[#e05252] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] shadow-sm ring-1 ring-[#e05252]/10"
-              : "border-l-[#e4e0d7] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] hover:border-l-[#e05252]/40 hover:shadow"
+              ? "border-l-[#e05252] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] shadow-sm ring-1 ring-[#e05252]/10"
+              : "border-l-[#DDE1E3] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] hover:border-l-[#e05252]/40 hover:shadow"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Gastos & Inflação</span>
+            <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Gastos & Inflação</span>
             <span className="p-1.5 rounded-lg bg-rose-50 text-rose-600">
               <ArrowDownRight className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#123044] tabular-nums leading-tight">
+          <div className="text-xl sm:text-2xl font-semibold text-[#123044] tabular-nums leading-tight">
             {formatBRL(totalExpenses)}
           </div>
-          <div className="text-[11px] text-[#667085] mt-1">
+          <div className="text-xs text-[#5B6B75] mt-1">
             {personalInflationMetrics.hasData
-              ? `Inflação pessoal: ${personalInflationMetrics.personalRate.toFixed(2)}% a.a.`
+              ? `Inflação pessoal: ${fmtNum(personalInflationMetrics.personalRate, 2)}% a.a.`
               : totalIncomes > 0
-              ? `${((totalExpenses / totalIncomes) * 100).toFixed(0)}% da renda`
+              ? `${fmtNum((totalExpenses / totalIncomes) * 100, 0)}% da renda`
               : "Custo de vida total"}
           </div>
         </button>
@@ -1087,23 +1088,23 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
         <button
           type="button"
           onClick={() => setActiveTab("alertas")}
-          className={`text-left bg-white rounded-2xl p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
+          className={`text-left bg-white rounded-[16px] p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
             activeTab === "alertas"
-              ? "border-l-[#1f674f] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] shadow-sm ring-1 ring-[#1f674f]/10"
-              : "border-l-[#e4e0d7] border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7] hover:border-l-[#1f674f]/40 hover:shadow"
+              ? "border-l-[#2B6E76] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] shadow-sm ring-1 ring-[#2B6E76]/10"
+              : "border-l-[#DDE1E3] border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3] hover:border-l-[#2B6E76]/40 hover:shadow"
           }`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Capacidade de Aporte</span>
-            <span className={`p-1.5 rounded-lg ${monthlySavings > 0 ? "bg-[#e8f1ed] text-[#1f674f]" : "bg-red-50 text-red-600"}`}>
+            <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Capacidade de Aporte</span>
+            <span className={`p-1.5 rounded-lg ${monthlySavings > 0 ? "bg-[#E3EEEF] text-[#2B6E76]" : "bg-red-50 text-red-600"}`}>
               <TrendingUp className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className={`text-xl sm:text-2xl font-extrabold tabular-nums leading-tight ${monthlySavings > 0 ? "text-[#1f674f]" : "text-red-600"}`}>
+          <div className={`text-xl sm:text-2xl font-semibold tabular-nums leading-tight ${monthlySavings > 0 ? "text-[#2B6E76]" : "text-red-600"}`}>
             {formatBRL(monthlySavings)}
           </div>
-          <div className="text-[11px] text-[#667085] mt-1">
-            {savingsRate.toFixed(1)}% poupado / mês
+          <div className="text-xs text-[#5B6B75] mt-1">
+            {fmtNum(savingsRate, 1)}% poupado / mês
           </div>
         </button>
 
@@ -1111,24 +1112,24 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
         <button
           type="button"
           onClick={() => setActiveTab("entradas")}
-          className={`text-left bg-white rounded-2xl p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
+          className={`text-left bg-white rounded-[16px] p-4 shadow-xs transition-all cursor-pointer border-l-4 border-t border-r border-b ${
             reserveMonthsCoverage >= recommendedMonths
-              ? "border-l-emerald-500 border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7]"
+              ? "border-l-emerald-500 border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3]"
               : reserveMonthsCoverage >= 3
-              ? "border-l-amber-400 border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7]"
-              : "border-l-red-400 border-t-[#e4e0d7] border-r-[#e4e0d7] border-b-[#e4e0d7]"
+              ? "border-l-amber-400 border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3]"
+              : "border-l-red-400 border-t-[#DDE1E3] border-r-[#DDE1E3] border-b-[#DDE1E3]"
           } hover:shadow`}
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Reserva Cobertura</span>
+            <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Reserva Cobertura</span>
             <span className={`p-1.5 rounded-lg ${reserveMonthsCoverage >= recommendedMonths ? "bg-emerald-50 text-emerald-600" : "bg-amber-50 text-amber-600"}`}>
               <ShieldCheck className="w-3.5 h-3.5" />
             </span>
           </div>
-          <div className="text-xl sm:text-2xl font-extrabold text-[#123044] tabular-nums leading-tight">
-            {reserveMonthsCoverage.toFixed(1)} <span className="text-sm font-normal text-[#667085]">meses</span>
+          <div className="text-xl sm:text-2xl font-semibold text-[#123044] tabular-nums leading-tight">
+            {fmtNum(reserveMonthsCoverage, 1)} <span className="text-sm font-normal text-[#5B6B75]">meses</span>
           </div>
-          <div className="text-[11px] text-[#667085] mt-1">
+          <div className="text-xs text-[#5B6B75] mt-1">
             Meta: {recommendedMonths} meses ({formatBRL(targetReserve)})
           </div>
         </button>
@@ -1136,36 +1137,36 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
 
 
       {/* ─── 2. LAYOUT PRINCIPAL: COLUNA LATERAL + CONTEÚDO ─── */}
-      <div className="flex gap-0 min-h-[500px] border border-[#e4e0d7] rounded-2xl overflow-hidden bg-white shadow-xs">
+      <div className="flex gap-0 min-h-[500px] border border-[#DDE1E3] rounded-[16px] overflow-hidden bg-white shadow-xs">
 
         {/* ── Coluna de Navegação Lateral ── */}
-        <div className="w-52 shrink-0 border-r border-[#e4e0d7] bg-[#fafaf8] flex flex-col">
+        <div className="w-52 shrink-0 border-r border-[#DDE1E3] bg-[#F5F6F4] flex flex-col">
 
           {/* Passo 1: Entradas */}
           <button
             type="button"
             onClick={() => setActiveTab("entradas")}
-            className={`w-full text-left px-4 py-4 border-b border-[#e4e0d7] transition-all cursor-pointer group ${
+            className={`w-full text-left px-4 py-4 border-b border-[#DDE1E3] transition-all cursor-pointer group ${
               activeTab === "entradas"
-                ? "bg-white border-l-2 border-l-[#1f674f]"
-                : "hover:bg-[#f0ece1]/50 border-l-2 border-l-transparent"
+                ? "bg-white border-l-2 border-l-[#2B6E76]"
+                : "hover:bg-[#EEF0F1]/50 border-l-2 border-l-transparent"
             }`}
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 transition-all"
+                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-semibold shrink-0 transition-all"
                 style={{
-                  background: activeTab === "entradas" ? "#1f674f" : totalIncomes > 0 ? "#e8f1ed" : "#f0ece1",
-                  color: activeTab === "entradas" ? "#ffffff" : totalIncomes > 0 ? "#1f674f" : "#1d2939"
+                  background: activeTab === "entradas" ? "#2B6E76" : totalIncomes > 0 ? "#E3EEEF" : "#EEF0F1",
+                  color: activeTab === "entradas" ? "#ffffff" : totalIncomes > 0 ? "#2B6E76" : "#1d2939"
                 }}
               >
                 1
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold truncate" style={{ color: activeTab === "entradas" ? "#1f674f" : "#123044" }}>
+                <div className="text-xs font-bold truncate" style={{ color: activeTab === "entradas" ? "#2B6E76" : "#123044" }}>
                   Entradas
                 </div>
-                <div className="text-[10px] text-[#667085] font-semibold tabular-nums mt-0.5">
+                <div className="text-xs text-[#5B6B75] font-semibold tabular-nums mt-0.5">
                   {totalIncomes > 0 ? formatBRL(totalIncomes) : "Não preenchido"}
                 </div>
               </div>
@@ -1177,29 +1178,29 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           <button
             type="button"
             onClick={() => setActiveTab("gastos")}
-            className={`w-full text-left px-4 py-4 border-b border-[#e4e0d7] transition-all cursor-pointer group ${
+            className={`w-full text-left px-4 py-4 border-b border-[#DDE1E3] transition-all cursor-pointer group ${
               activeTab === "gastos"
-                ? "bg-white border-l-2 border-l-[#1f674f]"
-                : "hover:bg-[#f0ece1]/50 border-l-2 border-l-transparent"
+                ? "bg-white border-l-2 border-l-[#2B6E76]"
+                : "hover:bg-[#EEF0F1]/50 border-l-2 border-l-transparent"
             }`}
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 transition-all"
+                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-semibold shrink-0 transition-all"
                 style={{
-                  background: activeTab === "gastos" ? "#1f674f" : totalExpenses > 0 ? "#e8f1ed" : "#f0ece1",
-                  color: activeTab === "gastos" ? "#ffffff" : totalExpenses > 0 ? "#1f674f" : "#1d2939"
+                  background: activeTab === "gastos" ? "#2B6E76" : totalExpenses > 0 ? "#E3EEEF" : "#EEF0F1",
+                  color: activeTab === "gastos" ? "#ffffff" : totalExpenses > 0 ? "#2B6E76" : "#1d2939"
                 }}
               >
                 2
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold truncate" style={{ color: activeTab === "gastos" ? "#1f674f" : "#123044" }}>
+                <div className="text-xs font-bold truncate" style={{ color: activeTab === "gastos" ? "#2B6E76" : "#123044" }}>
                   Gastos & Inflação
                 </div>
-                <div className="text-[10px] text-[#667085] font-semibold tabular-nums mt-0.5">
+                <div className="text-xs text-[#5B6B75] font-semibold tabular-nums mt-0.5">
                   {totalExpenses > 0
-                    ? `${formatBRL(totalExpenses)} · ${personalInflationMetrics.personalRate.toFixed(1)}%`
+                    ? `${formatBRL(totalExpenses)} · ${fmtNum(personalInflationMetrics.personalRate, 1)}%`
                     : "Cesta & Inflação"}
                 </div>
               </div>
@@ -1210,29 +1211,29 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           <button
             type="button"
             onClick={() => setActiveTab("alertas")}
-            className={`w-full text-left px-4 py-4 border-b border-[#e4e0d7] transition-all cursor-pointer group ${
+            className={`w-full text-left px-4 py-4 border-b border-[#DDE1E3] transition-all cursor-pointer group ${
               activeTab === "alertas"
-                ? "bg-white border-l-2 border-l-[#1f674f]"
-                : "hover:bg-[#f0ece1]/50 border-l-2 border-l-transparent"
+                ? "bg-white border-l-2 border-l-[#2B6E76]"
+                : "hover:bg-[#EEF0F1]/50 border-l-2 border-l-transparent"
             }`}
           >
             <div className="flex items-center gap-2.5">
               <div
-                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 transition-all"
+                className="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-semibold shrink-0 transition-all"
                 style={{
-                  background: activeTab === "alertas" ? "#1f674f" : "#f0ece1",
+                  background: activeTab === "alertas" ? "#2B6E76" : "#EEF0F1",
                   color: activeTab === "alertas" ? "#ffffff" : "#1d2939"
                 }}
               >
                 3
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-bold truncate" style={{ color: activeTab === "alertas" ? "#1f674f" : "#123044" }}>
+                <div className="text-xs font-bold truncate" style={{ color: activeTab === "alertas" ? "#2B6E76" : "#123044" }}>
                   Controle
                 </div>
-                <div className="text-[10px] text-[#667085] font-semibold mt-0.5">
+                <div className="text-xs text-[#5B6B75] font-semibold mt-0.5">
                   {totalIncomes > 0
-                    ? `${savingsRate.toFixed(0)}% poupado`
+                    ? `${fmtNum(savingsRate, 0)}% poupado`
                     : "Alertas e análise"}
                 </div>
               </div>
@@ -1240,11 +1241,11 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           </button>
 
           {/* Importar Fatura — fixo na base */}
-          <div className="mt-auto p-3 border-t border-[#e4e0d7]">
+          <div className="mt-auto p-3 border-t border-[#DDE1E3]">
             <button
               type="button"
               onClick={() => setIsInvoiceModalOpen(true)}
-              className="w-full px-3 py-2 rounded-lg bg-white border border-[#e4e0d7] text-[#123044] text-[11px] font-bold flex items-center gap-1.5 hover:border-[#1f674f] hover:text-[#1f674f] transition-all cursor-pointer"
+              className="w-full px-3 py-2 rounded-lg bg-white border border-[#DDE1E3] text-[#123044] text-xs font-bold flex items-center gap-1.5 hover:border-[#2B6E76] hover:text-[#2B6E76] transition-all cursor-pointer"
             >
               <CreditCard className="w-3 h-3 shrink-0" />
               <span>Importar Fatura</span>
@@ -1259,19 +1260,19 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           {/* ─── PAINEL 1: ENTRADAS ─── */}
           {activeTab === "entradas" && (
             <div className="space-y-5 animate-in fade-in duration-150">
-              <div className="bg-[#f6f4ef]/60 p-4 rounded-2xl border border-[#e4e0d7]">
+              <div className="bg-[#F5F6F4]/60 p-4 rounded-[16px] border border-[#DDE1E3]">
                 <h4 className="text-sm font-bold text-[#123044] flex items-center gap-2">
                   <span>Classificação de Entradas Líquidas</span>
-                  <span className="text-xs font-normal text-[#667085]">(Informe apenas os valores líquidos que caem na sua conta)</span>
+                  <span className="text-xs font-normal text-[#5B6B75]">(Informe apenas os valores líquidos que caem na sua conta)</span>
                 </h4>
-                <p className="text-xs text-[#667085] mt-1">
+                <p className="text-xs text-[#5B6B75] mt-1">
                   Separar salário, pró-labore, lucros de empresa e renda passiva permite à ARVO calibrar seu colchão de segurança e a previsibilidade dos seus aportes.
                 </p>
               </div>
 
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {/* Salário CLT */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Salário Líquido (CLT)</label>
                   <input
                     type="text"
@@ -1279,13 +1280,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaClt || ""}
                     onChange={(e) => onChange("rendaClt", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Salário mensal após descontos de INSS/IRRF.</span>
+                  <span className="text-xs text-[#5B6B75] block">Salário mensal após descontos de INSS/IRRF.</span>
                 </div>
 
                 {/* Pró-labore */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Pró-labore Líquido (PJ / Sócio)</label>
                   <input
                     type="text"
@@ -1293,13 +1294,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaProLabore || ""}
                     onChange={(e) => onChange("rendaProLabore", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Remuneração fixa de sócio ou contrato PJ.</span>
+                  <span className="text-xs text-[#5B6B75] block">Remuneração fixa de sócio ou contrato PJ.</span>
                 </div>
 
                 {/* Distribuição de Lucros */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Distribuição de Lucros / Dividendos</label>
                   <input
                     type="text"
@@ -1307,13 +1308,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaLucrosDividendos || ""}
                     onChange={(e) => onChange("rendaLucrosDividendos", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Média mensal de retiradas de lucro isentas.</span>
+                  <span className="text-xs text-[#5B6B75] block">Média mensal de retiradas de lucro isentas.</span>
                 </div>
 
                 {/* Aluguéis */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Renda de Aluguéis de Imóveis</label>
                   <input
                     type="text"
@@ -1321,13 +1322,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaAlugueis || ""}
                     onChange={(e) => onChange("rendaAlugueis", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Locação líquida de imóveis próprios recebida.</span>
+                  <span className="text-xs text-[#5B6B75] block">Locação líquida de imóveis próprios recebida.</span>
                 </div>
 
                 {/* Rendimentos */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Proventos de Investimentos (Ações/FIIs)</label>
                   <input
                     type="text"
@@ -1335,13 +1336,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaInvestimentos || ""}
                     onChange={(e) => onChange("rendaInvestimentos", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Rendimentos passivos sacados todo mês.</span>
+                  <span className="text-xs text-[#5B6B75] block">Rendimentos passivos sacados todo mês.</span>
                 </div>
 
                 {/* Pensão */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Pensão / Aposentadoria / Previdência</label>
                   <input
                     type="text"
@@ -1349,13 +1350,13 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaPensaoAposentadoria || ""}
                     onChange={(e) => onChange("rendaPensaoAposentadoria", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Benefício previdenciário ou pensão regular.</span>
+                  <span className="text-xs text-[#5B6B75] block">Benefício previdenciário ou pensão regular.</span>
                 </div>
 
                 {/* Renda Extra */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Renda Extra / Freelances / Bônus</label>
                   <input
                     type="text"
@@ -1363,18 +1364,18 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     placeholder="R$ 0,00"
                     value={formData.rendaExtraFreelance || ""}
                     onChange={(e) => onChange("rendaExtraFreelance", formatCurrencyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   />
-                  <span className="text-[10px] text-[#667085] block">Média mensal de projetos e comissões.</span>
+                  <span className="text-xs text-[#5B6B75] block">Média mensal de projetos e comissões.</span>
                 </div>
 
                 {/* Vínculo Profissional */}
-                <div className="bg-white p-4 rounded-2xl border border-[#e4e0d7] space-y-1.5">
+                <div className="bg-white p-4 rounded-[16px] border border-[#DDE1E3] space-y-1.5">
                   <label className="text-xs font-bold text-[#123044] block">Vínculo Profissional Principal</label>
                   <select
                     value={formData.tipoVinculo || "CLT"}
                     onChange={(e) => onChange("tipoVinculo", e.target.value)}
-                    className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                   >
                     <option value="CLT">CLT (Estabilidade relativa / 6m reserva)</option>
                     <option value="PJ">PJ / Contrato de prestação (12m reserva)</option>
@@ -1383,7 +1384,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     <option value="Funcionário Público">Servidor Público (6m reserva)</option>
                     <option value="Misto">Misto (Múltiplas fontes / 12m reserva)</option>
                   </select>
-                  <span className="text-[10px] text-[#667085] block">Define a régua técnica recomendada para sua reserva.</span>
+                  <span className="text-xs text-[#5B6B75] block">Define a régua técnica recomendada para sua reserva.</span>
                 </div>
               </div>
 
@@ -1396,24 +1397,24 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                 </div>
 
                 {incomeDetails.customList.map((item) => (
-                  <div key={item.id} className="grid sm:grid-cols-2 gap-3 p-3 bg-white rounded-xl border border-[#e4e0d7]">
+                  <div key={item.id} className="grid sm:grid-cols-2 gap-3 p-3 bg-white rounded-xl border border-[#DDE1E3]">
                     <div>
-                      <label className="text-[11px] font-bold text-[#123044] block mb-1">Descrição da Entrada</label>
+                      <label className="text-xs font-bold text-[#123044] block mb-1">Descrição da Entrada</label>
                       <input
                         type="text"
                         placeholder="Ex: Royalty, Dividendos de Startup, etc."
                         value={item.name}
                         onChange={(e) => handleUpdateCustomIncome(item.id, "name", e.target.value)}
-                        className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#1f674f]"
+                        className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#2B6E76]"
                       />
                     </div>
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-[11px] font-bold text-[#123044]">Valor Líquido Mensal</label>
+                        <label className="text-xs font-bold text-[#123044]">Valor Líquido Mensal</label>
                         <button
                           type="button"
                           onClick={() => handleRemoveCustomIncome(item.id)}
-                          className="text-slate-400 hover:text-red-600 text-[11px] font-medium flex items-center gap-1 cursor-pointer"
+                          className="text-slate-400 hover:text-red-600 text-xs font-medium flex items-center gap-1 cursor-pointer"
                         >
                           <Trash2 className="w-3 h-3" /> Remover
                         </button>
@@ -1424,7 +1425,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                         placeholder="R$ 0,00"
                         value={item.value}
                         onChange={(e) => handleUpdateCustomIncome(item.id, "value", formatCurrencyInput(e.target.value))}
-                        className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#1f674f]"
+                        className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#2B6E76]"
                       />
                     </div>
                   </div>
@@ -1433,26 +1434,26 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                 <button
                   type="button"
                   onClick={handleAddCustomIncome}
-                  className="w-full h-10 border-2 border-dashed border-[#d8d3c5] hover:border-[#1f674f] text-[#123044] hover:text-[#1f674f] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full h-10 border-2 border-dashed border-[#d8d3c5] hover:border-[#2B6E76] text-[#123044] hover:text-[#2B6E76] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Adicionar Outra Fonte de Renda
                 </button>
               </div>
 
               {/* Reserva de Emergência */}
-              <div className="bg-[#fbfaf5] p-5 rounded-2xl border border-[#e4e0d7] space-y-4 mt-6">
+              <div className="bg-[#F5F6F4] p-5 rounded-[16px] border border-[#DDE1E3] space-y-4 mt-6">
                 <div className="flex items-center gap-2.5">
-                  <div className="p-2 bg-emerald-50 text-[#1f674f] rounded-xl border border-emerald-100">
+                  <div className="p-2 bg-emerald-50 text-[#2B6E76] rounded-xl border border-emerald-100">
                     <PiggyBank className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-[#123044]">Reserva de Emergência Atual</h4>
-                    <p className="text-xs text-[#667085]">Recursos em instrumentos com liquidez diária exclusiva para imprevistos.</p>
+                    <p className="text-xs text-[#5B6B75]">Recursos em instrumentos com liquidez diária exclusiva para imprevistos.</p>
                   </div>
                 </div>
 
                 <div className="grid sm:grid-cols-2 gap-4 pt-1">
-                  <div className="bg-white p-4 rounded-xl border border-[#e4e0d7] space-y-1.5">
+                  <div className="bg-white p-4 rounded-xl border border-[#DDE1E3] space-y-1.5">
                     <label className="text-xs font-bold text-[#123044] block">Valor Atual da Reserva Guardada</label>
                     <input
                       type="text"
@@ -1460,17 +1461,17 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       placeholder="R$ 0,00"
                       value={formData.reservaAtual || ""}
                       onChange={(e) => onChange("reservaAtual", formatCurrencyInput(e.target.value))}
-                      className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f] tabular-nums"
+                      className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76] tabular-nums"
                     />
-                    <span className="text-[10px] text-[#667085] block">Montante total disponível imediatamente em D+0 / D+1.</span>
+                    <span className="text-xs text-[#5B6B75] block">Montante total disponível imediatamente em D+0 / D+1.</span>
                   </div>
 
-                  <div className="bg-white p-4 rounded-xl border border-[#e4e0d7] space-y-1.5">
+                  <div className="bg-white p-4 rounded-xl border border-[#DDE1E3] space-y-1.5">
                     <label className="text-xs font-bold text-[#123044] block">Onde a reserva está aplicada?</label>
                     <select
                       value={formData.localReserva || ""}
                       onChange={(e) => onChange("localReserva", e.target.value)}
-                      className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f]"
+                      className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3.5 py-2.5 text-sm text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76]"
                     >
                       <option value="">Selecione uma opção...</option>
                       <option value="CDB Liquidez Diária">CDB Liquidez Diária (100%+ do CDI)</option>
@@ -1480,7 +1481,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       <option value="Outro">Outro investimento conservador</option>
                       <option value="Não possuo reserva">Ainda não possuo reserva montada</option>
                     </select>
-                    <span className="text-[10px] text-[#667085] block">Instrumento de custódia e risco de crédito do emissor.</span>
+                    <span className="text-xs text-[#5B6B75] block">Instrumento de custódia e risco de crédito do emissor.</span>
                   </div>
                 </div>
               </div>
@@ -1490,19 +1491,19 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           {/* ─── PAINEL 2: GASTOS ─── */}
           {activeTab === "gastos" && (
             <div className="space-y-4 animate-in fade-in duration-150">
-              <div className="bg-[#f6f4ef]/60 p-4 rounded-2xl border border-[#e4e0d7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[#F5F6F4]/60 p-4 rounded-[16px] border border-[#DDE1E3] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h4 className="text-sm font-bold text-[#123044]">
                     Cesta Completa de Gastos Mensais
                   </h4>
-                  <p className="text-xs text-[#667085] mt-0.5">
+                  <p className="text-xs text-[#5B6B75] mt-0.5">
                     Organizada por grupos da cesta de consumo e compromissos financeiros. Cada valor informado aqui calibra simultaneamente seu orçamento e sua Calculadora de Inflação Real.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsInvoiceModalOpen(true)}
-                  className="px-4 py-2 rounded-xl bg-white border border-[#1f674f] text-[#1f674f] hover:bg-[#e8f1ed]/50 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shrink-0"
+                  className="px-4 py-2 rounded-xl bg-white border border-[#2B6E76] text-[#2B6E76] hover:bg-[#E3EEEF]/50 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shrink-0"
                 >
                   <CreditCard className="w-4 h-4" />
                   <span>Importar Fatura de Cartão</span>
@@ -1519,7 +1520,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                   return (
                     <div
                       key={group.id}
-                      className="bg-white border border-[#e4e0d7] rounded-2xl overflow-hidden shadow-xs transition-all"
+                      className="bg-white border border-[#DDE1E3] rounded-[16px] overflow-hidden shadow-xs transition-all"
                     >
                       {/* Header do Grupo */}
                       <div
@@ -1530,31 +1531,31 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                           {(() => { const IconComp = group.icon; return (
                             <div className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-all ${
                               isOpen
-                                ? "bg-[#e8f1ed] text-[#1f674f] border-[#1f674f]/30 shadow-xs"
-                                : "bg-[#f6f4ef] text-[#123044] border-[#e4e0d7]"
+                                ? "bg-[#E3EEEF] text-[#2B6E76] border-[#2B6E76]/30 shadow-xs"
+                                : "bg-[#F5F6F4] text-[#123044] border-[#DDE1E3]"
                             }`}>
-                              <IconComp size={17} className={isOpen ? "text-[#1f674f]" : "text-[#123044]"} />
+                              <IconComp size={17} className={isOpen ? "text-[#2B6E76]" : "text-[#123044]"} />
                             </div>
                           ); })()}
                           <div>
                             <div className="text-xs sm:text-sm font-bold text-[#123044] flex items-center gap-2">
                               <span>{group.label}</span>
                               {groupTotal > 0 && (
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f0ece1] text-[#123044]">
-                                  {groupShare.toFixed(1)}% do total
+                                <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#EEF0F1] text-[#123044]">
+                                  {fmtNum(groupShare, 1)}% do total
                                 </span>
                               )}
                             </div>
-                            <div className="text-[11px] text-[#667085] hidden sm:block">{group.desc}</div>
+                            <div className="text-xs text-[#5B6B75] hidden sm:block">{group.desc}</div>
                           </div>
                         </div>
 
                         <div className="flex items-center gap-3">
                           <div className="text-right">
-                            <div className="text-xs sm:text-sm font-extrabold text-[#123044] tabular-nums">
+                            <div className="text-xs sm:text-sm font-semibold text-[#123044] tabular-nums">
                               {formatBRL(groupTotal)}
                             </div>
-                            <div className="text-[10px] text-[#667085]">por mês</div>
+                            <div className="text-xs text-[#5B6B75]">por mês</div>
                           </div>
                           {isOpen ? (
                             <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -1566,11 +1567,11 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
 
                       {/* Itens do Grupo */}
                       {isOpen && (
-                        <div className="px-5 pb-5 pt-2 border-t border-[#f0ece1] bg-[#fdfbf7]/50">
+                        <div className="px-5 pb-5 pt-2 border-t border-[#EEF0F1] bg-[#fdfbf7]/50">
                           <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-3">
                             {group.items.map((item) => (
                               <div key={item.id} className="space-y-1">
-                                <label className="text-[11px] font-bold text-[#123044] block truncate" title={item.label}>
+                                <label className="text-xs font-bold text-[#123044] block truncate" title={item.label}>
                                   {item.label}
                                 </label>
                                 <input
@@ -1579,7 +1580,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                                   placeholder="R$ 0,00"
                                   value={formData[`gasto_${item.id}`] || ""}
                                   onChange={(e) => onChange(`gasto_${item.id}`, formatCurrencyInput(e.target.value))}
-                                  className="w-full bg-white border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f] tabular-nums"
+                                  className="w-full bg-white border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76] tabular-nums"
                                 />
                               </div>
                             ))}
@@ -1596,7 +1597,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
               {(() => {
                 const isCommitmentsOpen = !!openGroups["compromissos"];
                 return (
-                  <div className="bg-white border border-[#e4e0d7] rounded-2xl overflow-hidden shadow-xs transition-all">
+                  <div className="bg-white border border-[#DDE1E3] rounded-[16px] overflow-hidden shadow-xs transition-all">
                     {/* Header com toggle */}
                     <div
                       onClick={() => toggleGroup("compromissos")}
@@ -1606,22 +1607,22 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                         <div
                           className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-all ${
                             isCommitmentsOpen
-                              ? "bg-[#e8f1ed] text-[#1f674f] border-[#1f674f]/30 shadow-xs"
-                              : "bg-[#f6f4ef] text-[#123044] border-[#e4e0d7]"
+                              ? "bg-[#E3EEEF] text-[#2B6E76] border-[#2B6E76]/30 shadow-xs"
+                              : "bg-[#F5F6F4] text-[#123044] border-[#DDE1E3]"
                           }`}
                         >
-                          <Wallet size={17} className={isCommitmentsOpen ? "text-[#1f674f]" : "text-[#123044]"} />
+                          <Wallet size={17} className={isCommitmentsOpen ? "text-[#2B6E76]" : "text-[#123044]"} />
                         </div>
                         <div>
                           <div className="text-xs sm:text-sm font-bold text-[#123044] flex items-center gap-2">
                             <span>Compromissos Financeiros (Opcional)</span>
                             {financialCommitments.total > 0 && totalExpenses > 0 && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#f0ece1] text-[#123044]">
-                                {((financialCommitments.total / totalExpenses) * 100).toFixed(1)}% do total
+                              <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#EEF0F1] text-[#123044]">
+                                {fmtNum((financialCommitments.total / totalExpenses) * 100, 1)}% do total
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#667085] hidden sm:block">
+                          <div className="text-xs text-[#5B6B75] hidden sm:block">
                             Financiamentos e parcelas para acompanhar a pressão sobre o orçamento total, fora da cesta de consumo.
                           </div>
                         </div>
@@ -1629,10 +1630,10 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
 
                       <div className="flex items-center gap-3">
                         <div className="text-right">
-                          <div className="text-xs sm:text-sm font-extrabold text-[#123044] tabular-nums">
+                          <div className="text-xs sm:text-sm font-semibold text-[#123044] tabular-nums">
                             {formatBRL(financialCommitments.total)}
                           </div>
-                          <div className="text-[10px] text-[#667085]">por mês</div>
+                          <div className="text-xs text-[#5B6B75]">por mês</div>
                         </div>
                         {isCommitmentsOpen ? (
                           <ChevronUp className="w-4 h-4 text-slate-400" />
@@ -1644,21 +1645,21 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
 
                     {/* Conteúdo Expansível */}
                     {isCommitmentsOpen && (
-                      <div className="px-5 pb-5 pt-2 border-t border-[#f0ece1] bg-[#fdfbf7]/50 space-y-3">
+                      <div className="px-5 pb-5 pt-2 border-t border-[#EEF0F1] bg-[#fdfbf7]/50 space-y-3">
                         <div className="space-y-3 pt-1">
                           {financialCommitments.items.map((fc) => (
-                            <div key={fc.id} className="p-3.5 bg-white rounded-2xl border border-[#e4e0d7] space-y-2">
+                            <div key={fc.id} className="p-3.5 bg-white rounded-[16px] border border-[#DDE1E3] space-y-2">
                               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                 <div>
                                   <span className="text-xs font-bold text-[#123044] block">{fc.label}</span>
-                                  <span className="text-[11px] text-[#667085] block">{fc.sub}</span>
+                                  <span className="text-xs text-[#5B6B75] block">{fc.sub}</span>
                                 </div>
 
                                 <div className="flex items-center gap-3">
                                   <div className="w-36">
-                                    <label className="text-[10px] font-bold text-[#667085] block mb-1">Parcela Atual:</label>
+                                    <label className="text-xs font-bold text-[#5B6B75] block mb-1">Parcela Atual:</label>
                                     <div className="relative">
-                                      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#667085]">R$</span>
+                                      <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5B6B75]">R$</span>
                                       <input
                                         type="text"
                                         placeholder="0"
@@ -1667,20 +1668,20 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                                           const cleaned = e.target.value.replace(/[^\d.,]/g, "").replace(",", ".");
                                           handleCommitmentChange(fc.id, cleaned);
                                         }}
-                                        className="w-full bg-white border border-[#e4e0d7] rounded-xl pl-8 pr-3 py-1.5 text-xs font-bold text-right text-[#123044] focus:outline-none focus:border-[#1f674f] tabular-nums"
+                                        className="w-full bg-white border border-[#DDE1E3] rounded-xl pl-8 pr-3 py-1.5 text-xs font-bold text-right text-[#123044] focus:outline-none focus:border-[#2B6E76] tabular-nums"
                                       />
                                     </div>
                                   </div>
 
                                   <div className="w-24">
-                                    <label className="text-[10px] font-bold text-[#667085] block mb-1">Reajuste (%):</label>
+                                    <label className="text-xs font-bold text-[#5B6B75] block mb-1">Reajuste (%):</label>
                                     <div className="relative">
                                       <input
                                         type="text"
                                         placeholder="0,0%"
                                         value={fc.rawAdj}
                                         onChange={(e) => onChange(`reajuste_${fc.id}`, e.target.value)}
-                                        className="w-full bg-white border border-[#e4e0d7] rounded-xl px-2 py-1.5 text-xs font-bold text-center text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                                        className="w-full bg-white border border-[#DDE1E3] rounded-xl px-2 py-1.5 text-xs font-bold text-center text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                                       />
                                     </div>
                                   </div>
@@ -1702,14 +1703,14 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                     <span className="text-xs font-bold text-[#123044] uppercase tracking-wider block">
                       Outros Gastos Específicos Livres
                     </span>
-                    <span className="text-[11px] text-[#667085]">
+                    <span className="text-xs text-[#5B6B75]">
                       Adicione despesas que não estão na cesta acima (ex: Babá, Terapia, Personal, Assinaturas) e informe o reajuste anual estimado.
                     </span>
                   </div>
                 </div>
 
                 {expenseDetails.customList.map((item) => (
-                  <div key={item.id} className="p-3.5 bg-white rounded-2xl border border-[#e4e0d7] shadow-xs space-y-2.5">
+                  <div key={item.id} className="p-3.5 bg-white rounded-[16px] border border-[#DDE1E3] shadow-xs space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-[#123044]">
                         {item.name ? item.name : "Gasto Personalizado"}
@@ -1717,7 +1718,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       <button
                         type="button"
                         onClick={() => handleRemoveCustomExpense(item.id)}
-                        className="text-slate-400 hover:text-red-600 text-[11px] font-medium flex items-center gap-1 cursor-pointer transition-colors"
+                        className="text-slate-400 hover:text-red-600 text-xs font-medium flex items-center gap-1 cursor-pointer transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" /> Remover
                       </button>
@@ -1725,7 +1726,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
 
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                       <div className="sm:col-span-6">
-                        <label className="text-[11px] font-bold text-[#123044] block mb-1">
+                        <label className="text-xs font-bold text-[#123044] block mb-1">
                           Nome do Gasto
                         </label>
                         <input
@@ -1733,12 +1734,12 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                           placeholder="Ex: Terapia, Babá, Personal, etc."
                           value={item.name}
                           onChange={(e) => handleUpdateCustomExpense(item.id, "name", e.target.value)}
-                          className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#1f674f]"
+                          className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-medium focus:outline-none focus:border-[#2B6E76]"
                         />
                       </div>
 
                       <div className="sm:col-span-3">
-                        <label className="text-[11px] font-bold text-[#123044] block mb-1">
+                        <label className="text-xs font-bold text-[#123044] block mb-1">
                           Valor Mensal
                         </label>
                         <input
@@ -1747,23 +1748,23 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                           placeholder="R$ 0,00"
                           value={item.value}
                           onChange={(e) => handleUpdateCustomExpense(item.id, "value", formatCurrencyInput(e.target.value))}
-                          className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold focus:outline-none focus:border-[#1f674f] tabular-nums"
+                          className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold focus:outline-none focus:border-[#2B6E76] tabular-nums"
                         />
                       </div>
 
                       <div className="sm:col-span-3">
                         <div className="flex items-center justify-between mb-1">
-                          <label className="text-[11px] font-bold text-[#123044] block">
+                          <label className="text-xs font-bold text-[#123044] block">
                             Reajuste (%)
                           </label>
-                          <span className="text-[9px] text-[#667085]">(opcional)</span>
+                          <span className="text-xs text-[#5B6B75]">(opcional)</span>
                         </div>
                         <input
                           type="text"
                           placeholder="0,0%"
                           value={item.reajuste || ""}
                           onChange={(e) => handleUpdateCustomExpense(item.id, "reajuste", e.target.value)}
-                          className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold text-center focus:outline-none focus:border-[#1f674f] tabular-nums"
+                          className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs text-[#123044] font-semibold text-center focus:outline-none focus:border-[#2B6E76] tabular-nums"
                         />
                       </div>
                     </div>
@@ -1773,20 +1774,20 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                 <button
                   type="button"
                   onClick={handleAddCustomExpense}
-                  className="w-full h-10 border-2 border-dashed border-[#d8d3c5] hover:border-[#1f674f] text-[#123044] hover:text-[#1f674f] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full h-10 border-2 border-dashed border-[#d8d3c5] hover:border-[#2B6E76] text-[#123044] hover:text-[#2B6E76] text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Adicionar Outro Gasto Específico
                 </button>
               </div>
 
               {/* ── CONSOLIDADO DE GASTOS, INFLAÇÃO E GRÁFICO PIZZA ── */}
-              <div className="mt-8 pt-6 border-t-2 border-[#e4e0d7] space-y-4">
-                <div className="bg-white border border-[#e4e0d7] rounded-3xl p-5 sm:p-7 shadow-xs space-y-6">
+              <div className="mt-8 pt-6 border-t-2 border-[#DDE1E3] space-y-4">
+                <div className="bg-white border border-[#DDE1E3] rounded-[16px] p-5 sm:p-7 shadow-xs space-y-6">
                   
                   {/* Cabeçalho */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#f0ece1]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#EEF0F1]">
                     <div>
-                      <span className="text-[10px] font-extrabold text-[#1f674f] uppercase tracking-wider block">
+                      <span className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider block">
                         Resultado Consolidado
                       </span>
                       <h4 className="text-lg sm:text-xl font-bold text-[#123044] mt-0.5">
@@ -1794,8 +1795,8 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       </h4>
                     </div>
                     {totalExpenses > 0 && (
-                      <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#f6f4ef] text-[#123044] border border-[#e4e0d7] self-start sm:self-auto">
-                        {totalIncomes > 0 ? `${((totalExpenses / totalIncomes) * 100).toFixed(1)}% da renda líquida` : "Cesta mensal apurada"}
+                      <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#F5F6F4] text-[#123044] border border-[#DDE1E3] self-start sm:self-auto">
+                        {totalIncomes > 0 ? `${fmtNum((totalExpenses / totalIncomes) * 100, 1)}% da renda líquida` : "Cesta mensal apurada"}
                       </span>
                     )}
                   </div>
@@ -1803,43 +1804,43 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                   {/* 3 Métricas Diretas: Consolidado | Minha Inflação | Inflação Média */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     {/* 1. Consolidado dos Gastos */}
-                    <div className="p-4 rounded-2xl bg-[#fbfaf8] border border-[#e4e0d7] flex flex-col justify-between">
+                    <div className="p-4 rounded-[16px] bg-[#F5F6F4] border border-[#DDE1E3] flex flex-col justify-between">
                       <div className="h-5 flex items-center">
-                        <span className="text-[10px] sm:text-[11px] text-[#667085] font-bold uppercase tracking-wider truncate">
+                        <span className="text-xs sm:text-xs text-[#5B6B75] font-bold uppercase tracking-wider truncate">
                           Consolidado dos Gastos
                         </span>
                       </div>
-                      <div className="text-lg sm:text-xl md:text-2xl font-black text-[#123044] my-1 tabular-nums tracking-tight">
+                      <div className="text-lg sm:text-xl md:text-2xl font-semibold text-[#123044] my-1 tabular-nums tracking-tight">
                         {formatBRL(totalExpenses)}
                       </div>
-                      <div className="text-[11px] text-[#667085] truncate">
+                      <div className="text-xs text-[#5B6B75] truncate">
                         {formatBRL(totalExpenses * 12)} ao ano
                       </div>
                     </div>
 
                     {/* 2. Minha Inflação Pessoal */}
-                    <div className="p-4 rounded-2xl bg-[#e8f1ed]/60 border border-[#1f674f]/30 flex flex-col justify-between">
+                    <div className="p-4 rounded-[16px] bg-[#E3EEEF]/60 border border-[#2B6E76]/30 flex flex-col justify-between">
                       <div className="h-5 flex items-center">
-                        <span className="text-[10px] sm:text-[11px] text-[#1f674f] font-bold uppercase tracking-wider truncate">
+                        <span className="text-xs sm:text-xs text-[#2B6E76] font-bold uppercase tracking-wider truncate">
                           Minha Inflação Pessoal
                         </span>
                       </div>
-                      <div className="text-lg sm:text-xl md:text-2xl font-black text-[#1f674f] my-1 tabular-nums tracking-tight">
-                        {personalInflationMetrics.hasData ? `${personalInflationMetrics.personalRate.toFixed(2)}%` : "0,00%"}
+                      <div className="text-lg sm:text-xl md:text-2xl font-semibold text-[#2B6E76] my-1 tabular-nums tracking-tight">
+                        {personalInflationMetrics.hasData ? `${fmtNum(personalInflationMetrics.personalRate, 2)}%` : "0,00%"}
                       </div>
-                      <div className="text-[11px] text-[#1f674f]/80 truncate">
+                      <div className="text-xs text-[#2B6E76]/80 truncate">
                         ao ano (ponderada pela sua cesta)
                       </div>
                     </div>
 
                     {/* 3. Inflação Média (IPCA) */}
-                    <div className="p-4 rounded-2xl bg-[#fbfaf8] border border-[#e4e0d7] flex flex-col justify-between">
+                    <div className="p-4 rounded-[16px] bg-[#F5F6F4] border border-[#DDE1E3] flex flex-col justify-between">
                       <div className="h-5 flex items-center justify-between gap-1">
-                        <span className="text-[10px] sm:text-[11px] text-[#667085] font-bold uppercase tracking-wider truncate" title="Inflação Média (IPCA)">
+                        <span className="text-xs sm:text-xs text-[#5B6B75] font-bold uppercase tracking-wider truncate" title="Inflação Média (IPCA)">
                           Inflação Média (IPCA)
                         </span>
                         {personalInflationMetrics.hasData && (
-                          <span className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded shrink-0 ${
+                          <span className={`text-xs font-semibold px-1.5 py-0.5 rounded shrink-0 ${
                             personalInflationMetrics.diffIpca > 0 
                               ? "bg-rose-100 text-rose-700" 
                               : "bg-emerald-100 text-emerald-700"
@@ -1852,7 +1853,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       <div className="text-lg sm:text-xl md:text-2xl font-semibold text-[#123044] my-1 num tracking-tight">
                         {personalInflationMetrics.ipcaBenchmark.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                       </div>
-                      <div className="text-[11px] text-[#667085] truncate">
+                      <div className="text-xs text-[#5B6B75] truncate">
                         ao ano (referência nacional IBGE)
                       </div>
                     </div>
@@ -1865,7 +1866,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                         Gráfico Pizza dos Gastos por Categoria
                       </div>
 
-                      <div className="grid md:grid-cols-[280px_1fr] gap-6 items-center bg-[#fbfaf8] p-5 rounded-2xl border border-[#e4e0d7]">
+                      <div className="grid md:grid-cols-[280px_1fr] gap-6 items-center bg-[#F5F6F4] p-5 rounded-[16px] border border-[#DDE1E3]">
                         
                         {/* Gráfico Pizza / Rosca */}
                         <div className="h-64 w-full relative flex items-center justify-center">
@@ -1888,33 +1889,33 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                               </Pie>
                               <Tooltip
                                 formatter={(val: any) => [
-                                  `${formatBRL(Number(val))} (${totalExpenses > 0 ? ((Number(val) / totalExpenses) * 100).toFixed(1) : 0}%)`,
+                                  `${formatBRL(Number(val))} (${totalExpenses > 0 ? fmtNum((Number(val) / totalExpenses) * 100, 1) : 0}%)`,
                                   "Gasto"
                                 ]}
                                 contentStyle={{
-                                  backgroundColor: "#123044",
+                                  backgroundColor: "#FFFFFF",
                                   borderRadius: "12px",
-                                  border: "none",
-                                  color: "#ffffff",
+                                  border: "1px solid #DDE1E3",
+                                  color: "#123044",
                                   fontSize: "12px",
-                                  fontWeight: 600,
-                                  boxShadow: "0 4px 14px rgba(0,0,0,0.15)"
+                                  fontWeight: 500,
+                                  boxShadow: "0 1px 2px rgba(18, 48, 68, 0.06)"
                                 }}
-                                itemStyle={{ color: "#ffffff" }}
+                                itemStyle={{ color: "#123044" }}
                               />
                             </PieChart>
                           </ResponsiveContainer>
 
                           {/* Centro da Rosca */}
                           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                            <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">
+                            <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">
                               Total Mensal
                             </span>
-                            <span className="text-base font-extrabold text-[#123044] tabular-nums mt-0.5">
+                            <span className="text-base font-semibold text-[#123044] tabular-nums mt-0.5">
                               {formatBRL(totalExpenses)}
                             </span>
-                            <span className="text-[10px] text-[#1f674f] font-bold">
-                              {personalInflationMetrics.personalRate.toFixed(1)}% a.a.
+                            <span className="text-xs text-[#2B6E76] font-bold">
+                              {fmtNum(personalInflationMetrics.personalRate, 1)}% a.a.
                             </span>
                           </div>
                         </div>
@@ -1924,7 +1925,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                           {expensePieData.map((item) => (
                             <div
                               key={item.id}
-                              className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#e4e0d7] text-xs hover:border-[#1f674f]/30 transition-colors"
+                              className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-[#DDE1E3] text-xs hover:border-[#2B6E76]/30 transition-colors"
                             >
                               <div className="flex items-center gap-2 min-w-0 pr-2">
                                 <span
@@ -1936,11 +1937,11 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                                 </span>
                               </div>
                               <div className="text-right shrink-0">
-                                <div className="font-extrabold text-[#123044] tabular-nums">
+                                <div className="font-semibold text-[#123044] tabular-nums">
                                   {formatBRL(item.value)}
                                 </div>
-                                <div className="text-[10px] text-[#667085] font-semibold">
-                                  {item.pct.toFixed(1)}%
+                                <div className="text-xs text-[#5B6B75] font-semibold">
+                                  {fmtNum(item.pct, 1)}%
                                 </div>
                               </div>
                             </div>
@@ -1950,14 +1951,14 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                       </div>
                     </div>
                   ) : (
-                    <div className="p-6 rounded-2xl bg-[#fbfaf8] border border-[#e4e0d7] text-center text-xs text-[#667085]">
+                    <div className="p-6 rounded-[16px] bg-[#F5F6F4] border border-[#DDE1E3] text-center text-xs text-[#5B6B75]">
                       Preencha os valores nos grupos acima ou importe sua fatura de cartão para visualizar o gráfico pizza e sua taxa de inflação.
                     </div>
                   )}
 
                   {/* Rodapé com Botão de Avanço para o Passo 3 */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#f0ece1]">
-                    <div className="text-xs text-[#667085]">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#EEF0F1]">
+                    <div className="text-xs text-[#5B6B75]">
                       Gastos e inflação apurados. Prossiga para auditar a divisão 50/30/20 e os alertas preventivos.
                     </div>
                     <button
@@ -1966,7 +1967,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                         setActiveTab("alertas");
                         window.scrollTo({ top: 300, behavior: "smooth" });
                       }}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#1f674f] hover:bg-[#1a5541] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer shrink-0"
+                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#2B6E76] hover:bg-[#245E65] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-colors cursor-pointer shrink-0"
                     >
                       <span>Avançar para Passo 3: Controle</span>
                       <ArrowRight className="w-4 h-4" />
@@ -1982,45 +1983,45 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
           {activeTab === "alertas" && (
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Termômetro 50-30-20 */}
-              <div className="bg-white border border-[#e4e0d7] rounded-2xl p-5 shadow-xs">
+              <div className="bg-white border border-[#DDE1E3] rounded-[16px] p-5 shadow-xs">
                 <h4 className="text-sm font-bold text-[#123044] flex items-center gap-2">
-                  <Compass className="w-4 h-4 text-[#1f674f]" />
+                  <Compass className="w-4 h-4 text-[#2B6E76]" />
                   Equilíbrio Orçamentário (Regra 50 / 30 / 20)
                 </h4>
-                <p className="text-xs text-[#667085] mt-1 leading-relaxed">
+                <p className="text-xs text-[#5B6B75] mt-1 leading-relaxed">
                   Compara a divisão do seu orçamento com os parâmetros de saúde patrimonial:
                   <strong className="text-[#123044]"> 50% Gastos Essenciais</strong>,
                   <strong className="text-[#123044]"> 30% Estilo de Vida</strong> e
                   <strong className="text-[#123044]"> 20% Aportes para o Futuro</strong>.
                 </p>
 
-                <div className="h-6 w-full bg-[#f0ece1] rounded-full overflow-hidden flex mt-4 border border-[#e4e0d7]">
+                <div className="h-6 w-full bg-[#EEF0F1] rounded-full overflow-hidden flex mt-4 border border-[#DDE1E3]">
                   <div style={{ width: `${Math.min(100, essentialPct)}%` }} className="bg-[#2B6E76] h-full transition-all" />
                   <div style={{ width: `${Math.min(100 - essentialPct, lifestylePct)}%` }} className="bg-[#F59E0B] h-full transition-all" />
-                  <div style={{ width: `${Math.max(0, savingsRate)}%` }} className="bg-[#1F674F] h-full transition-all" />
+                  <div style={{ width: `${Math.max(0, savingsRate)}%` }} className="bg-[#2B6E76] h-full transition-all" />
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mt-3 text-center text-xs">
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
                     <div className="flex items-center justify-center gap-1.5 font-bold text-[#1a4a52]">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#2B6E76]" />
-                      Essenciais: {essentialPct.toFixed(1)}%
+                      Essenciais: {fmtNum(essentialPct, 1)}%
                     </div>
-                    <div className="text-[10px] text-[#667085] mt-0.5">Meta: até 50% ({formatBRL(totalIncomes * 0.5)})</div>
+                    <div className="text-xs text-[#5B6B75] mt-0.5">Meta: até 50% ({formatBRL(totalIncomes * 0.5)})</div>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
                     <div className="flex items-center justify-center gap-1.5 font-bold text-[#b45309]">
                       <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]" />
-                      Estilo de Vida: {lifestylePct.toFixed(1)}%
+                      Estilo de Vida: {fmtNum(lifestylePct, 1)}%
                     </div>
-                    <div className="text-[10px] text-[#667085] mt-0.5">Meta: até 30% ({formatBRL(totalIncomes * 0.3)})</div>
+                    <div className="text-xs text-[#5B6B75] mt-0.5">Meta: até 30% ({formatBRL(totalIncomes * 0.3)})</div>
                   </div>
                   <div className="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                    <div className="flex items-center justify-center gap-1.5 font-bold text-[#1F674F]">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#1F674F]" />
-                      Aportes / Futuro: {savingsRate.toFixed(1)}%
+                    <div className="flex items-center justify-center gap-1.5 font-bold text-[#2B6E76]">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#2B6E76]" />
+                      Aportes / Futuro: {fmtNum(savingsRate, 1)}%
                     </div>
-                    <div className="text-[10px] text-[#667085] mt-0.5">Meta: mín. 20% ({formatBRL(totalIncomes * 0.2)})</div>
+                    <div className="text-xs text-[#5B6B75] mt-0.5">Meta: mín. 20% ({formatBRL(totalIncomes * 0.2)})</div>
                   </div>
                 </div>
               </div>
@@ -2033,7 +2034,7 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
                 {alerts.map((al, idx) => (
                   <div
                     key={idx}
-                    className={`p-4 rounded-2xl border flex items-start justify-between gap-3 text-xs leading-relaxed ${
+                    className={`p-4 rounded-[16px] border flex items-start justify-between gap-3 text-xs leading-relaxed ${
                       al.type === "danger"
                         ? "bg-rose-50/70 border-rose-200 text-rose-950"
                         : al.type === "warning"
@@ -2064,18 +2065,18 @@ export function RaioXFluxoCaixa({ formData, onChange, onBulkChange }: RaioXFluxo
               </div>
 
               {/* Simulador */}
-              <div className="p-5 rounded-2xl bg-[#f6f4ef] border border-[#e4e0d7] space-y-3">
+              <div className="p-5 rounded-[16px] bg-[#F5F6F4] border border-[#DDE1E3] space-y-3">
                 <div className="text-sm leading-relaxed text-[#123044]">
-                  Se você otimizar <strong className="font-extrabold text-[#123044]">R$ 500,00 por mês</strong> cortando pequenos ralos identificados na sua fatura e investir com a alocação da sua Carteira ARVO, você acumulará aproximadamente:
+                  Se você otimizar <strong className="font-semibold text-[#123044]">R$ 500,00 por mês</strong> cortando pequenos ralos identificados na sua fatura e investir com a alocação da sua Carteira ARVO, você acumulará aproximadamente:
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-xl p-3.5 bg-white border border-[#e4e0d7] shadow-xs">
-                    <div className="text-[11px] font-bold text-[#667085] uppercase tracking-wider">Em 10 Anos</div>
-                    <div className="text-lg sm:text-xl font-extrabold text-[#123044] mt-0.5">~ R$ 138.000,00</div>
+                  <div className="rounded-xl p-3.5 bg-white border border-[#DDE1E3] shadow-xs">
+                    <div className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Em 10 Anos</div>
+                    <div className="text-lg sm:text-xl font-semibold text-[#123044] mt-0.5">~ R$ 138.000,00</div>
                   </div>
-                  <div className="rounded-xl p-3.5 bg-white border border-[#e4e0d7] shadow-xs">
-                    <div className="text-[11px] font-bold text-[#667085] uppercase tracking-wider">Em 20 Anos</div>
-                    <div className="text-lg sm:text-xl font-extrabold text-[#1f674f] mt-0.5">~ R$ 584.000,00</div>
+                  <div className="rounded-xl p-3.5 bg-white border border-[#DDE1E3] shadow-xs">
+                    <div className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Em 20 Anos</div>
+                    <div className="text-lg sm:text-xl font-semibold text-[#2B6E76] mt-0.5">~ R$ 584.000,00</div>
                   </div>
                 </div>
               </div>

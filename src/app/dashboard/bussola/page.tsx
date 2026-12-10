@@ -9,6 +9,10 @@ import { HISTORICAL_DATA } from "@/data/historicalData"
 import { getRiskInterval, interpolatePortfolio, applyMinimumThreshold } from "@/lib/bussola/interpolation"
 import { Compass, Sparkles, AlertTriangle, CheckCircle, Info, ArrowRight } from "lucide-react"
 import Link from "next/link"
+import { pct, num } from "@/lib/format"
+import { Card } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { PageHeader, Kpi, ARVO_CHART_THEME } from "@/components/ui/arvo-primitives"
 
 const MIN_WEIGHT_THRESHOLD = 3
 const PT_SHORT_MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -305,8 +309,8 @@ export default function BussolaPage() {
 
     const sortedClasses = Object.entries(classGroups).sort((a, b) => b[1] - a[1])
 
-    const formatPct = (val: number) => `${Math.round(val)}%`
-    const formatDecimalPct = (val: number) => `${val.toFixed(1)}%`
+    const formatPct = (val: number) => pct(Math.round(val), 0)
+    const formatDecimalPct = (val: number) => pct(val, 1)
 
     // Calculando métricas de rendimento e volatilidade com base nas carteiras oficiais base
     const calcMetrics = (assets: any[]) => {
@@ -355,8 +359,8 @@ export default function BussolaPage() {
                 return {
                     status: "aligned",
                     badge: "100% Alinhado ao Perfil",
-                    icon: <CheckCircle size={18} className="text-[#1f674f] shrink-0" />,
-                    color: "#1f674f",
+                    icon: <CheckCircle size={18} className="text-[#2F8466] shrink-0" />,
+                    color: "#2F8466",
                     bg: "#e8f1ed",
                     border: "#4fa080",
                     title: "Carteira Alinhada ao seu Perfil (Reserva / 100% Liquidez)",
@@ -367,10 +371,10 @@ export default function BussolaPage() {
                 return {
                     status: "warning",
                     badge: "Atenção: Acima do Perfil",
-                    icon: <AlertTriangle size={18} className="text-[#b45309] shrink-0" />,
-                    color: "#b45309",
-                    bg: "#fef3c7",
-                    border: "#f59e0b",
+                    icon: <AlertTriangle size={18} className="text-[#A0772F] shrink-0" />,
+                    color: "#A0772F",
+                    bg: "#F6EEDF",
+                    border: "#A0772F",
                     title: "Nível de Risco Superior à sua Reserva",
                     message: "Você está adicionando ativos com risco ou oscilação de mercado à sua carteira.",
                     recommendedRange: "0 – 4 (Reserva)"
@@ -383,8 +387,8 @@ export default function BussolaPage() {
                 return {
                     status: "aligned",
                     badge: "100% Alinhado ao Perfil",
-                    icon: <CheckCircle size={18} className="text-[#1f674f] shrink-0" />,
-                    color: "#1f674f",
+                    icon: <CheckCircle size={18} className="text-[#2F8466] shrink-0" />,
+                    color: "#2F8466",
                     bg: "#e8f1ed",
                     border: "#4fa080",
                     title: "Carteira Alinhada ao seu Perfil (Abrigo)",
@@ -397,7 +401,7 @@ export default function BussolaPage() {
                     badge: "Abaixo da Capacidade de Risco",
                     icon: <Info size={18} className="text-[#123044] shrink-0" />,
                     color: "#123044",
-                    bg: "#e9edf1",
+                    bg: "#F5F6F4",
                     border: "#123044",
                     title: "Alocação em Reserva (Abaixo do Perfil Abrigo)",
                     message: "Você está com alocação concentrada apenas em liquidez de curto prazo.",
@@ -407,10 +411,10 @@ export default function BussolaPage() {
                 return {
                     status: "warning",
                     badge: "Atenção: Acima do Perfil",
-                    icon: <AlertTriangle size={18} className="text-[#b45309] shrink-0" />,
-                    color: "#b45309",
-                    bg: "#fef3c7",
-                    border: "#f59e0b",
+                    icon: <AlertTriangle size={18} className="text-[#A0772F] shrink-0" />,
+                    color: "#A0772F",
+                    bg: "#F6EEDF",
+                    border: "#A0772F",
                     title: "Nível de Risco Superior ao seu Perfil (Abrigo)",
                     message: "Você está adicionando exposição a risco moderado e indexadores IPCA+. Verifique se sua reserva de segurança está completa antes de assumir oscilações de mercado.",
                     recommendedRange: "23 – 27 (Abrigo)"
@@ -437,7 +441,7 @@ export default function BussolaPage() {
                     badge: "Abaixo da Tolerância de Risco",
                     icon: <Info size={18} className="text-[#123044] shrink-0" />,
                     color: "#123044",
-                    bg: "#e9edf1",
+                    bg: "#F5F6F4",
                     border: "#123044",
                     title: "Alocação Mais Defensiva que o seu Perfil (Ritmo)",
                     message: "Esta posição é mais conservadora do que seu diagnóstico na Jornada.",
@@ -447,8 +451,8 @@ export default function BussolaPage() {
                 return {
                     status: "aligned",
                     badge: "100% Alinhado ao Perfil",
-                    icon: <CheckCircle size={18} className="text-[#1f674f] shrink-0" />,
-                    color: "#1f674f",
+                    icon: <CheckCircle size={18} className="text-[#2F8466] shrink-0" />,
+                    color: "#2F8466",
                     bg: "#e8f1ed",
                     border: "#4fa080",
                     title: "Carteira Alinhada ao seu Perfil (Ritmo)",
@@ -459,10 +463,10 @@ export default function BussolaPage() {
                 return {
                     status: "warning",
                     badge: "Atenção: Acima do Perfil",
-                    icon: <AlertTriangle size={18} className="text-[#b45309] shrink-0" />,
-                    color: "#b45309",
-                    bg: "#fef3c7",
-                    border: "#f59e0b",
+                    icon: <AlertTriangle size={18} className="text-[#A0772F] shrink-0" />,
+                    color: "#A0772F",
+                    bg: "#F6EEDF",
+                    border: "#A0772F",
                     title: "Nível de Risco Superior ao seu Perfil (Ritmo)",
                     message: "Você está adicionando exposição relevante a renda variável e fundos multimercados. Pode gerar oscilações maiores em momentos de estresse de mercado.",
                     recommendedRange: "48 – 52 (Ritmo)"
@@ -489,7 +493,7 @@ export default function BussolaPage() {
                     badge: "Abaixo da Capacidade de Risco",
                     icon: <Info size={18} className="text-[#123044] shrink-0" />,
                     color: "#123044",
-                    bg: "#e9edf1",
+                    bg: "#F5F6F4",
                     border: "#123044",
                     title: "Alocação Conservadora para o seu Perfil (Visão)",
                     message: "Você está com alocação conservadora para a sua capacidade de absorver oscilações. Isso pode desacelerar o crescimento do seu patrimônio no longo prazo.",
@@ -499,8 +503,8 @@ export default function BussolaPage() {
                 return {
                     status: "aligned",
                     badge: "100% Alinhado ao Perfil",
-                    icon: <CheckCircle size={18} className="text-[#1f674f] shrink-0" />,
-                    color: "#1f674f",
+                    icon: <CheckCircle size={18} className="text-[#2F8466] shrink-0" />,
+                    color: "#2F8466",
                     bg: "#e8f1ed",
                     border: "#4fa080",
                     title: "Carteira Alinhada ao seu Perfil (Visão)",
@@ -511,10 +515,10 @@ export default function BussolaPage() {
                 return {
                     status: "warning",
                     badge: "Atenção: Exposição Máxima",
-                    icon: <AlertTriangle size={18} className="text-[#b45309] shrink-0" />,
-                    color: "#b45309",
-                    bg: "#fef3c7",
-                    border: "#f59e0b",
+                    icon: <AlertTriangle size={18} className="text-[#A0772F] shrink-0" />,
+                    color: "#A0772F",
+                    bg: "#F6EEDF",
+                    border: "#A0772F",
                     title: "Exposição Máxima a Ativos Globais (Oceano)",
                     message: "Você está no nível de risco Oceano. Assegure-se de que não precisará desses recursos no curto e médio prazo.",
                     recommendedRange: "73 – 77 (Visão)"
@@ -529,7 +533,7 @@ export default function BussolaPage() {
                 badge: "Abaixo da Tolerância ao Risco",
                 icon: <Info size={18} className="text-[#123044] shrink-0" />,
                 color: "#123044",
-                bg: "#e9edf1",
+                bg: "#F5F6F4",
                 border: "#123044",
                 title: "Alocação Abaixo da sua Tolerância ao Risco (Oceano)",
                 message: "Como investidor agressivo, alocações defensivas podem subutilizar seu horizonte longo e capacidade de suportar volatilidade para maximizar retornos.",
@@ -539,8 +543,8 @@ export default function BussolaPage() {
             return {
                 status: "aligned",
                 badge: "100% Alinhado ao Perfil",
-                icon: <CheckCircle size={18} className="text-[#1f674f] shrink-0" />,
-                color: "#1f674f",
+                icon: <CheckCircle size={18} className="text-[#2F8466] shrink-0" />,
+                color: "#2F8466",
                 bg: "#e8f1ed",
                 border: "#4fa080",
                 title: "Carteira Alinhada ao seu Perfil (Oceano)",
@@ -654,19 +658,18 @@ export default function BussolaPage() {
         <>
             <div dangerouslySetInnerHTML={{
               __html: `
-              <div class="ticker-tape-container" style="position: relative; z-index: 50; width: 100%; border-bottom: 1px solid #e4e0d7; background: #f6f4ef;">
+              <div class="ticker-tape-container" style="position: relative; z-index: 50; width: 100%; border-bottom: 1px solid #DDE1E3; background: #F5F6F4;">
                 <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
                 <tv-ticker-tape symbols="FOREXCOM:SPXUSD,FOREXCOM:NSXUSD,FOREXCOM:DJI,FX:EURUSD,BITSTAMP:BTCUSD,BITSTAMP:ETHUSD,CMCMARKETS:GOLD"></tv-ticker-tape>
               </div>
               `
             }} />
-            <div className="min-h-[calc(100vh-62px)] text-slate-900 font-sans p-6 md:p-8 animate-in fade-in slide-in-from-bottom-2 duration-300 bg-[#f6f4ef]">
+            <div className="min-h-[calc(100vh-62px)] text-[var(--arvo-ink)] font-sans py-2 animate-in fade-in duration-300 bg-[var(--arvo-bg)]">
             <style>{`
                 .arvo-slider [role=slider] {
                     border-color: ${currentColor} !important;
-                    background-color: ${currentColor} !important;
-                    box-shadow: 0 0 10px ${currentColor}60;
-                    transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+                    background-color: #FFFFFF !important;
+                    transition: border-color 0.3s;
                 }
                 .arvo-slider .relative > div:first-child > div {
                     background-color: ${currentColor} !important;
@@ -674,69 +677,62 @@ export default function BussolaPage() {
                 }
             `}</style>
             
-            <div className="max-w-6xl mx-auto space-y-6">
+            <div className="max-w-[1200px] mx-auto space-y-6">
                 
-                <header className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                    <div>
-                        <h1 className="text-3xl md:text-4xl font-extralight tracking-tight text-[#123044] mb-2">Bússola ARVO de Carteiras</h1>
-                        <p className="text-[#667085] text-sm max-w-2xl leading-relaxed">
-                            A carteira parte de preservação (Abrigo), passa por equilíbrio (Ritmo), diversificação (Visão) 
-                            e chega a crescimento global (Oceano). A Bússola está calibrada com o seu perfil diagnosticado na Jornada.
-                        </p>
-                    </div>
-                    
-                    {/* PERFIL DO CLIENTE BADGE */}
-                    <div className="flex flex-col items-end gap-1.5 shrink-0">
-                        <div className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#2b6e76]/30 rounded-2xl bg-[#e8f1ed] text-[#123044] text-xs font-semibold shadow-sm">
-                            <Compass size={16} className="text-[#2b6e76]" />
-                            <span>Seu Perfil: <strong>{clientProfile}</strong></span>
+                <PageHeader
+                    eyebrow="Alocação por perfil"
+                    title="Bússola ARVO de Carteiras"
+                    description="A carteira parte de preservação (Abrigo), passa por equilíbrio (Ritmo), diversificação (Visão) e chega a crescimento global (Oceano). A Bússola está calibrada com o seu perfil diagnosticado na Jornada."
+                    actions={
+                        <div className="flex flex-col items-start md:items-end gap-1.5">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--arvo-line)] rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-ink)] text-xs font-semibold">
+                                <Compass size={16} className="text-[var(--arvo-primary)]" />
+                                <span>Seu perfil: <strong>{clientProfile}</strong></span>
+                            </div>
+                            <Link href="/dashboard/jornada" className="text-xs font-semibold text-[var(--arvo-primary)] hover:underline flex items-center gap-1">
+                                Refazer Suitability na Jornada <ArrowRight size={12} />
+                            </Link>
                         </div>
-                        <Link href="/dashboard/jornada" className="text-[11px] font-bold text-[#2b6e76] hover:underline flex items-center gap-1">
-                            Refazer Suitability na Jornada <ArrowRight size={12} />
-                        </Link>
-                    </div>
-                </header>
+                    }
+                />
 
                 {/* FEEDBACK DINÂMICO DE ALINHAMENTO DO VELOCÍMETRO */}
-                <motion.div
-                    initial={{ opacity: 0, y: -8 }}
-                    animate={{ opacity: 0.95, y: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 sm:p-4 rounded-2xl border shadow-xs gap-3"
+                <div
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-[16px] border gap-3"
                     style={{ backgroundColor: profileAlignment.bg, borderColor: profileAlignment.border }}
                 >
                     <div className="flex items-center gap-3">
                         {profileAlignment.icon}
                         <div>
-                            <div className="text-xs font-extrabold uppercase tracking-wider" style={{ color: profileAlignment.color }}>
+                            <div className="text-xs font-semibold uppercase tracking-[0.08em]" style={{ color: profileAlignment.color }}>
                                 {profileAlignment.title}
                             </div>
-                            <div className="text-xs text-[#344054] mt-0.5 max-w-3xl leading-relaxed">
+                            <div className="text-sm text-[var(--arvo-ink-2)] mt-0.5 max-w-3xl leading-relaxed">
                                 {profileAlignment.message}
                             </div>
                         </div>
                     </div>
                     <div className="shrink-0 text-left sm:text-right">
-                        <span className="inline-flex px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/90 shadow-sm border border-black/5" style={{ color: profileAlignment.color }}>
-                            Faixa Ideal: {profileAlignment.recommendedRange}
+                        <span className="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-[var(--arvo-surface)] border border-[var(--arvo-line)]" style={{ color: profileAlignment.color }}>
+                            Faixa ideal: {profileAlignment.recommendedRange}
                         </span>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* COCKPIT HERO: Bússola + Gráfico */}
-                <div className="grid lg:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     
                     {/* CONTROLES E MEDIDOR */}
-                    <aside className="bg-[#fffdf8]/90 border border-[#e4e0d7] rounded-[24px] shadow-[0_20px_50px_rgba(23,33,43,0.05)] overflow-hidden flex flex-col">
-                        <div className="p-4 sm:p-6 space-y-4 sm:space-y-5 border-b border-[#e4e0d7]/50">
-                            <div className="space-y-2">
-                                <div className="flex items-center justify-between">
-                                    <label className="text-xs font-bold text-[#667085] uppercase tracking-wider">Carteira Oficial ARVO</label>
-                                    <span className="text-[10px] sm:text-[11px] font-bold text-[#1f674f] bg-[#e8f1ed] px-2.5 py-0.5 rounded-full border border-[#d6e5de]">
-                                        {CARTEIRA_TRACKS.find(t => t.tier === tier && t.itype === itype)?.badge || "Geral Light - IG"}
-                                    </span>
+                    <Card className="overflow-hidden flex flex-col">
+                        <div className="p-5 sm:p-6 space-y-5 border-b border-[var(--arvo-line-soft)]">
+                            <div className="space-y-2.5">
+                                <div className="flex items-center justify-between gap-2">
+                                    <label className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em]">Carteira oficial ARVO</label>
+                                    <Badge variant="primary">
+                                        {CARTEIRA_TRACKS.find(t => t.tier === tier && t.itype === itype)?.label || "Geral Light"}
+                                    </Badge>
                                 </div>
-                                <div className="grid grid-cols-3 gap-1.5 sm:gap-2 bg-[#f0ece1] p-1 sm:p-1.5 rounded-2xl border border-[#e4e0d7]">
+                                <div className="grid grid-cols-3 gap-1 bg-[var(--arvo-paper)] p-1 rounded-[12px] border border-[var(--arvo-line)]">
                                     {CARTEIRA_TRACKS.map(t => {
                                         const isSelected = tier === t.tier && itype === t.itype
                                         return (
@@ -747,46 +743,47 @@ export default function BussolaPage() {
                                                     setTier(t.tier)
                                                     setItype(t.itype)
                                                 }}
-                                                className={`py-2 sm:py-2.5 px-1 sm:px-2 rounded-xl text-center transition-all duration-200 flex flex-col items-center justify-center min-h-[44px] active:scale-95 ${
+                                                className={`py-2 px-1.5 rounded-[12px] text-center transition-all flex flex-col items-center justify-center min-h-[44px] cursor-pointer ${
                                                     isSelected 
-                                                        ? "bg-white text-[#123044] font-extrabold shadow-sm border border-[#e4e0d7]" 
-                                                        : "text-[#667085] hover:text-[#123044] font-semibold hover:bg-white/50"
+                                                        ? "bg-[var(--arvo-surface)] text-[var(--arvo-ink)] font-semibold shadow-[0_1px_2px_rgba(18,48,68,0.08)]" 
+                                                        : "text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)] font-medium"
                                                 }`}
                                             >
-                                                <span className="text-[11px] sm:text-xs font-extrabold leading-tight">{t.label}</span>
-                                                <span className="text-[9px] sm:text-[10px] font-medium text-[#8d97a5] mt-0.5">{t.sublabel}</span>
+                                                <span className="text-xs font-semibold leading-tight">{t.label}</span>
+                                                <span className="text-xs font-normal text-[var(--arvo-muted)] mt-0.5 hidden sm:inline">{t.sublabel}</span>
                                             </button>
                                         )
                                     })}
                                 </div>
                             </div>
 
-                            <div className="space-y-4 pt-1">
-                                <div className="flex justify-between items-center">
-                                    <label className="text-xs font-bold text-[#667085]">Nível de risco no Velocímetro</label>
-                                    <span className="text-xs font-extrabold px-2 py-0.5 rounded-full" style={{ backgroundColor: profileAlignment.bg, color: profileAlignment.color }}>
+                            <div className="space-y-3 pt-1">
+                                <div className="flex justify-between items-center gap-2">
+                                    <label className="text-xs font-semibold text-[var(--arvo-muted)]">Nível de risco no velocímetro</label>
+                                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full" style={{ backgroundColor: profileAlignment.bg, color: profileAlignment.color }}>
                                         {profileAlignment.badge}
                                     </span>
                                 </div>
                                 <Slider 
                                     value={[riskPosition]} 
                                     min={0} max={100} step={1}
+                                    ariaLabel="Nível de risco no velocímetro"
                                     onValueChange={v => setRiskPosition(v[0])}
                                     className="arvo-slider"
                                 />
-                                <div className="flex justify-between text-[11px] font-bold text-[#8d97a5] uppercase tracking-wider px-1">
-                                    <span className={riskPosition <= 4 ? "text-[#123044] font-black" : ""}>Reserva</span>
-                                    <span className={riskPosition >= 23 && riskPosition <= 27 ? "text-[#123044] font-black" : ""}>Abrigo</span>
-                                    <span className={riskPosition >= 48 && riskPosition <= 52 ? "text-[#123044] font-black" : ""}>Ritmo</span>
-                                    <span className={riskPosition >= 73 && riskPosition <= 77 ? "text-[#123044] font-black" : ""}>Visão</span>
-                                    <span className={riskPosition >= 98 ? "text-[#123044] font-black" : ""}>Oceano</span>
+                                <div className="flex justify-between text-xs font-medium text-[var(--arvo-muted)] px-1">
+                                    <span className={riskPosition <= 4 ? "text-[var(--arvo-ink)] font-semibold" : ""}>Reserva</span>
+                                    <span className={riskPosition >= 23 && riskPosition <= 27 ? "text-[var(--arvo-ink)] font-semibold" : ""}>Abrigo</span>
+                                    <span className={riskPosition >= 48 && riskPosition <= 52 ? "text-[var(--arvo-ink)] font-semibold" : ""}>Ritmo</span>
+                                    <span className={riskPosition >= 73 && riskPosition <= 77 ? "text-[var(--arvo-ink)] font-semibold" : ""}>Visão</span>
+                                    <span className={riskPosition >= 98 ? "text-[var(--arvo-ink)] font-semibold" : ""}>Oceano</span>
                                 </div>
                             </div>
                         </div>
 
-                        {/* GAUGE SVG */}
+                        {/* GAUGE SVG (gradiente mantido conforme plano 2.1 / 6.5) */}
                         <div className="relative h-[230px] flex items-center justify-center pt-4 pb-2">
-                            <svg viewBox="0 0 400 240" className="w-[340px] h-full overflow-visible">
+                            <svg viewBox="0 0 400 240" className="w-[340px] max-w-full h-full overflow-visible">
                                 <defs>
                                     <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                                         <stop offset="0%" stopColor="#9bcbb4" />
@@ -796,79 +793,74 @@ export default function BussolaPage() {
                                         <stop offset="100%" stopColor="#123044" />
                                     </linearGradient>
                                 </defs>
-                                <path d="M 54 195 A 146 146 0 0 1 346 195" fill="none" stroke="#e4e0d7" strokeWidth="24" strokeLinecap="round" opacity="0.5"/>
+                                <path d="M 54 195 A 146 146 0 0 1 346 195" fill="none" stroke="#DDE1E3" strokeWidth="24" strokeLinecap="round" opacity="0.5"/>
                                 <path d="M 54 195 A 146 146 0 0 1 346 195" fill="none" stroke="url(#gaugeGradient)" strokeWidth="24" strokeLinecap="round"/>
                                 
-                                {/* Radial White Ticks at 25% (Abrigo), 50% (Ritmo), 75% (Visão) */}
-                                <line x1="105" y1="100" x2="88" y2="83" stroke="#fffdf8" strokeWidth="3" strokeLinecap="round"/>
-                                <line x1="200" y1="61" x2="200" y2="37" stroke="#fffdf8" strokeWidth="3" strokeLinecap="round"/>
-                                <line x1="295" y1="100" x2="312" y2="83" stroke="#fffdf8" strokeWidth="3" strokeLinecap="round"/>
+                                <line x1="105" y1="100" x2="88" y2="83" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round"/>
+                                <line x1="200" y1="61" x2="200" y2="37" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round"/>
+                                <line x1="295" y1="100" x2="312" y2="83" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round"/>
                                 
-                                {/* High-Contrast Profile Labels - Placed cleanly OUTSIDE the arc stroke */}
-                                <g fontSize="10.5" fontWeight="800" fill="#475467" letterSpacing="0.5">
-                                    <text x="36" y="222" textAnchor="start">RESERVA</text>
-                                    <text x="60" y="80" textAnchor="middle">ABRIGO</text>
+                                <g fontSize="12" fontWeight="600" fill="#5B6B75" letterSpacing="0.5">
+                                    <text x="36" y="224" textAnchor="start">RESERVA</text>
+                                    <text x="60" y="78" textAnchor="middle">ABRIGO</text>
                                     <text x="200" y="24" textAnchor="middle">RITMO</text>
-                                    <text x="340" y="80" textAnchor="middle">VISÃO</text>
-                                    <text x="364" y="222" textAnchor="end">OCEANO</text>
+                                    <text x="340" y="78" textAnchor="middle">VISÃO</text>
+                                    <text x="364" y="224" textAnchor="end">OCEANO</text>
                                 </g>
                                 <g transform="translate(200, 195)">
-                                    <g 
-                                        className="needle"
-                                        transform={`rotate(${needleAngle})`}
-                                    >
+                                    <g className="needle" transform={`rotate(${needleAngle})`}>
                                         <circle cx="0" cy="0" r="118" fill="transparent" />
                                         <line x1="0" y1="0" x2="0" y2="-118" stroke="#123044" strokeWidth="5" strokeLinecap="round"/>
-                                        <circle cx="0" cy="0" r="12" fill="#123044" style={{ filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.18))" }}/>
-                                        <circle cx="0" cy="0" r="4" fill="#fffdf8"/>
+                                        <circle cx="0" cy="0" r="12" fill="#123044" style={{ filter: "drop-shadow(0 2px 3px rgba(18,48,68,0.18))" }}/>
+                                        <circle cx="0" cy="0" r="4" fill="#FFFFFF"/>
                                     </g>
                                 </g>
                             </svg>
                         </div>
 
                         <div className="text-center pb-6 flex-1 flex flex-col justify-end">
-                            <div className="text-5xl font-extrabold tabular-nums tracking-tighter leading-none mb-2 text-[#123044]">
+                            <div className="font-display text-[44px] font-semibold num tracking-[-0.03em] leading-none mb-2 text-[var(--arvo-ink)]">
                                 {riskPosition}
                             </div>
-                            <div className="text-lg font-bold text-[#123044] flex justify-center items-center gap-2">
+                            <div className="font-display text-xl font-semibold text-[var(--arvo-ink)] flex justify-center items-center gap-2">
                                 {currentName}
-                                {!isOfficial && (
-                                    <span className="px-2 py-0.5 rounded border border-[#e4e0d7] bg-white text-[9px] text-[#667085] uppercase tracking-widest font-extrabold">
-                                        Simulação
-                                    </span>
-                                )}
+                                {!isOfficial && <Badge variant="neutral">Simulação</Badge>}
                             </div>
-                            <div className="text-xs text-[#667085] mt-1.5 px-6">{currentHeadline}</div>
+                            <div className="text-xs text-[var(--arvo-muted)] mt-1.5 px-6">{currentHeadline}</div>
                             {isOfficial && (
-                                <div className="inline-flex mt-3 mx-auto px-3 py-1 rounded-full bg-[#e8f1ed] text-[#1f674f] text-[11px] font-bold">
-                                    Carteira oficial ARVO
+                                <div className="mt-3 mx-auto">
+                                    <Badge variant="primary">Carteira oficial ARVO</Badge>
                                 </div>
                             )}
                         </div>
-                    </aside>
+                    </Card>
 
                     {/* GRÁFICO HISTÓRICO */}
-                    <section className="bg-[#fffdf8]/90 border border-[#e4e0d7] rounded-[24px] p-6 shadow-[0_20px_50px_rgba(23,33,43,0.05)] overflow-hidden flex flex-col">
+                    <Card className="p-5 sm:p-6 overflow-hidden flex flex-col">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
                             <div>
-                                <h2 className="text-lg font-bold text-[#123044]">Histórico Real de Desempenho ({effectiveMonths} meses)</h2>
-                                <p className="text-xs text-[#667085] mt-0.5">Evolução real de <strong>R$ 10.000</strong> com base no histórico dos fundos que compõem a carteira atual versus CDI.</p>
+                                <h2 className="font-display text-lg font-semibold text-[var(--arvo-ink)]">
+                                    Histórico real de desempenho ({effectiveMonths} meses)
+                                </h2>
+                                <p className="text-xs text-[var(--arvo-muted)] mt-0.5">
+                                    Evolução real de <strong className="font-semibold text-[var(--arvo-ink)]">R$ 10.000</strong> com base no histórico dos fundos que compõem a carteira atual versus CDI.
+                                </p>
                             </div>
-                            <div className="inline-flex items-center gap-1 bg-[#f0ece1] p-1 rounded-xl border border-[#e4e0d7] self-start sm:self-auto shrink-0">
+                            <div className="inline-flex items-center gap-1 bg-[var(--arvo-paper)] p-1 rounded-[12px] border border-[var(--arvo-line)] self-start sm:self-auto shrink-0">
                                 {([
-                                    { value: 12 as const, label: "12m" },
-                                    { value: 24 as const, label: "24m" },
-                                    { value: 36 as const, label: "36m" },
-                                    { value: "max" as const, label: `Máx (${maxHistoryMonths}m)` },
+                                    { value: 12 as const, label: "12 meses" },
+                                    { value: 24 as const, label: "24 meses" },
+                                    { value: 36 as const, label: "36 meses" },
+                                    { value: "max" as const, label: `Máx. (${maxHistoryMonths}m)` },
                                 ]).map((opt) => (
                                     <button
                                         key={String(opt.value)}
                                         type="button"
                                         onClick={() => setTimeHorizon(opt.value)}
-                                        className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                                        className={`px-2.5 py-1.5 text-xs font-semibold rounded-[12px] transition-all cursor-pointer whitespace-nowrap ${
                                             timeHorizon === opt.value
-                                                ? "bg-white text-[#123044] shadow-xs"
-                                                : "text-[#667085] hover:text-[#123044]"
+                                                ? "bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[0_1px_2px_rgba(18,48,68,0.08)]"
+                                                : "text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)]"
                                         }`}
                                     >
                                         {opt.label}
@@ -877,170 +869,149 @@ export default function BussolaPage() {
                             </div>
                         </div>
                         
-                        <div className="flex flex-wrap gap-4 my-4 p-4 bg-white border border-[#e4e0d7] rounded-2xl">
+                        <div className="grid grid-cols-3 gap-4 my-4 p-4 bg-[var(--arvo-paper)] border border-[var(--arvo-line-soft)] rounded-[12px]">
                             <div>
-                                <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Retorno Anual</div>
-                                <div className="text-xl font-extrabold tabular-nums text-[#123044] mt-1">{realAnual.toFixed(1)}%</div>
+                                <div className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em]">Retorno anual</div>
+                                <div className="font-display text-xl sm:text-2xl font-semibold num text-[var(--arvo-ink)] mt-1">{pct(realAnual, 1)}</div>
                             </div>
-                            <div className="w-px bg-[#e4e0d7] hidden md:block"></div>
-                            <div>
-                                <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Média Mensal</div>
-                                <div className="text-xl font-extrabold tabular-nums text-[#123044] mt-1">{realMes.toFixed(2)}%</div>
+                            <div className="border-l border-[var(--arvo-line)] pl-4">
+                                <div className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em]">Média mensal</div>
+                                <div className="font-display text-xl sm:text-2xl font-semibold num text-[var(--arvo-ink)] mt-1">{pct(realMes, 2)}</div>
                             </div>
-                            <div className="w-px bg-[#e4e0d7] hidden md:block"></div>
-                            <div>
-                                <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">% do CDI</div>
-                                <div className="text-xl font-extrabold tabular-nums text-[#1f674f] mt-1">{pctCdi.toFixed(0)}%</div>
+                            <div className="border-l border-[var(--arvo-line)] pl-4">
+                                <div className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em]">% do CDI</div>
+                                <div className="font-display text-xl sm:text-2xl font-semibold num text-[var(--arvo-positive)] mt-1">{pct(pctCdi, 0)}</div>
                             </div>
                         </div>
 
-                        <div className="w-full mt-2">
+                        <div className="w-full mt-2 flex-1">
                             <ResponsiveContainer width="100%" height={260}>
                                 <LineChart data={chartData} margin={{ top: 5, right: 10, bottom: 5, left: 10 }}>
-                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e0d7" />
-                                    <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#8d97a5' }} tickLine={false} axisLine={false} minTickGap={effectiveMonths <= 12 ? 15 : 30} />
-                                    <YAxis tickFormatter={(val) => `R$ ${(val/1000).toFixed(1)}k`} tick={{ fontSize: 10, fill: '#8d97a5' }} tickLine={false} axisLine={false} domain={['dataMin - 500', 'auto']} />
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={ARVO_CHART_THEME.grid} />
+                                    <XAxis dataKey="month" tick={ARVO_CHART_THEME.tick} tickLine={false} axisLine={false} minTickGap={effectiveMonths <= 12 ? 15 : 30} />
+                                    <YAxis tickFormatter={(val) => `R$ ${num(val / 1000, 1)}k`} tick={ARVO_CHART_THEME.tick} tickLine={false} axisLine={false} domain={['dataMin - 500', 'auto']} />
                                     <Tooltip 
-                                        formatter={(value) => [`R$ ${Number(value).toLocaleString('pt-BR')}`, '']}
+                                        formatter={(value, name) => [`R$ ${Number(value).toLocaleString('pt-BR')}`, name === 'cdi' ? 'CDI' : currentName]}
                                         labelFormatter={(label) => label}
-                                        contentStyle={{ borderRadius: '12px', border: '1px solid #e4e0d7', boxShadow: '0 10px 20px rgba(0,0,0,0.05)', backgroundColor: '#fffdf8' }}
-                                        labelStyle={{ color: '#123044', fontWeight: 'bold', marginBottom: '4px' }}
+                                        contentStyle={ARVO_CHART_THEME.tooltipStyle}
+                                        labelStyle={ARVO_CHART_THEME.tooltipLabelStyle}
                                     />
-                                    <Line type="monotone" name="portfolio" dataKey="portfolio" stroke={currentColor} strokeWidth={3} dot={false} activeDot={{ r: 6, fill: currentColor }} />
-                                    <Line type="monotone" name="cdi" dataKey="cdi" stroke="#8d97a5" strokeWidth={2} strokeDasharray="5 5" dot={false} />
+                                    <Line type="monotone" name="portfolio" dataKey="portfolio" stroke={currentColor} strokeWidth={2.6} dot={false} activeDot={{ r: 5, fill: currentColor }} />
+                                    <Line type="monotone" name="cdi" dataKey="cdi" stroke="#8A918A" strokeWidth={1.8} strokeDasharray="5 5" dot={false} />
                                 </LineChart>
                             </ResponsiveContainer>
                         </div>
-                    </section>
+                    </Card>
                 </div>
 
                 {/* MÉTRICAS INFERIORES */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
-                        <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Ativos</div>
-                        <div className="text-2xl font-extrabold text-[#123044] mt-1">{activeAssets.length}</div>
-                        <div className="text-[11px] text-[#667085] mt-0.5">na carteira</div>
-                    </div>
-                    <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
-                        <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Caixa/Selic</div>
-                        <div className="text-2xl font-extrabold text-[#123044] mt-1">{formatPct(cashTotal)}</div>
-                        <div className="text-[11px] text-[#667085] mt-0.5">liquidez e defesa</div>
-                    </div>
-                    <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
-                        <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Retorno Anual (a.a.)</div>
-                        <div className="text-2xl font-extrabold text-[#123044] mt-1">{formatDecimalPct(realAnual)}</div>
-                        <div className="text-[11px] text-[#667085] mt-0.5">histórico {effectiveMonths} meses</div>
-                    </div>
-                    <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
-                        <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Volatilidade (Risco)</div>
-                        <div className="text-2xl font-extrabold text-[#123044] mt-1">{formatDecimalPct(calculatedVolatility)}</div>
-                        <div className="text-[11px] text-[#667085] mt-0.5">desvio anualizado</div>
-                    </div>
+                    <Kpi label="Ativos" value={activeAssets.length} support="na carteira" />
+                    <Kpi label="Caixa / Selic" value={formatPct(cashTotal)} support="liquidez e defesa" />
+                    <Kpi label="Retorno anual (a.a.)" value={formatDecimalPct(realAnual)} support={`histórico ${effectiveMonths} meses`} />
+                    <Kpi label="Volatilidade" value={formatDecimalPct(calculatedVolatility)} support="desvio anualizado" />
                 </div>
 
-                {/* COMPOSIÇÃO E DESCRIÇÃO */}
+                {/* COMPOSIÇÃO E ATIVOS */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <section className="lg:col-span-4 bg-[#fffdf8]/90 border border-[#e4e0d7] rounded-[24px] p-6 shadow-sm min-w-0">
-                        <div className="flex items-center justify-between mb-5">
-                            <h2 className="text-lg font-bold text-[#123044]">Composição por classe</h2>
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#1f674f] bg-[#e8f1ed] px-2.5 py-1 rounded-full border border-[#d6e5de]">4 Classes</span>
+                    <Card className="lg:col-span-4 p-6 min-w-0">
+                        <div className="flex items-center justify-between gap-2 mb-5">
+                            <h2 className="font-display text-lg font-semibold text-[var(--arvo-ink)]">Composição por classe</h2>
+                            <Badge variant="primary">{sortedClasses.length} classes</Badge>
                         </div>
                         <div className="space-y-4">
                             {sortedClasses.map(([cls, val]) => {
-                                const gradient = 
-                                    cls.includes("Renda Fixa") ? "from-[#1f674f] to-[#4fa080]" :
-                                    cls.includes("Multimercado") ? "from-[#d97706] to-[#fbbf24]" :
-                                    cls.includes("Ações Brasil") ? "from-[#123044] to-[#2b6e76]" :
-                                    "from-[#4338ca] to-[#6366f1]"
+                                const barColor =
+                                    cls.includes("Renda Fixa") ? "#123044" :
+                                    cls.includes("Inflação") ? "#2B6E76" :
+                                    cls.includes("Multimercado") ? "#4FA080" :
+                                    cls.includes("Ações Brasil") ? "#7FA9AE" :
+                                    cls.includes("Globais") || cls.includes("Internacional") ? "#BFA075" :
+                                    "#C9D6D8"
 
                                 return (
                                     <div key={cls} className="flex items-center gap-3 text-sm">
-                                        <div className="w-36 flex-shrink-0 font-bold text-[#123044] text-xs sm:text-sm">{cls}</div>
-                                        <div className="flex-1 h-3 bg-[#f0ece1] rounded-full overflow-hidden">
-                                            <div 
-                                                className={`h-full rounded-full bg-gradient-to-r ${gradient} transition-all duration-300`} 
-                                                style={{ width: `${val}%` }}
+                                        <div className="w-36 flex-shrink-0 font-medium text-[var(--arvo-ink)] text-xs sm:text-sm">{cls}</div>
+                                        <div className="flex-1 h-2.5 bg-[var(--arvo-paper)] rounded-full overflow-hidden">
+                                            <div
+                                                className="h-full rounded-full transition-all duration-300"
+                                                style={{ width: `${val}%`, backgroundColor: barColor }}
                                             />
                                         </div>
-                                        <div className="w-10 text-right font-extrabold text-[#123044] text-xs sm:text-sm">{formatPct(val)}</div>
+                                        <div className="w-12 text-right font-semibold text-[var(--arvo-ink)] text-xs sm:text-sm num">{formatPct(val)}</div>
                                     </div>
                                 )
                             })}
                         </div>
-                    </section>
+                    </Card>
 
-                    <section className="lg:col-span-8 bg-[#fffdf8]/90 border border-[#e4e0d7] rounded-[24px] p-6 shadow-sm min-w-0 flex flex-col">
-                        <div className="bg-gradient-to-br from-[#fffdf8] to-[#edf5f2] border border-[#e4e0d7] rounded-2xl p-5 mb-6">
-                            <p className="text-sm text-[#475467] leading-relaxed">
+                    <Card className="lg:col-span-8 p-6 min-w-0 flex flex-col">
+                        <div className="bg-[var(--arvo-primary-tint)] border border-[var(--arvo-line)] rounded-[12px] p-4 mb-6">
+                            <p className="text-sm text-[var(--arvo-ink-2)] leading-relaxed">
                                 {isOfficial ? (
-                                    <>Este é um ponto oficial da metodologia ARVO: <strong>{currentName}</strong>. </>
+                                    <>Este é um ponto oficial da metodologia ARVO: <strong className="font-semibold text-[var(--arvo-ink)]">{currentName}</strong>. </>
                                 ) : (
-                                    <>Você está simulando uma alocação combinada entre <strong>{from.name}</strong> e <strong>{to.name}</strong>. </>
+                                    <>Você está simulando uma alocação combinada entre <strong className="font-semibold text-[var(--arvo-ink)]">{from.name}</strong> e <strong className="font-semibold text-[var(--arvo-ink)]">{to.name}</strong>. </>
                                 )}
-                                Neste nível, a carteira mantém {formatPct(cashTotal)} em caixa para liquidez, 
-                                buscando a diversificação através das outras classes na proporção indicada.
+                                Neste nível, a carteira mantém <span className="num font-semibold text-[var(--arvo-ink)]">{formatPct(cashTotal)}</span> em caixa para liquidez,
+                                buscando diversificação através das outras classes na proporção indicada.
                             </p>
                         </div>
                         
-                        <h2 className="text-lg font-bold text-[#123044] mb-4">Ativos na carteira</h2>
+                        <h2 className="font-display text-lg font-semibold text-[var(--arvo-ink)] mb-4">Ativos na carteira</h2>
                         
-                        {/* Mobile List (< sm) - Ativo e % */}
-                        <div className="block sm:hidden divide-y divide-[#efebe2] border border-[#e4e0d7] rounded-2xl bg-white shadow-xs overflow-hidden">
+                        {/* Mobile List (< sm) */}
+                        <div className="block sm:hidden divide-y divide-[var(--arvo-line-soft)] border border-[var(--arvo-line)] rounded-[12px] bg-[var(--arvo-surface)] overflow-hidden">
                             {activeAssets.map((asset) => (
-                                <div key={asset.assetName} className="px-4 py-3.5 flex items-center justify-between gap-3 hover:bg-[#fbfaf8] transition-colors">
+                                <div key={asset.assetName} className="px-4 py-3.5 flex items-center justify-between gap-3">
                                     <div className="min-w-0 flex-1">
-                                        <div className="font-bold text-[#123044] text-[13.5px] leading-snug break-words">
+                                        <div className="font-semibold text-[var(--arvo-ink)] text-sm leading-snug break-words">
                                             {asset.assetName}
                                         </div>
-                                        <div className="text-[11px] text-[#667085] mt-0.5 font-medium">
+                                        <div className="text-xs text-[var(--arvo-muted)] mt-0.5">
                                             {asset.assetClass}
                                         </div>
                                     </div>
                                     <div className="shrink-0 text-right">
-                                        <span className="inline-flex items-center justify-center min-w-[54px] px-2.5 py-1.5 rounded-lg bg-[#e8f1ed] text-[#1f674f] text-xs font-black shadow-2xs">
+                                        <Badge variant="primary" className="num">
                                             {formatPct(asset.applicableWeight)}
-                                        </span>
+                                        </Badge>
                                     </div>
                                 </div>
                             ))}
                         </div>
 
                         {/* Desktop / Tablet Table (>= sm) */}
-                        <div className="hidden sm:block overflow-x-auto w-full border border-[#e4e0d7] rounded-2xl bg-white shadow-xs">
+                        <div className="hidden sm:block overflow-x-auto w-full border border-[var(--arvo-line)] rounded-[12px] bg-[var(--arvo-surface)]">
                             <table className="w-full min-w-[540px] text-left text-sm">
                                 <thead>
-                                    <tr className="border-b border-[#e4e0d7] bg-[#faf8f2]">
-                                        <th className="py-3.5 pl-4 pr-3 text-[10px] font-extrabold text-[#667085] uppercase tracking-widest">Ativo</th>
-                                        <th className="py-3.5 px-3 text-[10px] font-extrabold text-[#667085] uppercase tracking-widest">Classe</th>
-                                        <th className="py-3.5 px-3 text-[10px] font-extrabold text-[#667085] uppercase tracking-widest">Gestora</th>
-                                        <th className="py-3.5 pr-4 pl-3 text-[10px] font-extrabold text-[#667085] uppercase tracking-widest text-right">Peso</th>
+                                    <tr className="border-b border-[var(--arvo-line)] bg-[var(--arvo-paper)]">
+                                        <th className="py-3 pl-4 pr-3 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em]">Ativo</th>
+                                        <th className="py-3 px-3 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em]">Classe</th>
+                                        <th className="py-3 px-3 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em]">Gestora</th>
+                                        <th className="py-3 pr-4 pl-3 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em] text-right">Peso</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#efebe2]">
-                                    {activeAssets.map((asset) => (
-                                        <tr key={asset.assetName} className="hover:bg-[#fbfaf8] transition-colors">
-                                            <td className="py-3.5 pl-4 pr-3 font-bold text-[#123044] text-xs sm:text-sm">{asset.assetName}</td>
-                                            <td className="py-3.5 px-3">
-                                                <span className={`inline-flex px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap ${
-                                                    asset.assetClass.includes("Caixa") || asset.assetClass.includes("Selic") 
-                                                        ? "bg-[#e8f1ed] text-[#1f674f]" 
-                                                        : asset.assetClass.includes("Crédito") || asset.assetClass.includes("Infraestrutura") || asset.assetClass.includes("Pré") || asset.assetClass.includes("FIDC")
-                                                        ? "bg-[#eef3f5] text-[#24485b]"
-                                                        : asset.assetClass.includes("Multimercado")
-                                                        ? "bg-[#fef3c7] text-[#92400e]"
-                                                        : "bg-[#e0e7ff] text-[#3730a3]"
-                                                }`}>
-                                                    {asset.assetClass}
-                                                </span>
-                                            </td>
-                                            <td className="py-3.5 px-3 font-semibold text-[#475467] text-xs sm:text-sm whitespace-nowrap">{asset.manager || "-"}</td>
-                                            <td className="py-3.5 pr-4 pl-3 font-black text-[#123044] text-xs sm:text-sm text-right whitespace-nowrap">{formatPct(asset.applicableWeight)}</td>
-                                        </tr>
-                                    ))}
+                                <tbody className="divide-y divide-[var(--arvo-line-soft)]">
+                                    {activeAssets.map((asset) => {
+                                        const isPrimaryClass = asset.assetClass.includes("Caixa") || asset.assetClass.includes("Selic") || asset.assetClass.includes("Infraestrutura")
+                                        return (
+                                            <tr key={asset.assetName} className="hover:bg-[var(--arvo-paper)]/60 transition-colors">
+                                                <td className="py-3.5 pl-4 pr-3 font-medium text-[var(--arvo-ink)] text-sm">{asset.assetName}</td>
+                                                <td className="py-3.5 px-3">
+                                                    <Badge variant={isPrimaryClass ? "primary" : "neutral"} className="whitespace-nowrap">
+                                                        {asset.assetClass}
+                                                    </Badge>
+                                                </td>
+                                                <td className="py-3.5 px-3 text-[var(--arvo-ink-2)] text-sm whitespace-nowrap">{asset.manager || "—"}</td>
+                                                <td className="py-3.5 pr-4 pl-3 font-semibold text-[var(--arvo-ink)] text-sm text-right num whitespace-nowrap">{formatPct(asset.applicableWeight)}</td>
+                                            </tr>
+                                        )
+                                    })}
                                 </tbody>
                             </table>
                         </div>
-                    </section>
+                    </Card>
                 </div>
 
                 <div dangerouslySetInnerHTML={{ __html: '<!-- TradingView Ticker Widget -->' }} />

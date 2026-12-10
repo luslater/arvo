@@ -228,7 +228,7 @@ const parseCurrency = (val: string) => {
 };
 
 const formatCompact = (v: number) => {
-  if (Math.abs(v) >= 1_000_000) return `R$ ${(v / 1_000_000).toFixed(1)}M`;
+  if (Math.abs(v) >= 1_000_000) return `R$ ${(v / 1_000_000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   if (Math.abs(v) >= 1_000) return `R$ ${(v / 1_000).toFixed(0)}k`;
   return formatBRL(v);
 };
@@ -394,7 +394,7 @@ export function CalculadoraFinanciamento() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl md:text-3xl font-extrabold text-dash-text tracking-tight">
+          <h1 className="text-3xl md:text-3xl font-semibold text-dash-text tracking-tight">
             Comprar ou Alugar?
           </h1>
           <p className="text-dash-text-light mt-2 text-sm font-medium">
@@ -436,7 +436,7 @@ export function CalculadoraFinanciamento() {
                     }
                   />
                   <p className="text-xs text-dash-text-muted mt-0.5">
-                    {((entrada / valorImovel) * 100).toFixed(1)}% do valor
+                    {((entrada / valorImovel) * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}% do valor
                   </p>
                 </div>
                 <div>
@@ -453,7 +453,7 @@ export function CalculadoraFinanciamento() {
                     step={0.5}
                   />
                   <p className="text-xs text-dash-text-muted mt-0.5">
-                    ≈ {(taxaFinancMensal * 100).toFixed(4)}% ao mês
+                    ≈ {(taxaFinancMensal * 100).toLocaleString("pt-BR", { minimumFractionDigits: 4, maximumFractionDigits: 4 })}% ao mês
                   </p>
                 </div>
                 <div>

@@ -20,6 +20,7 @@ import {
 } from "recharts"
 
 import diagData from "@/data/diagnostic-data.json"
+import { num as fmtNum } from "@/lib/format"
 import {
     RECOMMENDED_PORTFOLIOS,
     TIER_ORDER,
@@ -47,6 +48,15 @@ const FAMILY_OPTIONS = [
     { id: "Geral", label: "Investidor Geral", description: "Acima de R$ 100 mil" },
     { id: "Qualificado", label: "Investidor Qualificado", description: "Acima de R$ 1 milhão" },
 ]
+
+function getPortfolioLineColor(profile: string): string {
+    const p = profile.toLowerCase()
+    if (p.includes("abrigo")) return "#BFA075"
+    if (p.includes("ritmo")) return "#4FA080"
+    if (p.includes("visão") || p.includes("visao")) return "#123044"
+    if (p.includes("oceano")) return "#2B6E76"
+    return "#2B6E76"
+}
 
 function formatPct(val: number | null | undefined, digits: number = 2, withSign: boolean = true): string {
     if (val === null || val === undefined || isNaN(val)) return "-"
@@ -151,8 +161,8 @@ function AnaliseCarteirasContent() {
     return (
         <div className="space-y-8 animate-in fade-in duration-300">
             {/* Header / Identity Banner */}
-            <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-3xl p-6 md:p-8 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-4 mb-5 border-b border-[#E4E0D7]/60 pb-4">
+            <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-6 md:p-8 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-5 border-b border-[#DDE1E3]/60 pb-4">
                     <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6B75] tracking-wide uppercase">
                         <Link href="/dashboard" className="hover:text-[#123044] transition-colors">Painel</Link>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -162,13 +172,13 @@ function AnaliseCarteirasContent() {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E8F3EE] text-[#1F674F] border border-[#BCD6CA]">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#E3EEEF] text-[#2B6E76] border border-[#DDE1E3]">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             Histórico Auditado ARVO · 47 Meses
                         </span>
                         <Link
                             href="/dashboard/carteira"
-                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-[#123044] bg-[#FFFFFF] border border-[#E4E0D7] hover:bg-[#F0ECE1] transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold text-[#123044] bg-[#FFFFFF] border border-[#DDE1E3] hover:bg-[#F5F6F4] transition-colors"
                         >
                             Ver Minha Carteira
                             <ArrowUpRight className="w-3 h-3" />
@@ -180,7 +190,7 @@ function AnaliseCarteirasContent() {
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
                     <div>
                         <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-[#123044] tracking-tight">
+                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-semibold text-[#123044] tracking-tight">
                                 ARVO {selectedProfile}
                             </h1>
                             <span className="px-3 py-0.5 rounded-full text-xs font-semibold bg-[#123044] text-[#FFFFFF]">
@@ -212,10 +222,10 @@ function AnaliseCarteirasContent() {
                 </div>
 
                 {/* Portfolio Selector Bar */}
-                <div className="space-y-4 pt-4 border-t border-[#E4E0D7]">
+                <div className="space-y-4 pt-4 border-t border-[#DDE1E3]">
                     {/* Family Selector */}
                     <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-[#123044] uppercase tracking-wider mr-2">Família:</span>
+                        <span className="text-xs font-semibold text-[#123044] uppercase tracking-wider mr-2">Família:</span>
                         {FAMILY_OPTIONS.map(fam => {
                             const isSelected = selectedFamily === fam.id
                             return (
@@ -223,10 +233,10 @@ function AnaliseCarteirasContent() {
                                     key={fam.id}
                                     type="button"
                                     onClick={() => setSelectedFamily(fam.id)}
-                                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                                    className={`px-3.5 py-1.5 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
                                         isSelected
                                             ? "bg-[#123044] text-[#FFFFFF] shadow-xs"
-                                            : "bg-[#FFFFFF] text-[#5A6878] hover:text-[#123044] border border-[#E4E0D7] hover:border-[#123044]/30"
+                                            : "bg-[#FFFFFF] text-[#3F515C] hover:text-[#123044] border border-[#DDE1E3] hover:border-[#123044]/30"
                                     }`}
                                 >
                                     {fam.label}
@@ -237,7 +247,7 @@ function AnaliseCarteirasContent() {
 
                     {/* Profile Selector (9 levels) */}
                     <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#123044] uppercase tracking-wider mr-2">Perfil:</span>
+                        <span className="text-xs font-semibold text-[#123044] uppercase tracking-wider mr-2">Perfil:</span>
                         {PERFIL_ORDER.map(perf => {
                             const isSelected = selectedProfile.toLowerCase() === perf.toLowerCase()
                             return (
@@ -245,10 +255,10 @@ function AnaliseCarteirasContent() {
                                     key={perf}
                                     type="button"
                                     onClick={() => setSelectedProfile(perf)}
-                                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                                    className={`px-3 py-1 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
                                         isSelected
-                                            ? "bg-[#1F674F] text-[#FFFFFF] font-bold shadow-xs scale-102"
-                                            : "bg-[#FFFFFF] text-[#5A6878] hover:text-[#123044] border border-[#E4E0D7] hover:border-[#1F674F]/40"
+                                            ? "bg-[#2B6E76] text-[#FFFFFF] font-semibold shadow-xs scale-102"
+                                            : "bg-[#FFFFFF] text-[#3F515C] hover:text-[#123044] border border-[#DDE1E3] hover:border-[#2B6E76]/40"
                                     }`}
                                 >
                                     {perf}
@@ -259,126 +269,126 @@ function AnaliseCarteirasContent() {
                 </div>
             </div>
 
-            {/* KPI Cards Grid (Mais Retorno Style) */}
+            {/* KPI Cards Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
                 {/* 1. Retorno Acumulado */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Retorno Acumulado
                     </div>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-[#1F674F] tracking-tight">
+                    <div className="text-xl sm:text-2xl num font-semibold text-[#2B6E76] tracking-tight">
                         {formatPct(metricTotal?.portfolioReturn)}
                     </div>
-                    <div className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#5A6878]">
-                        <span className="px-1.5 py-0.5 rounded bg-[#E8F3EE] text-[#1F674F] font-mono font-bold">
+                    <div className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[#3F515C]">
+                        <span className="px-1.5 py-0.5 rounded bg-[#E3EEEF] text-[#2B6E76] num font-semibold">
                             {formatNumber(metricTotal?.pctOfCdi, 1)}% do CDI
                         </span>
                     </div>
                 </div>
 
                 {/* 2. Retorno 12 Meses */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Retorno 12 Meses
                     </div>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-[#123044] tracking-tight">
+                    <div className="text-xl sm:text-2xl num font-semibold text-[#123044] tracking-tight">
                         {formatPct(metric12M?.portfolioReturn)}
                     </div>
-                    <div className="mt-1.5 flex items-center gap-1 text-[11px] font-semibold text-[#5A6878]">
-                        <span className="px-1.5 py-0.5 rounded bg-[#F0ECE1] text-[#123044] font-mono font-bold">
+                    <div className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-[#3F515C]">
+                        <span className="px-1.5 py-0.5 rounded bg-[#F5F6F4] text-[#123044] num font-semibold">
                             {formatNumber(metric12M?.pctOfCdi, 1)}% do CDI
                         </span>
                     </div>
                 </div>
 
                 {/* 3. Retorno Anualizado */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Retorno Anualizado
                     </div>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-[#123044] tracking-tight">
+                    <div className="text-xl sm:text-2xl num font-semibold text-[#123044] tracking-tight">
                         {formatPct(consistency.annualizedNominal)} a.a.
                     </div>
-                    <div className="mt-1.5 text-[11px] font-semibold text-[#1F674F]">
+                    <div className="mt-1.5 text-xs font-semibold text-[#2B6E76]">
                         Real: IPCA + {formatNumber(consistency.annualizedReal, 1)}% a.a.
                     </div>
                 </div>
 
                 {/* 4. Volatilidade Anualizada */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Volatilidade Anualizada
                     </div>
-                    <div className="text-xl sm:text-2xl font-mono font-bold text-[#123044] tracking-tight">
+                    <div className="text-xl sm:text-2xl num font-semibold text-[#123044] tracking-tight">
                         {metricTotal?.annualizedVol !== null && metricTotal?.annualizedVol !== undefined ? `${formatNumber(metricTotal.annualizedVol, 2)}% a.a.` : "-"}
                     </div>
-                    <div className="mt-1.5 text-[11px] font-semibold text-[#8D97A5]">
+                    <div className="mt-1.5 text-xs font-semibold text-[#5B6B75]">
                         {metricTotal && metricTotal.annualizedVol !== null && metricTotal.annualizedVol !== undefined && metricTotal.annualizedVol < 2 ? "Baixíssimo Risco" : metricTotal && metricTotal.annualizedVol !== null && metricTotal.annualizedVol !== undefined && metricTotal.annualizedVol < 5 ? "Risco Controlado" : "Risco Moderado/Alto"}
                     </div>
                 </div>
 
                 {/* 5. Índice de Sharpe */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Índice de Sharpe
                     </div>
-                    <div className={`text-xl sm:text-2xl font-mono font-bold tracking-tight ${metricTotal?.sharpeRatio !== null && metricTotal?.sharpeRatio !== undefined && metricTotal.sharpeRatio < 0 ? "text-[#B91C1C]" : "text-[#1F674F]"}`}>
+                    <div className={`text-xl sm:text-2xl num font-semibold tracking-tight ${metricTotal?.sharpeRatio !== null && metricTotal?.sharpeRatio !== undefined && metricTotal.sharpeRatio < 0 ? "text-[#B42318]" : "text-[#2B6E76]"}`}>
                         {metricTotal?.sharpeRatio !== null && metricTotal?.sharpeRatio !== undefined ? formatNumber(metricTotal.sharpeRatio, 2) : "N/A"}
                     </div>
-                    <div className="mt-1.5 text-[11px] font-semibold text-[#5A6878]">
+                    <div className="mt-1.5 text-xs font-semibold text-[#3F515C]">
                         Excesso s/ CDI / Risco
                     </div>
                 </div>
 
                 {/* 6. Extremos (Melhor / Pior Mês) */}
-                <div className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-2xl p-4 shadow-2xs hover:border-[#1F674F]/40 transition-colors">
-                    <div className="text-[11px] font-semibold text-[#8D97A5] uppercase tracking-wide mb-1">
+                <div className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-4 shadow-2xs hover:border-[#2B6E76]/40 transition-colors">
+                    <div className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide mb-1">
                         Melhor / Pior Mês
                     </div>
-                    <div className="text-sm font-mono font-bold text-[#1F674F] leading-tight">
+                    <div className="text-sm num font-semibold text-[#2B6E76] leading-tight">
                         {formatPct(consistency.bestMonth.value)}
-                        <span className="text-[10px] text-[#8D97A5] font-sans font-normal ml-1">({consistency.bestMonth.label})</span>
+                        <span className="text-xs text-[#5B6B75] font-sans font-normal ml-1">({consistency.bestMonth.label})</span>
                     </div>
-                    <div className="text-sm font-mono font-bold text-[#B91C1C] leading-tight mt-1">
+                    <div className="text-sm num font-semibold text-[#B42318] leading-tight mt-1">
                         {formatPct(consistency.worstMonth.value)}
-                        <span className="text-[10px] text-[#8D97A5] font-sans font-normal ml-1">({consistency.worstMonth.label})</span>
+                        <span className="text-xs text-[#5B6B75] font-sans font-normal ml-1">({consistency.worstMonth.label})</span>
                     </div>
                 </div>
             </div>
 
-            {/* Sticky Subnavigation Anchor Bar (Mais Retorno Style) */}
-            <div className="sticky top-14 md:top-0 z-20 bg-[#FFFFFF]/90 backdrop-blur-md border-y border-[#E4E0D7] -mx-3 sm:-mx-6 md:-mx-8 px-3 sm:px-6 md:px-8 py-2.5 flex items-center justify-between gap-2 overflow-x-auto shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+            {/* Sticky Subnavigation Anchor Bar */}
+            <div className="sticky top-14 md:top-0 z-20 bg-[#FFFFFF]/90 backdrop-blur-md border-y border-[#DDE1E3] -mx-3 sm:-mx-6 md:-mx-8 px-3 sm:px-6 md:px-8 py-2.5 flex items-center justify-between gap-2 overflow-x-auto shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                 <div className="flex items-center gap-1 sm:gap-2">
-                    <a href="#grafico" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#123044] hover:bg-[#F0ECE1] transition-colors whitespace-nowrap">
+                    <a href="#grafico" className="px-3 py-1.5 rounded-[12px] text-xs font-semibold text-[#123044] hover:bg-[#F5F6F4] transition-colors whitespace-nowrap">
                         Gráfico
                     </a>
-                    <a href="#tabela-historica" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#123044] hover:bg-[#F0ECE1] transition-colors whitespace-nowrap">
+                    <a href="#tabela-historica" className="px-3 py-1.5 rounded-[12px] text-xs font-semibold text-[#123044] hover:bg-[#F5F6F4] transition-colors whitespace-nowrap">
                         Tabela Mês a Mês
                     </a>
-                    <a href="#indices" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#123044] hover:bg-[#F0ECE1] transition-colors whitespace-nowrap">
+                    <a href="#indices" className="px-3 py-1.5 rounded-[12px] text-xs font-semibold text-[#123044] hover:bg-[#F5F6F4] transition-colors whitespace-nowrap">
                         Índices & Janelas
                     </a>
-                    <a href="#consistencia" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#123044] hover:bg-[#F0ECE1] transition-colors whitespace-nowrap">
+                    <a href="#consistencia" className="px-3 py-1.5 rounded-[12px] text-xs font-semibold text-[#123044] hover:bg-[#F5F6F4] transition-colors whitespace-nowrap">
                         Consistência
                     </a>
-                    <a href="#composicao" className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#123044] hover:bg-[#F0ECE1] transition-colors whitespace-nowrap">
+                    <a href="#composicao" className="px-3 py-1.5 rounded-[12px] text-xs font-semibold text-[#123044] hover:bg-[#F5F6F4] transition-colors whitespace-nowrap">
                         Composição de Ativos
                     </a>
                 </div>
 
-                <div className="text-xs text-[#8D97A5] hidden sm:block">
+                <div className="text-xs text-[#5B6B75] hidden sm:block">
                     {selectedFamily} · {selectedProfile}
                 </div>
             </div>
 
             {/* SECTION 1: Gráfico de Rentabilidade Interativo */}
-            <section id="grafico" className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-3xl p-6 shadow-xs scroll-mt-20">
+            <section id="grafico" className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-6 shadow-xs scroll-mt-20">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
                     <div>
-                        <div className="text-xs font-bold text-[#1F674F] uppercase tracking-wider mb-1">
+                        <div className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider mb-1">
                             Desempenho Acumulado
                         </div>
-                        <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
+                        <h2 className="text-xl md:text-2xl font-display font-semibold text-[#123044]">
                             Evolução da Rentabilidade da Carteira
                         </h2>
                         <p className="text-xs text-[var(--arvo-muted)] mt-0.5">
@@ -389,12 +399,12 @@ function AnaliseCarteirasContent() {
                     {/* Window Filters & Toggles */}
                     <div className="flex flex-wrap items-center gap-3">
                         {/* Benchmarks Toggles */}
-                        <div className="flex items-center gap-1.5 bg-[#FAF8F5] border border-[#E4E0D7] rounded-xl p-1">
+                        <div className="flex items-center gap-1.5 bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] p-1">
                             <button
                                 type="button"
                                 onClick={() => setShowCdi(!showCdi)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                                    showCdi ? "bg-[#123044] text-[#FFFFFF]" : "text-[#8D97A5] hover:text-[#123044]"
+                                className={`px-2.5 py-1 rounded-[12px] text-xs font-semibold transition-all ${
+                                    showCdi ? "bg-[#123044] text-[#FFFFFF]" : "text-[#5B6B75] hover:text-[#123044]"
                                 }`}
                             >
                                 CDI
@@ -402,8 +412,8 @@ function AnaliseCarteirasContent() {
                             <button
                                 type="button"
                                 onClick={() => setShowIpca(!showIpca)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                                    showIpca ? "bg-[#C27803] text-[#FFFFFF]" : "text-[#8D97A5] hover:text-[#123044]"
+                                className={`px-2.5 py-1 rounded-[12px] text-xs font-semibold transition-all ${
+                                    showIpca ? "bg-[#A0772F] text-[#FFFFFF]" : "text-[#5B6B75] hover:text-[#123044]"
                                 }`}
                             >
                                 IPCA
@@ -411,8 +421,8 @@ function AnaliseCarteirasContent() {
                             <button
                                 type="button"
                                 onClick={() => setShowIbov(!showIbov)}
-                                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
-                                    showIbov ? "bg-[#2563EB] text-[#FFFFFF]" : "text-[#8D97A5] hover:text-[#123044]"
+                                className={`px-2.5 py-1 rounded-[12px] text-xs font-semibold transition-all ${
+                                    showIbov ? "bg-[#5B6B75] text-[#FFFFFF]" : "text-[#5B6B75] hover:text-[#123044]"
                                 }`}
                             >
                                 IBOV
@@ -420,7 +430,7 @@ function AnaliseCarteirasContent() {
                         </div>
 
                         {/* Time Windows */}
-                        <div className="flex items-center gap-1 bg-[#FAF8F5] border border-[#E4E0D7] rounded-xl p-1">
+                        <div className="flex items-center gap-1 bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] p-1">
                             {[
                                 { label: "6 meses", val: 6 },
                                 { label: "12 meses", val: 12 },
@@ -432,10 +442,10 @@ function AnaliseCarteirasContent() {
                                     key={item.label}
                                     type="button"
                                     onClick={() => setChartWindow(item.val)}
-                                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                                    className={`px-2.5 py-1 rounded-[12px] text-xs font-semibold transition-all ${
                                         chartWindow === item.val
-                                            ? "bg-[#1F674F] text-[#FFFFFF] shadow-2xs"
-                                            : "text-[#5A6878] hover:text-[#123044]"
+                                            ? "bg-[#2B6E76] text-[#FFFFFF] shadow-2xs"
+                                            : "text-[#3F515C] hover:text-[#123044]"
                                     }`}
                                 >
                                     {item.label}
@@ -449,27 +459,27 @@ function AnaliseCarteirasContent() {
                 <div className="h-[340px] sm:h-[400px] w-full pt-2">
                     <ResponsiveContainer width="100%" height="100%">
                         <LineChart data={chartSeries} margin={{ top: 10, right: 15, left: -10, bottom: 0 }}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#E4E0D7" vertical={false} />
+                            <CartesianGrid strokeDasharray="3 3" stroke="#E6EAEC" vertical={false} />
                             <XAxis
                                 dataKey="label"
-                                stroke="#8D97A5"
-                                fontSize={11}
+                                stroke="#5B6B75"
+                                fontSize={12}
                                 tickLine={false}
-                                axisLine={{ stroke: "#E4E0D7" }}
+                                axisLine={{ stroke: "#DDE1E3" }}
                             />
                             <YAxis
-                                stroke="#8D97A5"
-                                fontSize={11}
+                                stroke="#5B6B75"
+                                fontSize={12}
                                 tickLine={false}
                                 axisLine={false}
-                                tickFormatter={(val) => `${val}%`}
+                                tickFormatter={(val) => `${Number(val).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 1 })}%`}
                             />
                             <Tooltip
                                 contentStyle={{
                                     backgroundColor: "#FFFFFF",
-                                    borderColor: "#E4E0D7",
-                                    borderRadius: "16px",
-                                    boxShadow: "0 4px 20px rgba(18, 48, 68, 0.08)",
+                                    borderColor: "#DDE1E3",
+                                    borderRadius: "12px",
+                                    boxShadow: "0 1px 2px rgba(18, 48, 68, 0.04), 0 8px 24px rgba(18, 48, 68, 0.06)",
                                     fontSize: "12px",
                                     padding: "12px 16px"
                                 }}
@@ -481,7 +491,7 @@ function AnaliseCarteirasContent() {
                                         ipca: "IPCA",
                                         ibov: "Ibovespa"
                                     }
-                                    return [`${valNum >= 0 ? "+" : ""}${valNum.toFixed(2)}%`, labelMap[name] || name]
+                                    return [`${valNum >= 0 ? "+" : ""}${valNum.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`, labelMap[name] || name]
                                 }}
                             />
                             <Legend
@@ -494,18 +504,18 @@ function AnaliseCarteirasContent() {
                                 type="monotone"
                                 dataKey="portfolio"
                                 name={`ARVO ${selectedProfile}`}
-                                stroke="#1F674F"
-                                strokeWidth={3}
+                                stroke={getPortfolioLineColor(selectedProfile)}
+                                strokeWidth={2.8}
                                 dot={false}
-                                activeDot={{ r: 6, fill: "#1F674F" }}
+                                activeDot={{ r: 5, fill: getPortfolioLineColor(selectedProfile) }}
                             />
                             {showCdi && (
                                 <Line
                                     type="monotone"
                                     dataKey="cdi"
                                     name="CDI"
-                                    stroke="#123044"
-                                    strokeWidth={2}
+                                    stroke="#8A918A"
+                                    strokeWidth={1.8}
                                     strokeDasharray="4 4"
                                     dot={false}
                                 />
@@ -515,7 +525,7 @@ function AnaliseCarteirasContent() {
                                     type="monotone"
                                     dataKey="ipca"
                                     name="IPCA"
-                                    stroke="#C27803"
+                                    stroke="#A0772F"
                                     strokeWidth={1.8}
                                     dot={false}
                                 />
@@ -525,8 +535,8 @@ function AnaliseCarteirasContent() {
                                     type="monotone"
                                     dataKey="ibov"
                                     name="Ibovespa"
-                                    stroke="#2563EB"
-                                    strokeWidth={1.5}
+                                    stroke="#5B6B75"
+                                    strokeWidth={1.6}
                                     dot={false}
                                 />
                             )}
@@ -535,58 +545,58 @@ function AnaliseCarteirasContent() {
                 </div>
             </section>
 
-            {/* SECTION 2: Tabela de Rentabilidade Histórica (Mês a Mês por Ano - Estilo Mais Retorno) */}
-            <section id="tabela-historica" className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-3xl p-6 shadow-xs scroll-mt-20">
+            {/* SECTION 2: Tabela de Rentabilidade Histórica (Mês a Mês por Ano) */}
+            <section id="tabela-historica" className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-6 shadow-xs scroll-mt-20">
                 <div className="mb-6">
-                    <div className="text-xs font-bold text-[#1F674F] uppercase tracking-wider mb-1">
+                    <div className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider mb-1">
                         Auditoria Mensal
                     </div>
-                    <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold text-[#123044]">
                         Rentabilidade Histórica (Mês a Mês)
                     </h2>
-                    <p className="text-xs text-[#5A6878] mt-0.5">
+                    <p className="text-xs text-[#3F515C] mt-0.5">
                         Retornos absolutos mensais da carteira e percentual do CDI correspondente logo abaixo de Jan/2023 a Nov/2026
                     </p>
                 </div>
 
                 {/* Table Responsive Wrapper */}
-                <div className="overflow-x-auto rounded-2xl border border-[#E4E0D7] shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="overflow-x-auto rounded-[16px] border border-[#DDE1E3] shadow-2xs [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     <table className="w-full text-xs text-center border-collapse table-auto">
                         <thead className="bg-[#123044] text-[#FFFFFF]">
                             <tr className="border-b border-[#123044]">
-                                <th className="py-2.5 px-2 text-left font-bold text-[11px] uppercase tracking-wider sticky left-0 bg-[#123044] z-10 border-r border-[#1e4157] w-12 shrink-0">
+                                <th className="py-2.5 px-2 text-left font-semibold text-xs uppercase tracking-wider sticky left-0 bg-[#123044] z-10 border-r border-[#1e4157] w-12 shrink-0">
                                     ANO
                                 </th>
-                                <th className="py-2.5 px-2 text-left font-bold text-[11px] uppercase tracking-wider min-w-[80px] max-w-[105px]">
+                                <th className="py-2.5 px-2 text-left font-semibold text-xs uppercase tracking-wider min-w-[80px] max-w-[105px]">
                                     Carteira
                                 </th>
                                 {MONTH_NAMES_PT.map(m => (
-                                    <th key={m} className="py-2.5 px-1 text-center font-bold text-[11px] text-[#FAF8F5]">
+                                    <th key={m} className="py-2.5 px-1 text-center font-semibold text-xs text-[#F5F6F4]">
                                         {m}
                                     </th>
                                 ))}
-                                <th className="py-2.5 px-1.5 text-center font-bold text-[11px] text-[#FAF8F5] border-l border-[#1e4157] whitespace-nowrap">
+                                <th className="py-2.5 px-1.5 text-center font-semibold text-xs text-[#F5F6F4] border-l border-[#1e4157] whitespace-nowrap">
                                     No ano
                                 </th>
-                                <th className="py-2.5 px-1.5 text-center font-bold text-[11px] text-[#FAF8F5] border-l border-[#1e4157] whitespace-nowrap">
+                                <th className="py-2.5 px-1.5 text-center font-semibold text-xs text-[#F5F6F4] border-l border-[#1e4157] whitespace-nowrap">
                                     Acumulado
                                 </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E4E0D7]">
+                        <tbody className="divide-y divide-[#DDE1E3]">
                             {matrix.map((row) => (
-                                <tr key={row.year} className="hover:bg-[#FAF8F5]/80 transition-colors">
+                                <tr key={row.year} className="hover:bg-[#F5F6F4]/80 transition-colors">
                                     {/* Column 1: ANO */}
-                                    <td className="py-2 px-2 font-bold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#123044] text-[11px] font-mono">
+                                    <td className="py-2 px-2 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#123044] text-xs num">
                                         {row.year}
                                     </td>
 
                                     {/* Column 2: Portfolio Name + % CDI */}
                                     <td className="py-2 px-2 text-left bg-[#FFFFFF] max-w-[105px]">
-                                        <div className="font-bold text-[#123044] text-[11px] leading-tight truncate">
+                                        <div className="font-semibold text-[#123044] text-xs leading-tight truncate">
                                             ARVO {selectedProfile.toUpperCase()}
                                         </div>
-                                        <div className="text-[9.5px] text-[#8D97A5] font-normal tracking-wide mt-0.5">
+                                        <div className="text-[9.5px] text-[#5B6B75] font-normal tracking-wide mt-0.5">
                                             % CDI
                                         </div>
                                     </td>
@@ -595,8 +605,8 @@ function AnaliseCarteirasContent() {
                                     {row.months.map((cell, idx) => {
                                         if (!cell) {
                                             return (
-                                                <td key={idx} className="py-2 px-1 text-center font-mono">
-                                                    <div className="text-slate-300 text-[11px] leading-tight">-</div>
+                                                <td key={idx} className="py-2 px-1 text-center num">
+                                                    <div className="text-slate-300 text-xs leading-tight">-</div>
                                                     <div className="text-slate-300 text-[9.5px] leading-tight mt-0.5">-</div>
                                                 </td>
                                             )
@@ -604,13 +614,13 @@ function AnaliseCarteirasContent() {
 
                                         const isNeg = cell.returnPct !== null && cell.returnPct < 0
                                         return (
-                                            <td key={idx} className="py-2 px-1 text-center font-mono">
-                                                <div className={`font-bold text-[11px] leading-tight ${isNeg ? "text-[#B91C1C]" : "text-[#123044]"}`}>
+                                            <td key={idx} className="py-2 px-1 text-center num">
+                                                <div className={`font-semibold text-xs leading-tight ${isNeg ? "text-[#B42318]" : "text-[#123044]"}`}>
                                                     {cell.returnPct !== null
                                                         ? `${cell.returnPct.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                         : "-"}
                                                 </div>
-                                                <div className="text-[9.5px] text-[#8D97A5] font-normal leading-tight mt-0.5">
+                                                <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
                                                     {cell.pctOfCdi !== null
                                                         ? `${cell.pctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                         : "-"}
@@ -620,11 +630,11 @@ function AnaliseCarteirasContent() {
                                     })}
 
                                     {/* No Ano (YTD) */}
-                                    <td className="py-2 px-1.5 text-center font-mono bg-[#FAF8F5] border-l border-[#E4E0D7]">
-                                        <div className={`font-bold text-[11px] leading-tight ${row.ytdReturn < 0 ? "text-[#B91C1C]" : "text-[#123044]"}`}>
+                                    <td className="py-2 px-1.5 text-center num bg-[#F5F6F4] border-l border-[#DDE1E3]">
+                                        <div className={`font-semibold text-xs leading-tight ${row.ytdReturn < 0 ? "text-[#B42318]" : "text-[#123044]"}`}>
                                             {row.ytdReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                         </div>
-                                        <div className="text-[9.5px] text-[#8D97A5] font-normal leading-tight mt-0.5">
+                                        <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
                                             {row.ytdPctOfCdi !== null
                                                 ? `${row.ytdPctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                 : "-"}
@@ -632,11 +642,11 @@ function AnaliseCarteirasContent() {
                                     </td>
 
                                     {/* Acumulado */}
-                                    <td className="py-2 px-1.5 text-center font-mono bg-[#F0ECE1]/50 border-l border-[#E4E0D7]">
-                                        <div className={`font-extrabold text-[11px] leading-tight ${row.accumReturn < 0 ? "text-[#B91C1C]" : "text-[#123044]"}`}>
+                                    <td className="py-2 px-1.5 text-center num bg-[#F5F6F4]/50 border-l border-[#DDE1E3]">
+                                        <div className={`font-semibold text-xs leading-tight ${row.accumReturn < 0 ? "text-[#B42318]" : "text-[#123044]"}`}>
                                             {row.accumReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                         </div>
-                                        <div className="text-[9.5px] text-[#8D97A5] font-normal leading-tight mt-0.5">
+                                        <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
                                             {row.accumPctOfCdi !== null
                                                 ? `${row.accumPctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                 : "-"}
@@ -650,12 +660,12 @@ function AnaliseCarteirasContent() {
             </section>
 
             {/* SECTION 3: Tabela de Índices de Rentabilidade (Janelas de Performance) */}
-            <section id="indices" className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-3xl p-6 shadow-xs scroll-mt-20">
+            <section id="indices" className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-6 shadow-xs scroll-mt-20">
                 <div className="mb-6">
-                    <div className="text-xs font-bold text-[#1F674F] uppercase tracking-wider mb-1">
+                    <div className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider mb-1">
                         Janelas Temporais
                     </div>
-                    <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold text-[#123044]">
                         Índices de Rentabilidade & Volatilidade
                     </h2>
                     <p className="text-xs text-[var(--arvo-muted)] mt-0.5">
@@ -663,36 +673,36 @@ function AnaliseCarteirasContent() {
                     </p>
                 </div>
 
-                <div className="overflow-x-auto rounded-2xl border border-[#E4E0D7] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="overflow-x-auto rounded-[16px] border border-[#DDE1E3] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     <table className="w-full text-xs text-center border-collapse table-auto">
                         <thead>
-                            <tr className="bg-[#FAF8F5] border-b border-[#E4E0D7] text-[#123044] font-bold">
-                                <th className="py-3 px-4 text-left sticky left-0 bg-[#FAF8F5] z-10 border-r border-[#E4E0D7]">
+                            <tr className="bg-[#F5F6F4] border-b border-[#DDE1E3] text-[#123044] font-semibold">
+                                <th className="py-3 px-4 text-left sticky left-0 bg-[#F5F6F4] z-10 border-r border-[#DDE1E3]">
                                     Indicador
                                 </th>
                                 {windows.map(w => (
-                                    <th key={w.key} className="py-3 px-3 font-semibold text-[#5A6878] whitespace-nowrap">
+                                    <th key={w.key} className="py-3 px-3 font-semibold text-[#3F515C] whitespace-nowrap">
                                         {w.label}
                                     </th>
                                 ))}
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E4E0D7]">
+                        <tbody className="divide-y divide-[#DDE1E3]">
                             {/* Row 1: Rentabilidade Carteira */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono">
-                                <td className="py-3 px-4 font-bold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#123044] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#123044] font-sans">
                                     Rentabilidade Carteira
                                 </td>
                                 {windows.map(w => (
-                                    <td key={w.key} className="py-3 px-3 font-bold text-[#1F674F]">
+                                    <td key={w.key} className="py-3 px-3 font-semibold text-[#2B6E76]">
                                         {formatPct(w.portfolioReturn, 2)}
                                     </td>
                                 ))}
                             </tr>
 
                             {/* Row 2: Rentabilidade CDI */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono text-[#5A6878]">
-                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#5A6878] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num text-[#3F515C]">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#3F515C] font-sans">
                                     Rentabilidade CDI
                                 </td>
                                 {windows.map(w => (
@@ -703,20 +713,20 @@ function AnaliseCarteirasContent() {
                             </tr>
 
                             {/* Row 3: % do CDI */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono bg-[#E8F3EE]/30">
-                                <td className="py-3 px-4 font-bold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#1F674F] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num bg-[#E3EEEF]/30">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#2B6E76] font-sans">
                                     % do CDI
                                 </td>
                                 {windows.map(w => (
-                                    <td key={w.key} className="py-3 px-3 font-bold text-[#1F674F]">
-                                        {w.pctOfCdi !== null ? `${w.pctOfCdi.toFixed(1)}%` : "-"}
+                                    <td key={w.key} className="py-3 px-3 font-semibold text-[#2B6E76]">
+                                        {w.pctOfCdi !== null ? `${fmtNum(w.pctOfCdi, 1)}%` : "-"}
                                     </td>
                                 ))}
                             </tr>
 
                             {/* Row 4: IPCA */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono text-[#5A6878]">
-                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#5A6878] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num text-[#3F515C]">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#3F515C] font-sans">
                                     IPCA (Inflação)
                                 </td>
                                 {windows.map(w => (
@@ -727,8 +737,8 @@ function AnaliseCarteirasContent() {
                             </tr>
 
                             {/* Row 5: Volatilidade Anualizada */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono text-[#123044]">
-                                <td className="py-3 px-4 font-bold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#123044] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num text-[#123044]">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#123044] font-sans">
                                     Volatilidade Anualizada
                                 </td>
                                 {windows.map(w => (
@@ -739,19 +749,19 @@ function AnaliseCarteirasContent() {
                             </tr>
 
                             {/* Row 6: Índice de Sharpe */}
-                            <tr className="hover:bg-[#FAF8F5]/60 transition-colors font-mono text-[#123044]">
-                                <td className="py-3 px-4 font-bold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#E4E0D7] text-[#123044] font-sans">
+                            <tr className="hover:bg-[#F5F6F4]/60 transition-colors num text-[#123044]">
+                                <td className="py-3 px-4 font-semibold text-left sticky left-0 bg-[#FFFFFF] z-10 border-r border-[#DDE1E3] text-[#123044] font-sans">
                                     Índice de Sharpe (a.a.)
                                 </td>
                                 {windows.map(w => {
                                     const sharpeClass =
                                         w.sharpeRatio === null
-                                            ? "text-[#5A6878]"
+                                            ? "text-[#3F515C]"
                                             : w.sharpeRatio > 0
-                                            ? "text-[#1F674F] font-bold"
+                                            ? "text-[#2B6E76] font-semibold"
                                             : w.sharpeRatio < 0
-                                            ? "text-[#B91C1C] font-bold"
-                                            : "text-[#5A6878] font-bold"
+                                            ? "text-[#B42318] font-semibold"
+                                            : "text-[#3F515C] font-semibold"
                                     return (
                                         <td key={w.key} className={`py-3 px-3 ${sharpeClass}`}>
                                             {w.sharpeRatio !== null ? formatNumber(w.sharpeRatio, 2) : "-"}
@@ -762,8 +772,8 @@ function AnaliseCarteirasContent() {
                         </tbody>
                     </table>
                 </div>
-                <div className="mt-3 flex items-start sm:items-center gap-1.5 text-[11px] text-[#8D97A5]">
-                    <Info className="w-3.5 h-3.5 shrink-0 text-[#8D97A5] mt-0.5 sm:mt-0" />
+                <div className="mt-3 flex items-start sm:items-center gap-1.5 text-xs text-[#5B6B75]">
+                    <Info className="w-3.5 h-3.5 shrink-0 text-[#5B6B75] mt-0.5 sm:mt-0" />
                     <span>
                         * Conforme diretrizes da ANBIMA e boas práticas estatísticas, a volatilidade amostral requer ao menos 2 meses e o Índice de Sharpe anualizado exige série mínima de 12 meses.
                     </span>
@@ -771,36 +781,36 @@ function AnaliseCarteirasContent() {
             </section>
 
             {/* SECTION 4: Tabela de Estatísticas & Consistência */}
-            <section id="consistencia" className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-3xl p-6 shadow-xs scroll-mt-20">
+            <section id="consistencia" className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-6 shadow-xs scroll-mt-20">
                 <div className="mb-6">
-                    <div className="text-xs font-bold text-[#1F674F] uppercase tracking-wider mb-1">
+                    <div className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider mb-1">
                         Comportamento & Resiliência
                     </div>
-                    <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
+                    <h2 className="text-xl md:text-2xl font-display font-semibold text-[#123044]">
                         Estatísticas de Consistência & Risco
                     </h2>
-                    <p className="text-xs text-[#5A6878] mt-0.5">
+                    <p className="text-xs text-[#3F515C] mt-0.5">
                         Métricas de acerto, preservação de capital e distribuição de retornos mensais
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* Card 1: Meses Positivos vs Negativos */}
-                    <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-5 flex flex-col justify-between">
                         <div>
-                            <div className="text-xs font-bold text-[#123044] uppercase tracking-wider mb-3">
+                            <div className="text-xs font-semibold text-[#123044] uppercase tracking-wider mb-3">
                                 Meses Positivos vs Negativos
                             </div>
 
                             <div className="space-y-3">
                                 <div>
                                     <div className="flex justify-between text-xs font-semibold mb-1">
-                                        <span className="text-[#1F674F]">Positivos ({consistency.positiveMonths} meses)</span>
-                                        <span className="font-mono text-[#1F674F]">{formatNumber(consistency.positiveMonthsPct, 1)}%</span>
+                                        <span className="text-[#2B6E76]">Positivos ({consistency.positiveMonths} meses)</span>
+                                        <span className="num text-[#2B6E76]">{formatNumber(consistency.positiveMonthsPct, 1)}%</span>
                                     </div>
-                                    <div className="w-full bg-[#E4E0D7] h-2.5 rounded-full overflow-hidden">
+                                    <div className="w-full bg-[#DDE1E3] h-2.5 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-[#1F674F] h-full rounded-full transition-all duration-500"
+                                            className="bg-[#2B6E76] h-full rounded-full transition-all duration-500"
                                             style={{ width: `${consistency.positiveMonthsPct}%` }}
                                         />
                                     </div>
@@ -808,12 +818,12 @@ function AnaliseCarteirasContent() {
 
                                 <div>
                                     <div className="flex justify-between text-xs font-semibold mb-1">
-                                        <span className="text-[#B91C1C]">Negativos ({consistency.negativeMonths} meses)</span>
-                                        <span className="font-mono text-[#B91C1C]">{formatNumber(consistency.negativeMonthsPct, 1)}%</span>
+                                        <span className="text-[#B42318]">Negativos ({consistency.negativeMonths} meses)</span>
+                                        <span className="num text-[#B42318]">{formatNumber(consistency.negativeMonthsPct, 1)}%</span>
                                     </div>
-                                    <div className="w-full bg-[#E4E0D7] h-2.5 rounded-full overflow-hidden">
+                                    <div className="w-full bg-[#DDE1E3] h-2.5 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-[#B91C1C] h-full rounded-full transition-all duration-500"
+                                            className="bg-[#B42318] h-full rounded-full transition-all duration-500"
                                             style={{ width: `${consistency.negativeMonthsPct}%` }}
                                         />
                                     </div>
@@ -821,27 +831,27 @@ function AnaliseCarteirasContent() {
                             </div>
                         </div>
 
-                        <div className="mt-4 pt-4 border-t border-[#E4E0D7] text-[11px] text-[#5A6878]">
+                        <div className="mt-4 pt-4 border-t border-[#DDE1E3] text-xs text-[#3F515C]">
                             Total de <strong>{consistency.totalMonths} meses</strong> auditados (Jan/2023 - Nov/2026).
                         </div>
                     </div>
 
                     {/* Card 2: Meses Acima vs Abaixo do CDI */}
-                    <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-5 flex flex-col justify-between">
                         <div>
-                            <div className="text-xs font-bold text-[#123044] uppercase tracking-wider mb-3">
+                            <div className="text-xs font-semibold text-[#123044] uppercase tracking-wider mb-3">
                                 Desempenho contra o CDI
                             </div>
 
                             <div className="space-y-3">
                                 <div>
                                     <div className="flex justify-between text-xs font-semibold mb-1">
-                                        <span className="text-[#1F674F]">Acima do CDI ({consistency.aboveCdiMonths} meses)</span>
-                                        <span className="font-mono text-[#1F674F]">{formatNumber(consistency.aboveCdiMonthsPct, 1)}%</span>
+                                        <span className="text-[#2B6E76]">Acima do CDI ({consistency.aboveCdiMonths} meses)</span>
+                                        <span className="num text-[#2B6E76]">{formatNumber(consistency.aboveCdiMonthsPct, 1)}%</span>
                                     </div>
-                                    <div className="w-full bg-[#E4E0D7] h-2.5 rounded-full overflow-hidden">
+                                    <div className="w-full bg-[#DDE1E3] h-2.5 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-[#1F674F] h-full rounded-full transition-all duration-500"
+                                            className="bg-[#2B6E76] h-full rounded-full transition-all duration-500"
                                             style={{ width: `${consistency.aboveCdiMonthsPct}%` }}
                                         />
                                     </div>
@@ -849,12 +859,12 @@ function AnaliseCarteirasContent() {
 
                                 <div>
                                     <div className="flex justify-between text-xs font-semibold mb-1">
-                                        <span className="text-[#8D97A5]">Abaixo do CDI ({consistency.belowCdiMonths} meses)</span>
-                                        <span className="font-mono text-[#5A6878]">{formatNumber(consistency.belowCdiMonthsPct, 1)}%</span>
+                                        <span className="text-[#5B6B75]">Abaixo do CDI ({consistency.belowCdiMonths} meses)</span>
+                                        <span className="num text-[#3F515C]">{formatNumber(consistency.belowCdiMonthsPct, 1)}%</span>
                                     </div>
-                                    <div className="w-full bg-[#E4E0D7] h-2.5 rounded-full overflow-hidden">
+                                    <div className="w-full bg-[#DDE1E3] h-2.5 rounded-full overflow-hidden">
                                         <div
-                                            className="bg-[#8D97A5] h-full rounded-full transition-all duration-500"
+                                            className="bg-[#5B6B75] h-full rounded-full transition-all duration-500"
                                             style={{ width: `${consistency.belowCdiMonthsPct}%` }}
                                         />
                                     </div>
@@ -862,56 +872,56 @@ function AnaliseCarteirasContent() {
                             </div>
                         </div>
 
-                        <div className="mt-4 pt-4 border-t border-[#E4E0D7] text-[11px] text-[#5A6878]">
+                        <div className="mt-4 pt-4 border-t border-[#DDE1E3] text-xs text-[#3F515C]">
                             Taxa de superação do CDI de <strong>{formatNumber(consistency.aboveCdiMonthsPct, 1)}%</strong> do tempo.
                         </div>
                     </div>
 
                     {/* Card 3: Extremos & Drawdown */}
-                    <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-2xl p-5 flex flex-col justify-between">
+                    <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-5 flex flex-col justify-between">
                         <div>
-                            <div className="text-xs font-bold text-[#123044] uppercase tracking-wider mb-3">
+                            <div className="text-xs font-semibold text-[#123044] uppercase tracking-wider mb-3">
                                 Extremos Históricos & Risco
                             </div>
 
                             <div className="space-y-2.5 text-xs">
-                                <div className="flex items-center justify-between py-1 border-b border-[#E4E0D7]/60">
-                                    <span className="text-[#5A6878]">Maior Retorno Mensal:</span>
-                                    <span className="font-mono font-bold text-[#1F674F]">
+                                <div className="flex items-center justify-between py-1 border-b border-[#DDE1E3]/60">
+                                    <span className="text-[#3F515C]">Maior Retorno Mensal:</span>
+                                    <span className="num font-semibold text-[#2B6E76]">
                                         {formatPct(consistency.bestMonth.value)}
-                                        <span className="text-[10px] text-[#8D97A5] font-sans font-normal ml-1">
+                                        <span className="text-xs text-[#5B6B75] font-sans font-normal ml-1">
                                             ({consistency.bestMonth.label})
                                         </span>
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between py-1 border-b border-[#E4E0D7]/60">
-                                    <span className="text-[#5A6878]">Menor Retorno Mensal:</span>
-                                    <span className="font-mono font-bold text-[#B91C1C]">
+                                <div className="flex items-center justify-between py-1 border-b border-[#DDE1E3]/60">
+                                    <span className="text-[#3F515C]">Menor Retorno Mensal:</span>
+                                    <span className="num font-semibold text-[#B42318]">
                                         {formatPct(consistency.worstMonth.value)}
-                                        <span className="text-[10px] text-[#8D97A5] font-sans font-normal ml-1">
+                                        <span className="text-xs text-[#5B6B75] font-sans font-normal ml-1">
                                             ({consistency.worstMonth.label})
                                         </span>
                                     </span>
                                 </div>
 
-                                <div className="flex items-center justify-between py-1 border-b border-[#E4E0D7]/60">
-                                    <span className="text-[#5A6878]">Drawdown Máximo:</span>
-                                    <span className="font-mono font-bold text-[#123044]">
+                                <div className="flex items-center justify-between py-1 border-b border-[#DDE1E3]/60">
+                                    <span className="text-[#3F515C]">Drawdown Máximo:</span>
+                                    <span className="num font-semibold text-[#123044]">
                                         {formatPct(consistency.maxDrawdown, 2)}
                                     </span>
                                 </div>
 
                                 <div className="flex items-center justify-between py-1">
-                                    <span className="text-[#5A6878]">Retorno Médio Mensal:</span>
-                                    <span className="font-mono font-bold text-[#1F674F]">
+                                    <span className="text-[#3F515C]">Retorno Médio Mensal:</span>
+                                    <span className="num font-semibold text-[#2B6E76]">
                                         {formatPct(consistency.avgMonthlyReturn, 2)} a.m.
                                     </span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="mt-4 pt-4 border-t border-[#E4E0D7] text-[11px] text-[#5A6878]">
+                        <div className="mt-4 pt-4 border-t border-[#DDE1E3] text-xs text-[#3F515C]">
                             Máxima queda histórica pico-a-fundo de <strong>{formatPct(consistency.maxDrawdown, 2)}</strong>.
                         </div>
                     </div>
@@ -919,55 +929,55 @@ function AnaliseCarteirasContent() {
             </section>
 
             {/* SECTION 5: Composição da Carteira (Ativos Subjacentes) */}
-            <section id="composicao" className="bg-[#FFFFFF] border border-[#E4E0D7] rounded-3xl p-6 shadow-xs scroll-mt-20">
+            <section id="composicao" className="bg-[#FFFFFF] border border-[#DDE1E3] rounded-[16px] p-6 shadow-xs scroll-mt-20">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                     <div>
-                        <div className="text-xs font-bold text-[#1F674F] uppercase tracking-wider mb-1">
+                        <div className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider mb-1">
                             Alocação de Ativos
                         </div>
-                        <h2 className="text-xl md:text-2xl font-serif font-bold text-[#123044]">
+                        <h2 className="text-xl md:text-2xl font-display font-semibold text-[#123044]">
                             Composição da Carteira {selectedProfile}
                         </h2>
-                        <p className="text-xs text-[#5A6878] mt-0.5">
+                        <p className="text-xs text-[#3F515C] mt-0.5">
                             Ativos selecionados, gestoras parceiras, pesos e papéis táticos na metodologia ARVO
                         </p>
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#FAF8F5] border border-[#E4E0D7] text-[#123044]">
+                        <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F6F4] border border-[#DDE1E3] text-[#123044]">
                             {assets.length} Ativos
                         </span>
                     </div>
                 </div>
 
                 {/* Tactical Role Allocation Bar */}
-                <div className="bg-[#FAF8F5] border border-[#E4E0D7] rounded-2xl p-4 mb-6">
-                    <div className="text-xs font-bold text-[#123044] mb-2 flex items-center justify-between">
+                <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-4 mb-6">
+                    <div className="text-xs font-semibold text-[#123044] mb-2 flex items-center justify-between">
                         <span>Distribuição Tática ARVO</span>
-                        <span className="text-[#8D97A5] font-normal">Zaga · Meio · Ataque</span>
+                        <span className="text-[#5B6B75] font-normal">Zaga · Meio · Ataque</span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full h-4 rounded-full overflow-hidden flex bg-[#E4E0D7] shadow-inner">
+                    <div className="w-full h-4 rounded-full overflow-hidden flex bg-[#DDE1E3] shadow-inner">
                         {classDistribution.zaga > 0 && (
                             <div
                                 style={{ width: `${classDistribution.zaga}%` }}
                                 className="bg-[#123044] h-full transition-all"
-                                title={`Zaga: ${classDistribution.zaga.toFixed(1)}%`}
+                                title={`Zaga: ${fmtNum(classDistribution.zaga, 1)}%`}
                             />
                         )}
                         {classDistribution.meio > 0 && (
                             <div
                                 style={{ width: `${classDistribution.meio}%` }}
-                                className="bg-[#1F674F] h-full transition-all"
-                                title={`Meio: ${classDistribution.meio.toFixed(1)}%`}
+                                className="bg-[#2B6E76] h-full transition-all"
+                                title={`Meio: ${fmtNum(classDistribution.meio, 1)}%`}
                             />
                         )}
                         {classDistribution.ataque > 0 && (
                             <div
                                 style={{ width: `${classDistribution.ataque}%` }}
                                 className="bg-[#8CC7AE] h-full transition-all"
-                                title={`Ataque: ${classDistribution.ataque.toFixed(1)}%`}
+                                title={`Ataque: ${fmtNum(classDistribution.ataque, 1)}%`}
                             />
                         )}
                     </div>
@@ -977,26 +987,26 @@ function AnaliseCarteirasContent() {
                         <div className="flex items-center gap-2">
                             <span className="w-3 h-3 rounded-full bg-[#123044]" />
                             <span className="font-semibold text-[#123044]">Zaga (Preservação & Liquidez):</span>
-                            <span className="font-mono font-bold text-[#123044]">{classDistribution.zaga.toFixed(1)}%</span>
+                            <span className="num font-semibold text-[#123044]">{fmtNum(classDistribution.zaga, 1)}%</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <span className="w-3 h-3 rounded-full bg-[#1F674F]" />
-                            <span className="font-semibold text-[#1F674F]">Meio (Crédito & Multimercado):</span>
-                            <span className="font-mono font-bold text-[#1F674F]">{classDistribution.meio.toFixed(1)}%</span>
+                            <span className="w-3 h-3 rounded-full bg-[#2B6E76]" />
+                            <span className="font-semibold text-[#2B6E76]">Meio (Crédito & Multimercado):</span>
+                            <span className="num font-semibold text-[#2B6E76]">{fmtNum(classDistribution.meio, 1)}%</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <span className="w-3 h-3 rounded-full bg-[#8CC7AE]" />
-                            <span className="font-semibold text-[#1F674F]">Ataque (Ações & Global):</span>
-                            <span className="font-mono font-bold text-[#1F674F]">{classDistribution.ataque.toFixed(1)}%</span>
+                            <span className="font-semibold text-[#2B6E76]">Ataque (Ações & Global):</span>
+                            <span className="num font-semibold text-[#2B6E76]">{fmtNum(classDistribution.ataque, 1)}%</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Assets Table */}
-                <div className="overflow-x-auto rounded-2xl border border-[#E4E0D7] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+                <div className="overflow-x-auto rounded-[16px] border border-[#DDE1E3] [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
                     <table className="w-full text-xs text-left border-collapse">
                         <thead>
-                            <tr className="bg-[#FAF8F5] border-b border-[#E4E0D7] text-[#123044] font-bold">
+                            <tr className="bg-[#F5F6F4] border-b border-[#DDE1E3] text-[#123044] font-semibold">
                                 <th className="py-3 px-4">Ativo / Fundo</th>
                                 <th className="py-3 px-3">Gestora</th>
                                 <th className="py-3 px-3">Papel Tático</th>
@@ -1006,37 +1016,37 @@ function AnaliseCarteirasContent() {
                                 <th className="py-3 px-4 text-right">Volatilidade</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E4E0D7]">
+                        <tbody className="divide-y divide-[#DDE1E3]">
                             {assets.map((asset, idx) => (
-                                <tr key={idx} className="hover:bg-[#FAF8F5]/60 transition-colors">
+                                <tr key={idx} className="hover:bg-[#F5F6F4]/60 transition-colors">
                                     <td className="py-3 px-4 font-semibold text-[#123044]">
                                         {asset.name}
                                     </td>
-                                    <td className="py-3 px-3 text-[#5A6878]">
+                                    <td className="py-3 px-3 text-[#3F515C]">
                                         {asset.gestora}
                                     </td>
                                     <td className="py-3 px-3">
-                                        <span className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                        <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-semibold ${
                                             asset.classe === "Zaga"
                                                 ? "bg-[#123044]/10 text-[#123044]"
                                                 : asset.classe === "Ataque"
-                                                ? "bg-[#8CC7AE]/20 text-[#1F674F]"
-                                                : "bg-[#E8F3EE] text-[#1F674F]"
+                                                ? "bg-[#8CC7AE]/20 text-[#2B6E76]"
+                                                : "bg-[#E3EEEF] text-[#2B6E76]"
                                         }`}>
                                             {asset.classe}
                                         </span>
                                     </td>
-                                    <td className="py-3 px-3 text-[#5A6878]">
+                                    <td className="py-3 px-3 text-[#3F515C]">
                                         {asset.macroClass}
                                     </td>
-                                    <td className="py-3 px-3 text-right font-mono font-bold text-[#1F674F]">
-                                        {asset.weight.toFixed(1)}%
+                                    <td className="py-3 px-3 text-right num font-semibold text-[#2B6E76]">
+                                        {fmtNum(asset.weight, 1)}%
                                     </td>
-                                    <td className="py-3 px-3 text-right font-mono text-[#123044]">
-                                        {asset.expectedReturn.toFixed(1)}% a.a.
+                                    <td className="py-3 px-3 text-right num text-[#123044]">
+                                        {fmtNum(asset.expectedReturn, 1)}% a.a.
                                     </td>
-                                    <td className="py-3 px-4 text-right font-mono text-[#5A6878]">
-                                        {asset.volatility.toFixed(1)}% a.a.
+                                    <td className="py-3 px-4 text-right num text-[#3F515C]">
+                                        {fmtNum(asset.volatility, 1)}% a.a.
                                     </td>
                                 </tr>
                             ))}
@@ -1046,12 +1056,12 @@ function AnaliseCarteirasContent() {
             </section>
 
             {/* Bottom Actions Banner */}
-            <div className="bg-gradient-to-r from-[#123044] to-[#1F674F] rounded-3xl p-6 sm:p-8 text-[#FAF8F5] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="bg-gradient-to-r from-[#123044] to-[#2B6E76] rounded-[16px] p-6 sm:p-8 text-[#F5F6F4] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div>
-                    <h3 className="text-xl font-serif font-bold text-[#FFFFFF] mb-1">
+                    <h3 className="text-xl font-display font-semibold text-[#FFFFFF] mb-1">
                         Dúvidas sobre a alocação da sua carteira?
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#FAF8F5]/80 max-w-xl">
+                    <p className="text-xs sm:text-sm text-[#F5F6F4]/80 max-w-xl">
                         Converse com a equipe de especialistas ARVO para alinhar seu portfólio aos seus objetivos de longo prazo.
                     </p>
                 </div>
@@ -1059,13 +1069,13 @@ function AnaliseCarteirasContent() {
                 <div className="flex flex-wrap items-center gap-3 shrink-0">
                     <Link
                         href="/dashboard/carteira"
-                        className="px-4 py-2.5 rounded-xl bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/20 text-xs font-semibold text-[#FFFFFF] transition-colors border border-[#FFFFFF]/20"
+                        className="px-4 py-2.5 rounded-[12px] bg-[#FFFFFF]/10 hover:bg-[#FFFFFF]/20 text-xs font-semibold text-[#FFFFFF] transition-colors border border-[#FFFFFF]/20"
                     >
                         Simulador de Carteira
                     </Link>
                     <Link
                         href="/dashboard/agendamento"
-                        className="px-5 py-2.5 rounded-xl bg-[#8CC7AE] hover:bg-[#A3D9C3] text-xs font-bold text-[#123044] transition-colors shadow-xs"
+                        className="px-5 py-2.5 rounded-[12px] bg-[#8CC7AE] hover:bg-[#A3D9C3] text-xs font-semibold text-[#123044] transition-colors shadow-xs"
                     >
                         Agendar conversa com CFP®
                     </Link>
@@ -1078,7 +1088,7 @@ function AnaliseCarteirasContent() {
 export default function AnaliseCarteirasPage() {
     return (
         <Suspense fallback={
-            <div className="p-8 text-center text-sm font-semibold text-[#5A6878]">
+            <div className="p-8 text-center text-sm font-semibold text-[#3F515C]">
                 Carregando análise detalhada das carteiras...
             </div>
         }>

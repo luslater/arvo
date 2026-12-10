@@ -142,7 +142,7 @@ function EditableMetric({
             className="flex items-center gap-1.5 group cursor-pointer"
             title="Clique para editar"
         >
-            <div className="tabular-nums text-[22px] sm:text-[24px] font-extrabold text-dash-text tracking-tight group-hover:text-dash-accent transition-colors">{display}</div>
+            <div className="tabular-nums text-[22px] sm:text-[24px] font-semibold text-dash-text tracking-tight group-hover:text-dash-accent transition-colors">{display}</div>
             <button
                 type="button"
                 className="opacity-40 group-hover:opacity-100 transition-opacity p-1 hover:bg-dash-surface-active rounded-md"
@@ -371,19 +371,19 @@ export default function MinhaCarteiraPage() {
       const CDI_FINAL = CDI_WEALTH[CDI_WEALTH.length - 1];
 
       const CLASSE_COLOR_HEX: any = {
-        Zaga: '#3b82f6',
-        Meio: '#f59e0b',
-        Ataque: '#ef4444',
-        '?': '#9aa0b8',
-        Personalizado: '#7c3aed',
-        'Pós-fixado (CDI)': '#0d9488',
-        'Pós-fixado (Selic)': '#14b8a6',
-        'IPCA+': '#d97706',
-        'Prefixado': '#6366f1',
-        'Ações': '#ef4444',
-        'FIIs': '#ec4899',
-        'Multimercado': '#8b5cf6',
-        'Dólar': '#0284c7'
+        Zaga: '#123044',
+        Meio: '#4FA080',
+        Ataque: '#2B6E76',
+        '?': '#8A918A',
+        Personalizado: '#2B6E76',
+        'Pós-fixado (CDI)': '#123044',
+        'Pós-fixado (Selic)': '#C9D6D8',
+        'IPCA+': '#2B6E76',
+        'Prefixado': '#7FA9AE',
+        'Ações': '#7FA9AE',
+        'FIIs': '#BFA075',
+        'Multimercado': '#4FA080',
+        'Dólar': '#BFA075'
       };
 
       function computeFundStats(values: any){
@@ -1088,8 +1088,8 @@ export default function MinhaCarteiraPage() {
         return { monthly, wealth, cumRet, annRet, vol, maxDD, multCDI, sumWeight, maxFundWeight, maxGestora };
       }
 
-      function pct(x: any, digits: any = 1){ return (x*100).toFixed(digits) + '%'; }
-      function fmtX(x: any){ return (x*100).toFixed(1) + '%'; }
+      function pct(x: any, digits: any = 1){ return Number(x*100).toLocaleString('pt-BR', { minimumFractionDigits: digits, maximumFractionDigits: digits }) + '%'; }
+      function fmtX(x: any){ return Number(x*100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'; }
 
       function renderAll(){
         renderPortfolios();
@@ -1201,11 +1201,11 @@ export default function MinhaCarteiraPage() {
           const manualBanner = document.createElement('div');
           manualBanner.style.cssText = 'margin-bottom: 12px; padding: 10px 12px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 10px; display: flex; flex-direction: column; gap: 6px;';
           manualBanner.innerHTML = `
-            <div style="font-size: 11.5px; font-weight: 600; color: #475569; display: flex; align-items: center; justify-content: space-between;">
+            <div style="font-size:12px; font-weight: 600; color: #475569; display: flex; align-items: center; justify-content: space-between;">
               <span>Tem um CDB ou outro ativo?</span>
-              <span style="font-size: 10px; color: #64748b;">(fora da lista)</span>
+              <span style="font-size:12px; color: #64748b;">(fora da lista)</span>
             </div>
-            <button type="button" class="btn-sidebar-manual-add" style="background: #1e293b; color: #fff; border: none; border-radius: 6px; padding: 7px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;">
+            <button type="button" class="btn-sidebar-manual-add" style="background: #1e293b; color: #fff; border: none; border-radius:12px; padding: 7px 10px; font-size:12px; font-weight:600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px;">
               <span>➕ Adicionar manual à carteira</span>
             </button>
           `;
@@ -1369,7 +1369,7 @@ export default function MinhaCarteiraPage() {
         const allocLabel = document.createElement('div');
         allocLabel.className = 'alloc-label';
         const allocColor = Math.abs(m.sumWeight - 100) <= 1 ? 'var(--good)' : (m.sumWeight > 100 ? 'var(--warn)' : '#9aa0c0');
-        allocLabel.innerHTML = '<span>Alocado</span><span style="color:' + allocColor + '; font-weight:700;">' + m.sumWeight.toFixed(1) + '%</span>';
+        allocLabel.innerHTML = '<span>Alocado</span><span style="color:' + allocColor + '; font-weight:600;">' + m.sumWeight.toFixed(1) + '%</span>';
         const barOuter = document.createElement('div');
         barOuter.className = 'alloc-bar-outer';
         const barInner = document.createElement('div');
@@ -1383,7 +1383,7 @@ export default function MinhaCarteiraPage() {
         if (p.holdings.length === 0){
           const hint = document.createElement('div');
           hint.className = 'empty-hint';
-          hint.textContent = 'Nenhum fundo ainda. Adicione abaixo ↓';
+          hint.textContent = 'Nenhum fundo adicionado ainda. Selecione um ativo para começar.';
           card.appendChild(hint);
         } else {
           p.holdings.forEach((h:any, idx:any) => {
@@ -1491,7 +1491,7 @@ export default function MinhaCarteiraPage() {
               }
               const allocLabelEl = card.querySelector('.alloc-label');
               if (allocLabelEl) {
-                allocLabelEl.innerHTML = '<span>Alocado</span><span style="color:' + allocColorTemp + '; font-weight:700;">' + mTemp.sumWeight.toFixed(1) + '%</span>';
+                allocLabelEl.innerHTML = '<span>Alocado</span><span style="color:' + allocColorTemp + '; font-weight:600;">' + mTemp.sumWeight.toFixed(1) + '%</span>';
               }
               
               const hlVals = card.querySelectorAll('.hl-val');
@@ -1616,8 +1616,8 @@ export default function MinhaCarteiraPage() {
         manualBtn.type = 'button';
         manualBtn.className = 'btn-add-manual-direct';
         manualBtn.innerHTML = `
-          <span style="font-weight:700; font-size:12.5px;">➕ Adicionar ativo manual</span>
-          <span style="font-size:11.5px; opacity:0.8; font-weight:400;">(CDB, LCI, Ações, FIIs...)</span>
+          <span style="font-weight:600; font-size:12.5px;">➕ Adicionar ativo manual</span>
+          <span style="font-size:12px; opacity:0.8; font-weight:400;">(CDB, LCI, Ações, FIIs...)</span>
         `;
         manualBtn.title = 'Adicionar um CDB, LCI ou qualquer outro ativo manualmente nesta carteira';
         manualBtn.onclick = () => openManualAssetModal(p);
@@ -1763,7 +1763,7 @@ export default function MinhaCarteiraPage() {
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = `bench-chip ${isConsolidatedActive ? 'active' : 'inactive'}`;
-          chip.style.setProperty('--c', '#15803d');
+          chip.style.setProperty('--c', '#2B6E76');
           const valStr = ` · R$ ${Math.round(consolidated.totalValue).toLocaleString('pt-BR')}`;
           chip.innerHTML = `<span class="dot"></span><b>Portfólio Completo</b>${valStr}`;
           chip.onclick = (e) => {
@@ -1796,11 +1796,11 @@ export default function MinhaCarteiraPage() {
           container.appendChild(chip);
         });
 
-        // 3. Chips dos Indicadores de Mercado (CDI, IPCA, IBOV)
+        // 3. Chips das Referências de Mercado (CDI, IPCA, IBOV)
         const benchList = [
-          { id: 'CDI', label: 'CDI', color: '#64748b' },
-          { id: 'IPCA', label: 'IPCA', color: '#3b82f6' },
-          { id: 'IBOV', label: 'IBOV', color: '#ef4444' }
+          { id: 'CDI', label: 'CDI', color: '#8A918A' },
+          { id: 'IPCA', label: 'IPCA', color: '#A0772F' },
+          { id: 'IBOV', label: 'IBOV', color: '#5B6B75' }
         ];
 
         benchList.forEach(b => {
@@ -1857,8 +1857,8 @@ export default function MinhaCarteiraPage() {
           datasets.push({
             label: 'Portfólio Completo (Consolidado)',
             data: slicedWealth.map((w: number) => ((w / baseW) - 1) * 100),
-            borderColor: '#15803d',
-            backgroundColor: '#15803d',
+            borderColor: '#2B6E76',
+            backgroundColor: '#2B6E76',
             borderWidth: 3.5,
             pointRadius: 0,
             tension: 0.15,
@@ -1884,11 +1884,11 @@ export default function MinhaCarteiraPage() {
           }
         });
 
-        // 3. Benchmarks de Mercado
+        // 3. Referências de Mercado (padrão ARVO: CDI tracejado em --ref-cdi)
         const benchConfigs: any = {
-          'CDI': { wealth: CDI_WEALTH, color: '#9aa0b8', dash: [6,4] },
-          'IPCA': { wealth: IPCA_WEALTH, color: '#3b82f6', dash: [4,4] },
-          'IBOV': { wealth: IBOV_WEALTH, color: '#ef4444', dash: [2,2] }
+          'CDI': { wealth: CDI_WEALTH, color: '#8A918A', dash: [6,4] },
+          'IPCA': { wealth: IPCA_WEALTH, color: '#A0772F', dash: [4,4] },
+          'IBOV': { wealth: IBOV_WEALTH, color: '#5B6B75', dash: [2,2] }
         };
 
         ['CDI', 'IPCA', 'IBOV'].forEach(b => {
@@ -1925,25 +1925,26 @@ export default function MinhaCarteiraPage() {
                 display: false
               },
               tooltip: {
-                backgroundColor: '#ffffff',
-                titleColor: '#20233a',
-                bodyColor: '#565c7d',
-                borderColor: '#e6e8f2',
+                backgroundColor: '#FFFFFF',
+                titleColor: '#123044',
+                bodyColor: '#3F515C',
+                borderColor: '#DDE1E3',
                 borderWidth: 1,
-                padding: 10,
+                padding: 12,
                 callbacks: {
-                  label: (item: any) => item.dataset.label + ': ' + item.parsed.y.toFixed(2) + '%',
+                  label: (item: any) => item.dataset.label + ': ' + Number(item.parsed.y).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%',
                 }
               }
             },
             scales: {
-              x: { ticks: { color: '#667085', maxTicksLimit: 12 }, grid: { color: '#e4e0d7' } },
+              x: { ticks: { color: '#5B6B75', font: { size: 12, family: 'Inter, system-ui, sans-serif' }, maxTicksLimit: 12 }, grid: { color: '#E6EAEC' } },
               y: { 
                 ticks: { 
-                  color: '#667085', 
-                  callback: function(value: any) { return value.toFixed(1) + '%'; }
+                  color: '#5B6B75',
+                  font: { size: 12, family: 'Inter, system-ui, sans-serif' },
+                  callback: function(value: any) { return Number(value).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'; }
                 }, 
-                grid: { color: '#e4e0d7' }, 
+                grid: { color: '#E6EAEC' }, 
               },
             }
           }
@@ -2442,7 +2443,7 @@ export default function MinhaCarteiraPage() {
             let html = `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">`;
             html += `<div>Total alocado: <b style="color:${color}">${curWeight.toFixed(1)}%</b>`;
             if (curAmount > 0) {
-              html += ` · Patrimônio Total: <b style="color:#1f674f">R$ ${Math.round(curAmount).toLocaleString('pt-BR')}</b>`;
+              html += ` · Patrimônio Total: <b style="color:#2B6E76">R$ ${Math.round(curAmount).toLocaleString('pt-BR')}</b>`;
             }
             if (Math.abs(curWeight - 100) > 1) {
               html += ' — confira antes de confirmar';
@@ -2457,15 +2458,15 @@ export default function MinhaCarteiraPage() {
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
                   <div>
                     <div style="display:flex; align-items:center; gap:6px;">
-                      <span style="font-size:10.5px; font-weight:800; color:#15803d; text-transform:uppercase; letter-spacing:0.06em;">Rentabilidade Consolidada da Carteira (Base: 12 Meses)</span>
-                      <span style="background:#15803d; color:#fff; font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:12px;">Validado ✓</span>
+                      <span style="font-size:12px; font-weight:600; color:#15803d; text-transform:uppercase; letter-spacing:0.06em;">Rentabilidade Consolidada da Carteira (Base: 12 Meses)</span>
+                      <span style="background:#15803d; color:#fff; font-size:9.5px; font-weight:600; padding:2px 7px; border-radius:12px;">Validado ✓</span>
                     </div>
-                    <div style="font-size:18px; font-weight:800; color:#14532d; margin-top:3px;">
+                    <div style="font-size:18px; font-weight:600; color:#14532d; margin-top:3px;">
                       ${annualWeighted.toFixed(2)}% <span style="font-size:13px; font-weight:600; color:#166534;">ao ano</span>
-                      <span style="font-size:13.5px; color:#15803d; font-weight:700; margin-left:8px;">(${monthlyWeighted.toFixed(2)}% ao mês · ~${cdiPct.toFixed(0)}% do CDI)</span>
+                      <span style="font-size:13.5px; color:#15803d; font-weight:600; margin-left:8px;">(${monthlyWeighted.toFixed(2)}% ao mês · ~${cdiPct.toFixed(0)}% do CDI)</span>
                     </div>
                   </div>
-                  <div style="font-size:11.5px; color:#166534; font-weight:600; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #bbf7d0;">
+                  <div style="font-size:12px; color:#166534; font-weight:600; background:#fff; padding:6px 10px; border-radius:12px; border:1px solid #bbf7d0;">
                     ${doc12m ? `Rentabilidade do relatório: <b>${doc12m.toFixed(2)}% a.a.</b> (12M)` : 'Média ponderada individual conferida'}
                   </div>
                 </div>
@@ -2477,10 +2478,10 @@ export default function MinhaCarteiraPage() {
               const preview = mHist.slice(0, 8);
               html += `
                 <div style="border-top:1px dashed #bbf7d0; margin-top:4px; padding-top:8px;">
-                  <div style="font-size:11px; font-weight:700; color:#166534; margin-bottom:6px;">Histórico Real dos Últimos Meses (extraído do documento para a curva do gráfico):</div>
+                  <div style="font-size:12px; font-weight:600; color:#166534; margin-bottom:6px;">Histórico Real dos Últimos Meses (extraído do documento para a curva do gráfico):</div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     ${preview.map((m: any) => `
-                      <span style="background:#fff; border:1px solid #bbf7d0; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:600; color:#14532d;">
+                      <span style="background:#fff; border:1px solid #bbf7d0; padding:2px 7px; border-radius:12px; font-size:12px; font-weight:600; color:#14532d;">
                         ${m.date}: <b style="color:${m.returnPct >= 0 ? '#15803d' : '#b91c1c'};">${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%</b>
                       </span>
                     `).join('')}
@@ -2495,10 +2496,10 @@ export default function MinhaCarteiraPage() {
             const entries = Object.entries(byIdx).filter(([, v]) => v > 0);
             if (entries.length > 0) {
               html += `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; align-items:center;">`;
-              html += `<span style="font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase;">Composição por Indexador:</span>`;
+              html += `<span style="font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase;">Composição por Indexador:</span>`;
               entries.forEach(([name, val]) => {
                 const pct = curAmount > 0 ? ((val / curAmount) * 100).toFixed(1) : '0.0';
-                html += `<span style="background:#fff; border:1px solid var(--border); padding:3px 8px; border-radius:6px; font-size:11.5px; font-weight:600; color:var(--text);">`;
+                html += `<span style="background:#fff; border:1px solid var(--border); padding:3px 8px; border-radius:12px; font-size:12px; font-weight:600; color:var(--text);">`;
                 html += `<b>${name}</b>: R$ ${Math.round(val).toLocaleString('pt-BR')} (${pct}%)`;
                 html += `</span>`;
               });
@@ -2836,58 +2837,58 @@ export default function MinhaCarteiraPage() {
         <div className="max-w-[1400px] mx-auto px-4 md:px-8 pt-8 pb-4">
             <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1f674f] mb-2">
+                  <div className="arvo-eyebrow mb-2">
                     {greeting}, {data.userName}
                   </div>
-                  <h1 className="text-2xl sm:text-3xl font-extrabold text-dash-text tracking-tight mb-1">
+                  <h1 className="font-display text-[28px] sm:text-[32px] font-semibold text-[var(--arvo-ink)] tracking-[-0.02em] leading-[1.12] mb-1">
                     Minha carteira
                   </h1>
-                  <div className="text-sm text-dash-text-muted max-w-2xl leading-relaxed">
+                  <div className="text-base text-[var(--arvo-muted)] max-w-[64ch] leading-relaxed">
                     Importe sua posição atual, organize os ativos e compare alternativas em um só lugar.
                   </div>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     <Link
                         href="/dashboard/analise-carteiras"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#1f674f]/30 bg-[#e8f3ee] hover:bg-[#d5e8de] text-xs font-bold text-[#1f674f] shadow-2xs transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[var(--arvo-line)] bg-[var(--arvo-primary-tint)] hover:opacity-90 text-xs font-semibold text-[var(--arvo-primary)] transition-colors"
                     >
-                        <BarChart3 className="w-3.5 h-3.5" />
+                        <BarChart3 className="w-4 h-4" />
                         Análise Detalhada
                     </Link>
-                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[#cee2d9] bg-[#edf6f2] px-3 py-1.5 text-xs font-semibold text-[#1f674f]">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Alterações salvas
+                    <div className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--arvo-line)] bg-[var(--arvo-positive-tint)] px-3.5 py-2 text-xs font-semibold text-[var(--arvo-positive)]">
+                        <ShieldCheck className="w-4 h-4" /> Alterações salvas
                     </div>
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5">
-                <div className="bg-dash-surface border border-dash-border rounded-2xl p-3.5 sm:p-5 shadow-xs">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-dash-text-light uppercase tracking-[0.06em] mb-1">
-                        <Wallet className="w-3 h-3 text-[#1f674f]" /> Patrimônio Total
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div className="bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] p-4 sm:p-5 shadow-[var(--arvo-shadow)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em] mb-1">
+                        <Wallet className="w-4 h-4 text-[var(--arvo-primary)]" /> Patrimônio Total
                     </div>
                     <EditableMetric
                         label="Patrimônio Total"
                         value={data.totalCarteira}
                         onSave={v => saveProfile({ totalCarteira: v })}
                     />
-                    <div className="text-[10px] sm:text-[11px] text-dash-text-light mt-1 truncate">Carteira + saldo + reserva</div>
+                    <div className="text-xs text-[var(--arvo-muted)] mt-1 truncate">Carteira + saldo + reserva</div>
                 </div>
 
-                <div className="bg-dash-surface border border-dash-border rounded-2xl p-3.5 sm:p-5 shadow-xs">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-dash-text-light uppercase tracking-[0.06em] mb-1">
-                        <PiggyBank className="w-3 h-3 text-[#1f674f]" /> Aporte Mensal
+                <div className="bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] p-4 sm:p-5 shadow-[var(--arvo-shadow)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em] mb-1">
+                        <PiggyBank className="w-4 h-4 text-[var(--arvo-primary)]" /> Aporte Mensal
                     </div>
                     <EditableMetric
                         label="Aporte Mensal"
                         value={data.monthlyContribution}
                         onSave={v => savePlan({ monthlyContribution: v })}
                     />
-                    <div className="text-[10px] sm:text-[11px] text-dash-text-light mt-1 truncate">Definido no Planejamento</div>
+                    <div className="text-xs text-[var(--arvo-muted)] mt-1 truncate">Definido no Planejamento</div>
                 </div>
 
-                <div className="bg-dash-surface border border-dash-border rounded-2xl p-3.5 sm:p-5 shadow-xs">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-dash-text-light uppercase tracking-[0.06em] mb-1">
-                        <TrendingUp className="w-3 h-3 text-[#1f674f]" /> Retorno Est.
+                <div className="bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] p-4 sm:p-5 shadow-[var(--arvo-shadow)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em] mb-1">
+                        <TrendingUp className="w-4 h-4 text-[var(--arvo-primary)]" /> Retorno Est.
                     </div>
                     <EditableMetric
                         label="Retorno Estimado"
@@ -2896,21 +2897,21 @@ export default function MinhaCarteiraPage() {
                         prefix=""
                         suffix="% a.a."
                     />
-                    <div className="text-[10px] sm:text-[11px] text-dash-text-light mt-1 truncate" title={data.returnSource || "Rentabilidade nominal"}>
+                    <div className="text-xs text-[var(--arvo-muted)] mt-1 truncate" title={data.returnSource || "Rentabilidade nominal"}>
                         {data.returnSource || "Rentabilidade nominal"}
                     </div>
                 </div>
 
-                <div className="bg-dash-surface border border-dash-border rounded-2xl p-3.5 sm:p-5 shadow-xs">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] text-dash-text-light uppercase tracking-[0.06em] mb-1">
-                        <BarChart3 className="w-3 h-3 text-[#1f674f]" /> Reserva
+                <div className="bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] p-4 sm:p-5 shadow-[var(--arvo-shadow)]">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em] mb-1">
+                        <BarChart3 className="w-4 h-4 text-[var(--arvo-primary)]" /> Reserva
                     </div>
                     <EditableMetric
                         label="Reserva de Emergência"
                         value={data.emergencyFund}
                         onSave={v => saveProfile({ emergencyFund: v })}
                     />
-                    <div className="text-[10px] sm:text-[11px] text-dash-text-light mt-1 truncate">Fundo de liquidez</div>
+                    <div className="text-xs text-[var(--arvo-muted)] mt-1 truncate">Fundo de liquidez</div>
                 </div>
             </div>
         </div>
@@ -2919,16 +2920,17 @@ export default function MinhaCarteiraPage() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .minha-carteira-app {
-            --bg:#f6f4ef; --panel:#ffffff; --panel2:#f0ece1; --border:#e4e0d7;
-            --text:#123044; --muted:#667085; --good:#10B981; --bad:#EF4444; --warn:#F59E0B;
-            --accent:#4fa080; --zaga:#3b82f6; --meio:#f59e0b; --ataque:#ef4444; --unk:#9aa0b8;
+            --bg:#FDFCFB; --panel:#FFFFFF; --panel2:#F5F6F4; --border:#DDE1E3;
+            --text:#123044; --muted:#5B6B75; --good:#2F8466; --bad:#B42318; --warn:#A0772F;
+            --accent:#2B6E76; --zaga:#123044; --meio:#4FA080; --ataque:#2B6E76; --unk:#8A918A;
             background: transparent; color: var(--text);
-            font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+            font-family: var(--arvo-font-sans);
+            font-variant-numeric: tabular-nums;
             min-height: 100vh;
         }
         .minha-carteira-app * { box-sizing:border-box; }
         .minha-carteira-app header { padding:32px 32px 8px 32px; max-width:1400px; margin:0 auto; }
-        .minha-carteira-app .kicker { font-size:13px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px; }
+        .minha-carteira-app .kicker { font-size:13px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px; }
         .minha-carteira-app header h1 { margin:0 0 12px 0; font-size:28px; letter-spacing:-0.02em; }
         .minha-carteira-app header p { margin:0; font-size:15px; color:var(--muted); max-width:800px; line-height:1.5; }
 
@@ -2942,12 +2944,12 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .panel-head-row h2 { margin-bottom:4px; }
         .minha-carteira-app .panel-head-row .sub { margin-bottom:0; }
 
-        .minha-carteira-app .reset-link { flex:0 0 auto; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:8px 12px; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap; min-height:36px; }
+        .minha-carteira-app .reset-link { flex:0 0 auto; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:12px; padding:8px 12px; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap; min-height:36px; }
         .minha-carteira-app .reset-link:hover { color:var(--bad); border-color:var(--bad); }
         .minha-carteira-app .autosave-note { margin:0 0 14px 0; font-size:12px; color:var(--good); font-weight:600; }
 
-        .minha-carteira-app .chart-period-tabs { display:flex; background:var(--panel2); border-radius:8px; padding:4px; gap:4px; flex-wrap:wrap; }
-        .minha-carteira-app .cp-tab { background:transparent; border:none; border-radius:6px; padding:6px 12px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; transition:all .2s; }
+        .minha-carteira-app .chart-period-tabs { display:flex; background:var(--panel2); border-radius:12px; padding:4px; gap:4px; flex-wrap:wrap; }
+        .minha-carteira-app .cp-tab { background:transparent; border:none; border-radius:12px; padding:6px 12px; font-size:12px; font-weight:600; color:var(--muted); cursor:pointer; transition:all .2s; }
         .minha-carteira-app .cp-tab:hover { color:var(--text); }
         .minha-carteira-app .cp-tab.active { background:var(--panel); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,0.06); }
 
@@ -2980,7 +2982,7 @@ export default function MinhaCarteiraPage() {
           border-width:2px;
           opacity:1;
           box-shadow:0 2px 6px rgba(0,0,0,0.08);
-          font-weight:700;
+          font-weight:600;
         }
         .minha-carteira-app .bench-chip .dot {
           width:10px;
@@ -3017,42 +3019,42 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .lb-item { display:flex; align-items:center; gap:10px; background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:10px 14px; min-width:220px; }
         .minha-carteira-app .lb-medal { font-size:19px; }
         .minha-carteira-app .lb-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
-        .minha-carteira-app .lb-name { font-weight:700; font-size:14px; color:var(--text); }
+        .minha-carteira-app .lb-name { font-weight:600; font-size:14px; color:var(--text); }
         .minha-carteira-app .lb-sub { font-size:12px; color:var(--muted); }
-        .minha-carteira-app .lb-val { margin-left:auto; text-align:right; font-size:15px; font-weight:700; }
+        .minha-carteira-app .lb-val { margin-left:auto; text-align:right; font-size:15px; font-weight:600; }
 
         .minha-carteira-app .portfolios-row { display:flex; gap:20px; overflow-x:auto; padding-bottom:12px; }
         .minha-carteira-app .p-card { background:var(--panel); border:1px solid var(--border); border-radius:16px; border-top:6px solid var(--border); min-width:300px; max-width:100%; flex: 1 0 300px; padding:20px 22px; display:flex; flex-direction:column; gap:16px; overflow:hidden; box-shadow:0 2px 8px rgba(18,48,68,0.04); transition:box-shadow .2s ease, border-color .2s ease, transform .2s ease; }
         .minha-carteira-app .p-card:hover { transform: translateY(-2px); box-shadow:0 8px 16px rgba(18,48,68,0.06); }
         .minha-carteira-app .p-card.is-target { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-        .minha-carteira-app .p-card .p-target-flag { font-size:11px; font-weight:700; color:var(--accent); letter-spacing:.03em; display:flex; align-items:center; gap:4px; }
+        .minha-carteira-app .p-card .p-target-flag { font-size:12px; font-weight:600; color:var(--accent); letter-spacing:.03em; display:flex; align-items:center; gap:4px; }
         .minha-carteira-app .p-card .p-head { display:flex; align-items:center; gap:10px; }
-        .minha-carteira-app .p-card .p-head input.pname { background:transparent; border:none; color:var(--text); font-size:18px; font-weight:700; width:100%; padding:4px 6px; border-radius:6px; }
+        .minha-carteira-app .p-card .p-head input.pname { background:transparent; border:none; color:var(--text); font-size:18px; font-weight:600; width:100%; padding:4px 6px; border-radius:12px; }
         .minha-carteira-app .p-card .p-head input.pname:focus { background:var(--panel2); outline:1px solid var(--border); }
         .minha-carteira-app .p-card .p-actions { display:flex; gap:8px; }
-        .minha-carteira-app .iconbtn { background:var(--panel2); border:1px solid var(--border); color:var(--muted); border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; min-width:36px; min-height:36px; }
+        .minha-carteira-app .iconbtn { background:var(--panel2); border:1px solid var(--border); color:var(--muted); border-radius:12px; padding:6px 10px; cursor:pointer; font-size:13px; min-width:36px; min-height:36px; }
         .minha-carteira-app .iconbtn:hover { color:var(--text); border-color:#c7cbe0; }
 
-        .minha-carteira-app .alloc-bar-outer { height:10px; border-radius:6px; background:var(--panel2); overflow:hidden; border:1px solid var(--border); }
+        .minha-carteira-app .alloc-bar-outer { height:10px; border-radius:12px; background:var(--panel2); overflow:hidden; border:1px solid var(--border); }
         .minha-carteira-app .alloc-bar-inner { height:100%; transition:width .25s ease, background .25s ease; }
         .minha-carteira-app .alloc-label { font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:6px; }
 
         .minha-carteira-app .pt-total-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
         .minha-carteira-app .pt-total-label { font-size:12.5px; color:var(--muted); }
-        .minha-carteira-app .pt-total-inputwrap { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border); border-radius:8px; padding:5px 10px; }
+        .minha-carteira-app .pt-total-inputwrap { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border); border-radius:12px; padding:5px 10px; }
         .minha-carteira-app .pt-total-prefix { font-size:13px; color:var(--muted); }
-        .minha-carteira-app .pt-total-input { border:none; background:transparent; font-size:13.5px; font-weight:700; color:var(--text); width:100px; text-align:right; outline:none; }
+        .minha-carteira-app .pt-total-input { border:none; background:transparent; font-size:13.5px; font-weight:600; color:var(--text); width:100px; text-align:right; outline:none; }
 
         .minha-carteira-app .holding { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
         .minha-carteira-app .holding-top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
         .minha-carteira-app .holding-name { font-size:14px; font-weight:600; line-height:1.25; color:var(--text); min-width:0; overflow-wrap:break-word; }
-        .minha-carteira-app .holding-w { font-size:14px; font-weight:700; min-width:44px; text-align:right; color:var(--accent); }
+        .minha-carteira-app .holding-w { font-size:14px; font-weight:600; min-width:44px; text-align:right; color:var(--accent); }
         .minha-carteira-app .holding-editrow { display:flex; gap:10px; margin-top:10px; }
         .minha-carteira-app .holding-field { display:flex; align-items:center; gap:6px; background:#fff; border:1px solid var(--border); border-radius:7px; padding:5px 9px; flex:1; min-width:0; }
         .minha-carteira-app .holding-field-label { font-size:12px; color:var(--muted); font-weight:600; flex:0 0 auto; }
         .minha-carteira-app .holding-w-input, .minha-carteira-app .holding-amt-input { border:none; outline:none; font-size:13.5px; width:100%; min-width:0; color:var(--text); text-align:right; background:transparent; }
         .minha-carteira-app .holding-meta { display:flex; gap:8px; margin-top:8px; align-items:center; }
-        .minha-carteira-app .pill { font-size:11px; padding:3px 10px; border-radius:20px; font-weight:700; color:#fff; }
+        .minha-carteira-app .pill { font-size:12px; padding:3px 10px; border-radius:20px; font-weight:600; color:#fff; }
         .minha-carteira-app .holding input[type=range] { 
           -webkit-appearance: none; 
           width: 100%; 
@@ -3065,7 +3067,7 @@ export default function MinhaCarteiraPage() {
           width: 100%; 
           height: 6px; 
           background: linear-gradient(to right, var(--c, var(--accent)) var(--val, 0%), #e6e8f2 var(--val, 0%));
-          border-radius: 6px; 
+          border-radius:12px; 
           border: none;
         }
         .minha-carteira-app .holding input[type=range]::-webkit-slider-thumb {
@@ -3087,17 +3089,17 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .rm:hover { color:var(--bad); }
 
         .minha-carteira-app .add-row { display:flex; gap:6px; flex-wrap:wrap; }
-        .minha-carteira-app select.fund-select { flex:1 1 0; min-width:0; max-width:100%; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px; font-size:13px; overflow:hidden; text-overflow:ellipsis; }
-        .minha-carteira-app .add-btn { flex:0 0 auto; background:var(--accent); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:13px; font-weight:700; cursor:pointer; white-space:nowrap; }
+        .minha-carteira-app select.fund-select { flex:1 1 0; min-width:0; max-width:100%; background:#fff; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:9px; font-size:13px; overflow:hidden; text-overflow:ellipsis; }
+        .minha-carteira-app .add-btn { flex:0 0 auto; background:var(--accent); color:#fff; border:none; border-radius:12px; padding:9px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
         .minha-carteira-app .add-btn:hover { background:#3d5adf; }
         .minha-carteira-app .add-btn:disabled { background:#c6cdf0; cursor:not-allowed; }
-        .minha-carteira-app .btn-add-manual-direct { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:#f8fafc; color:#334155; border:1.5px dashed #cbd5e1; border-radius:8px; padding:8px 12px; font-size:12.5px; cursor:pointer; transition:all .15s ease; box-sizing:border-box; }
+        .minha-carteira-app .btn-add-manual-direct { width:100%; display:flex; align-items:center; justify-content:center; gap:6px; background:#f8fafc; color:#334155; border:1.5px dashed #cbd5e1; border-radius:12px; padding:8px 12px; font-size:12.5px; cursor:pointer; transition:all .15s ease; box-sizing:border-box; }
         .minha-carteira-app .btn-add-manual-direct:hover { background:#f1f5f9; border-color:#64748b; color:#0f172a; }
 
         .minha-carteira-app .headline { display:flex; gap:18px; border-top:1px solid var(--border); padding-top:12px; margin-top:2px; }
         .minha-carteira-app .headline .hl { flex:1; }
-        .minha-carteira-app .headline .hl-label { font-size:11.5px; color:var(--muted); margin-bottom:2px; }
-        .minha-carteira-app .headline .hl-val { font-size:20px; font-weight:800; }
+        .minha-carteira-app .headline .hl-label { font-size:12px; color:var(--muted); margin-bottom:2px; }
+        .minha-carteira-app .headline .hl-val { font-size:20px; font-weight:600; }
 
         .minha-carteira-app details.more { margin-top:2px; }
         .minha-carteira-app details.more summary { cursor:pointer; font-size:12.5px; color:var(--accent); font-weight:600; list-style:none; user-select:none; }
@@ -3107,11 +3109,11 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .mini-list { display:flex; flex-direction:column; gap:5px; margin-top:8px; font-size:12.5px; }
         .minha-carteira-app .mini-row { display:flex; justify-content:space-between; }
         .minha-carteira-app .mini-row .m-label { color:var(--muted); }
-        .minha-carteira-app .mini-row .m-val { font-weight:700; }
+        .minha-carteira-app .mini-row .m-val { font-weight:600; }
 
         .minha-carteira-app .empty-hint { font-size:12.5px; color:var(--muted); text-align:center; padding:16px 8px; border:1.5px dashed var(--border); border-radius:12px; }
 
-        .minha-carteira-app .new-card { display:flex; align-items:center; justify-content:center; min-width:150px; max-width:150px; flex:0 0 150px; border:2px dashed var(--border); border-radius:16px; cursor:pointer; color:var(--muted); font-weight:700; font-size:14px; text-align:center; transition:all .2s; }
+        .minha-carteira-app .new-card { display:flex; align-items:center; justify-content:center; min-width:150px; max-width:150px; flex:0 0 150px; border:2px dashed var(--border); border-radius:16px; cursor:pointer; color:var(--muted); font-weight:600; font-size:14px; text-align:center; transition:all .2s; }
         .minha-carteira-app .new-card:hover { border-color:var(--accent); color:var(--accent); background:#f6f8ff; }
 
         .minha-carteira-app .notes { font-size:13px; color:var(--text); line-height:1.6; }
@@ -3125,13 +3127,13 @@ export default function MinhaCarteiraPage() {
 
         .minha-carteira-app .mc-main-layout { display:flex; gap:24px; align-items:flex-start; }
         .minha-carteira-app .mc-asset-sidebar { width:320px; flex:0 0 320px; min-width:0; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow-y:auto; background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:24px 20px; box-sizing:border-box; z-index:10; box-shadow:0 4px 12px rgba(18,48,68,0.03); }
-        .minha-carteira-app .mc-asset-sidebar h2 { margin:0 0 4px 0; font-size:15px; font-weight:700; }
+        .minha-carteira-app .mc-asset-sidebar h2 { margin:0 0 4px 0; font-size:15px; font-weight:600; }
         .minha-carteira-app .mc-asset-sidebar .sub { margin:0 0 16px 0; font-size:12px; color:var(--muted); line-height:1.5; }
         .minha-carteira-app .mc-main-col { flex:1; min-width:0; }
 
-        .minha-carteira-app .target-select-wrap { font-size:11.5px; color:var(--muted); margin-bottom:12px; }
-        .minha-carteira-app .target-select-wrap select { width:100%; margin-top:6px; padding:9px 10px; border:1px solid var(--border); border-radius:8px; font-size:13px; background:#fff; color:var(--text); }
-        .minha-carteira-app #assetSearch { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:13px; margin-bottom:12px; box-sizing:border-box; }
+        .minha-carteira-app .target-select-wrap { font-size:12px; color:var(--muted); margin-bottom:12px; }
+        .minha-carteira-app .target-select-wrap select { width:100%; margin-top:6px; padding:9px 10px; border:1px solid var(--border); border-radius:12px; font-size:13px; background:#fff; color:var(--text); }
+        .minha-carteira-app #assetSearch { width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:12px; font-size:13px; margin-bottom:12px; box-sizing:border-box; }
         .minha-carteira-app .filter-chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
         .minha-carteira-app .chip { font-size:12px; padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--panel2); color:var(--muted); cursor:pointer; font-weight:600; }
         .minha-carteira-app .chip.active { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -3142,26 +3144,26 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .asset-card.dragging { opacity:0.45; }
         .minha-carteira-app .asset-card.added { opacity:0.55; }
         .minha-carteira-app .asset-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-        .minha-carteira-app .asset-add-btn { background:var(--accent); color:#fff; border:none; border-radius:8px; width:34px; height:34px; font-size:15px; cursor:pointer; line-height:1; flex:0 0 auto; }
+        .minha-carteira-app .asset-add-btn { background:var(--accent); color:#fff; border:none; border-radius:12px; width:34px; height:34px; font-size:15px; cursor:pointer; line-height:1; flex:0 0 auto; }
         .minha-carteira-app .asset-add-btn:hover { background:#3d5adf; }
         .minha-carteira-app .asset-add-btn:disabled { background:#c6cdf0; cursor:not-allowed; }
-        .minha-carteira-app .asset-name { font-size:13.5px; font-weight:700; margin-top:8px; overflow-wrap:break-word; color:var(--text); }
+        .minha-carteira-app .asset-name { font-size:13.5px; font-weight:600; margin-top:8px; overflow-wrap:break-word; color:var(--text); }
         .minha-carteira-app .asset-gestora { font-size:12px; color:var(--muted); margin-top:2px; }
-        .minha-carteira-app .asset-stats { display:flex; gap:12px; margin-top:10px; font-size:11px; color:var(--muted); flex-wrap:wrap; }
-        .minha-carteira-app .asset-stats b { font-weight:700; }
+        .minha-carteira-app .asset-stats { display:flex; gap:12px; margin-top:10px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+        .minha-carteira-app .asset-stats b { font-weight:600; }
 
         .minha-carteira-app .p-card.dragover { border-color:var(--accent); box-shadow:0 0 0 2px rgba(79,109,245,0.25); }
 
         .minha-carteira-app .rec-builder-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-        .minha-carteira-app .rec-builder-row select { background:#fff; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 9px; font-size:12.5px; }
-        .minha-carteira-app .rec-build-btn { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+        .minha-carteira-app .rec-builder-row select { background:#fff; color:var(--text); border:1px solid var(--border); border-radius:12px; padding:8px 9px; font-size:12.5px; }
+        .minha-carteira-app .rec-build-btn { background:var(--accent); color:#fff; border:none; border-radius:12px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap; }
         .minha-carteira-app .rec-build-btn:hover { background:#3d5adf; }
-        .minha-carteira-app .rec-builder-hint { font-size:11.5px; color:var(--muted); line-height:1.5; }
+        .minha-carteira-app .rec-builder-hint { font-size:12px; color:var(--muted); line-height:1.5; }
 
         .minha-carteira-app .action-toggle { margin-bottom:12px; }
-        .minha-carteira-app .action-toggle summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:11px 14px; font-size:13px; font-weight:700; color:var(--text); user-select:none; }
+        .minha-carteira-app .action-toggle summary { cursor:pointer; list-style:none; display:flex; align-items:center; gap:8px; background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:11px 14px; font-size:13px; font-weight:600; color:var(--text); user-select:none; }
         .minha-carteira-app .action-toggle summary::-webkit-details-marker { display:none; }
-        .minha-carteira-app .action-toggle summary::after { content:'Abrir ▸'; margin-left:auto; color:var(--accent); font-size:11.5px; font-weight:700; }
+        .minha-carteira-app .action-toggle summary::after { content:'Abrir ▸'; margin-left:auto; color:var(--accent); font-size:12px; font-weight:600; }
         .minha-carteira-app .action-toggle[open] summary::after { content:'Fechar ▾'; }
         .minha-carteira-app .action-toggle[open] summary { border-radius:10px 10px 0 0; }
         .minha-carteira-app .action-toggle summary:hover { border-color:var(--accent); }
@@ -3169,12 +3171,12 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .import-builder-row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
         .minha-carteira-app .import-builder input[type=file] { font-size:12px; max-width:100%; }
         .minha-carteira-app .import-or { font-size:12px; color:var(--muted); }
-        .minha-carteira-app .import-textarea { width:100%; min-height:64px; resize:vertical; border:1px solid var(--border); border-radius:8px; padding:8px 9px; font-size:12.5px; font-family:inherit; background:#fff; color:var(--text); box-sizing:border-box; }
-        .minha-carteira-app .import-btn { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+        .minha-carteira-app .import-textarea { width:100%; min-height:64px; resize:vertical; border:1px solid var(--border); border-radius:12px; padding:8px 9px; font-size:12.5px; font-family:inherit; background:#fff; color:var(--text); box-sizing:border-box; }
+        .minha-carteira-app .import-btn { background:var(--accent); color:#fff; border:none; border-radius:12px; padding:8px 14px; font-size:12.5px; font-weight:600; cursor:pointer; white-space:nowrap; }
         .minha-carteira-app .import-btn:hover { background:#3d5adf; }
-        .minha-carteira-app .import-builder-hint { font-size:11.5px; color:var(--muted); line-height:1.5; }
-        .minha-carteira-app .import-builder-warn { font-size:12.5px; color:var(--warn); background:#fff7ed; border:1px solid #fde3c4; border-radius:8px; padding:9px 12px; margin:0 0 10px 0; font-weight:600; }
-        .minha-carteira-app .import-review-warn { font-size:11.5px; color:var(--warn); margin:-4px 0 8px 0; }
+        .minha-carteira-app .import-builder-hint { font-size:12px; color:var(--muted); line-height:1.5; }
+        .minha-carteira-app .import-builder-warn { font-size:12.5px; color:var(--warn); background:#fff7ed; border:1px solid #fde3c4; border-radius:12px; padding:9px 12px; margin:0 0 10px 0; font-weight:600; }
+        .minha-carteira-app .import-review-warn { font-size:12px; color:var(--warn); margin:-4px 0 8px 0; }
 
         .minha-carteira-app .import-modal { position:fixed; inset:0; background:rgba(20,22,40,0.45); z-index:1000; display:none; align-items:center; justify-content:center; padding:20px; }
         .minha-carteira-app .import-modal-inner { background:var(--panel); border-radius:16px; max-width:960px; width:100%; max-height:88vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 12px 40px rgba(20,22,40,0.25); }
@@ -3182,74 +3184,74 @@ export default function MinhaCarteiraPage() {
         .minha-carteira-app .import-modal-header h3 { margin:0; font-size:16px; }
         .minha-carteira-app .import-modal-body { padding:14px 20px; overflow-y:auto; flex:1; }
         .minha-carteira-app .import-name-label { font-size:12.5px; color:var(--muted); display:flex; flex-direction:column; gap:4px; margin-bottom:10px; }
-        .minha-carteira-app .import-name-label input { padding:8px 9px; border:1px solid var(--border); border-radius:8px; font-size:13px; color:var(--text); }
-        .minha-carteira-app .import-review-total { font-size:13px; margin-bottom:12px; padding:10px 14px; background:var(--panel2); border-radius:8px; border:1px solid var(--border); }
-        .minha-carteira-app .import-review-header-row { display:grid; grid-template-columns:1.3fr 130px 115px 105px 55px 1.15fr 80px 28px; gap:6px; align-items:center; font-size:10.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:0 4px 6px; border-bottom:1px solid var(--border); margin-bottom:4px; }
+        .minha-carteira-app .import-name-label input { padding:8px 9px; border:1px solid var(--border); border-radius:12px; font-size:13px; color:var(--text); }
+        .minha-carteira-app .import-review-total { font-size:13px; margin-bottom:12px; padding:10px 14px; background:var(--panel2); border-radius:12px; border:1px solid var(--border); }
+        .minha-carteira-app .import-review-header-row { display:grid; grid-template-columns:1.3fr 130px 115px 105px 55px 1.15fr 80px 28px; gap:6px; align-items:center; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:0 4px 6px; border-bottom:1px solid var(--border); margin-bottom:4px; }
         .minha-carteira-app .import-review-rows { display:flex; flex-direction:column; gap:6px; }
         .minha-carteira-app .import-review-item { display:flex; flex-direction:column; gap:3px; }
         .minha-carteira-app .import-review-row { display:grid; grid-template-columns:1.3fr 130px 115px 105px 55px 1.15fr 80px 28px; gap:6px; align-items:center; }
-        .minha-carteira-app .import-review-row input, .minha-carteira-app .import-review-row select { padding:7px 8px; border:1px solid var(--border); border-radius:8px; font-size:12px; color:var(--text); background:#fff; min-width:0; }
-        .minha-carteira-app .import-add-row-btn { margin-top:10px; background:transparent; border:1.5px dashed var(--border); color:var(--muted); border-radius:8px; padding:7px 12px; font-size:12px; cursor:pointer; }
+        .minha-carteira-app .import-review-row input, .minha-carteira-app .import-review-row select { padding:7px 8px; border:1px solid var(--border); border-radius:12px; font-size:12px; color:var(--text); background:#fff; min-width:0; }
+        .minha-carteira-app .import-add-row-btn { margin-top:10px; background:transparent; border:1.5px dashed var(--border); color:var(--muted); border-radius:12px; padding:7px 12px; font-size:12px; cursor:pointer; }
         .minha-carteira-app .import-add-row-btn:hover { color:var(--accent); border-color:var(--accent); }
         .minha-carteira-app .import-modal-footer { padding:14px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; }
 
-        .minha-carteira-app .p-tag-pill { font-size:10px; font-weight:800; padding:2px 8px; border-radius:20px; color:#fff; flex:0 0 auto; }
+        .minha-carteira-app .p-tag-pill { font-size:12px; font-weight:600; padding:2px 8px; border-radius:20px; color:#fff; flex:0 0 auto; }
         .minha-carteira-app .p-tag-pill.tag-antes { background:#767c99; }
         .minha-carteira-app .p-tag-pill.tag-depois { background:var(--accent); }
 
         .minha-carteira-app .before-after-box { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
         .minha-carteira-app .before-after-card { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:12px 16px; }
-        .minha-carteira-app .ba-title { font-size:13px; font-weight:700; margin-bottom:8px; }
+        .minha-carteira-app .ba-title { font-size:13px; font-weight:600; margin-bottom:8px; }
         .minha-carteira-app .ba-row { display:grid; grid-template-columns:1fr 70px 20px 70px; gap:6px; align-items:center; font-size:12.5px; margin-bottom:4px; }
         .minha-carteira-app .ba-label { color:var(--muted); }
-        .minha-carteira-app .ba-val { font-weight:700; text-align:right; }
+        .minha-carteira-app .ba-val { font-weight:600; text-align:right; }
         .minha-carteira-app .ba-arrow { text-align:center; color:var(--muted); }
 
         .minha-carteira-app .workflow-panel { padding:0; overflow:hidden; border-color:#d7e3dc; }
         .minha-carteira-app .workflow-head { padding:22px 24px 18px; background:linear-gradient(135deg,#f5faf7 0%,#edf5f1 100%); border-bottom:1px solid #d7e3dc; }
-        .minha-carteira-app .section-kicker { margin-bottom:7px; color:#1f674f; font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+        .minha-carteira-app .section-kicker { margin-bottom:7px; color:#2B6E76; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; }
         .minha-carteira-app .workflow-head h2 { margin:0 0 6px; font-size:20px; letter-spacing:-.01em; }
         .minha-carteira-app .workflow-head p { max-width:720px; margin:0; color:var(--muted); font-size:13.5px; line-height:1.55; }
         .minha-carteira-app .workflow-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:18px; border:1px solid #d7e3dc; border-radius:12px; background:rgba(255,255,255,.72); overflow:hidden; }
-        .minha-carteira-app .workflow-step { display:flex; align-items:center; gap:10px; min-width:0; padding:11px 13px; border-right:1px solid #d7e3dc; color:var(--muted); font-size:11.5px; font-weight:650; }
+        .minha-carteira-app .workflow-step { display:flex; align-items:center; gap:10px; min-width:0; padding:11px 13px; border-right:1px solid #d7e3dc; color:var(--muted); font-size:12px; font-weight:650; }
         .minha-carteira-app .workflow-step:last-child { border-right:0; }
-        .minha-carteira-app .workflow-step b { display:grid; place-items:center; width:24px; height:24px; flex:0 0 auto; border-radius:50%; background:#1f674f; color:#fff; font-size:11px; }
+        .minha-carteira-app .workflow-step b { display:grid; place-items:center; width:24px; height:24px; flex:0 0 auto; border-radius:50%; background:#2B6E76; color:#fff; font-size:12px; }
         .minha-carteira-app .workflow-actions { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(300px,.84fr); gap:16px; padding:20px 24px 24px; }
         .minha-carteira-app .action-card { min-width:0; padding:20px; border:1px solid var(--border); border-radius:14px; background:#fff; }
         .minha-carteira-app .action-card.primary { border-color:#bcd6ca; box-shadow:0 6px 18px rgba(31,103,79,.07); }
         .minha-carteira-app .action-card-head { display:flex; align-items:flex-start; gap:12px; margin-bottom:16px; }
-        .minha-carteira-app .action-card-icon { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border-radius:11px; background:#e8f3ee; color:#1f674f; }
+        .minha-carteira-app .action-card-icon { display:grid; place-items:center; width:38px; height:38px; flex:0 0 auto; border-radius:11px; background:#e8f3ee; color:#2B6E76; }
         .minha-carteira-app .action-card h3 { margin:0 0 4px; color:var(--text); font-size:15.5px; }
         .minha-carteira-app .action-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.5; }
-        .minha-carteira-app .action-badge { margin-left:auto; padding:4px 8px; border-radius:999px; background:#e8f3ee; color:#1f674f; font-size:9.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; }
+        .minha-carteira-app .action-badge { margin-left:auto; padding:4px 8px; border-radius:999px; background:#e8f3ee; color:#2B6E76; font-size:9.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; }
         .minha-carteira-app .file-input-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
         .minha-carteira-app .import-dropzone { display:flex; align-items:center; gap:12px; min-height:84px; padding:14px 16px; border:1.5px dashed #a8c8b8; border-radius:12px; background:#f8fbf9; cursor:pointer; transition:border-color .2s,background .2s,box-shadow .2s; }
-        .minha-carteira-app .import-dropzone:hover,.minha-carteira-app .import-dropzone:focus-within { border-color:#1f674f; background:#f2f8f5; box-shadow:0 0 0 3px rgba(31,103,79,.08); }
-        .minha-carteira-app .import-dropzone.has-file { border-style:solid; border-color:#1f674f; background:#edf6f2; }
-        .minha-carteira-app .dropzone-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 auto; border-radius:10px; background:#fff; color:#1f674f; box-shadow:0 1px 4px rgba(18,48,68,.08); }
+        .minha-carteira-app .import-dropzone:hover,.minha-carteira-app .import-dropzone:focus-within { border-color:#2B6E76; background:#f2f8f5; box-shadow:0 0 0 3px rgba(31,103,79,.08); }
+        .minha-carteira-app .import-dropzone.has-file { border-style:solid; border-color:#2B6E76; background:#edf6f2; }
+        .minha-carteira-app .dropzone-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 auto; border-radius:10px; background:#fff; color:#2B6E76; box-shadow:0 1px 4px rgba(18,48,68,.08); }
         .minha-carteira-app .dropzone-text-group { display:flex; flex-direction:column; flex:1; min-width:0; }
         .minha-carteira-app .dropzone-title { color:var(--text); font-size:13px; font-weight:750; }
-        .minha-carteira-app .dropzone-remove-btn { display:inline-flex; align-items:center; gap:4px; margin-left:auto; background:#f8fafc; color:#64748b; border:1px solid #cbd5e1; border-radius:6px; padding:4px 9px; font-size:11px; font-weight:600; cursor:pointer; transition:all .2s ease; z-index:2; flex-shrink:0; }
+        .minha-carteira-app .dropzone-remove-btn { display:inline-flex; align-items:center; gap:4px; margin-left:auto; background:#f8fafc; color:#64748b; border:1px solid #cbd5e1; border-radius:12px; padding:4px 9px; font-size:12px; font-weight:600; cursor:pointer; transition:all .2s ease; z-index:2; flex-shrink:0; }
         .minha-carteira-app .dropzone-remove-btn:hover { background:#fef2f2; border-color:#fca5a5; color:#b91c1c; }
         .minha-carteira-app .import-manual-box { margin-top:14px; display:flex; flex-direction:column; gap:7px; }
         .minha-carteira-app .import-manual-header { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-        .minha-carteira-app .import-manual-icon { display:inline-flex; color:#1f674f; }
+        .minha-carteira-app .import-manual-icon { display:inline-flex; color:#2B6E76; }
         .minha-carteira-app .import-manual-title { font-size:12px; font-weight:750; color:#1e293b; }
-        .minha-carteira-app .import-manual-tip { font-size:10.5px; color:var(--muted); margin-left:auto; }
+        .minha-carteira-app .import-manual-tip { font-size:12px; color:var(--muted); margin-left:auto; }
         .minha-carteira-app .import-textarea { width:100%; min-height:88px; resize:vertical; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 13px; font-size:12.5px; font-family:inherit; background:#ffffff; color:#1e293b; box-sizing:border-box; transition:border-color .2s, box-shadow .2s; }
-        .minha-carteira-app .import-textarea:focus { outline:none; border-color:#1f674f; box-shadow:0 0 0 3px rgba(31,103,79,0.12); }
+        .minha-carteira-app .import-textarea:focus { outline:none; border-color:#2B6E76; box-shadow:0 0 0 3px rgba(31,103,79,0.12); }
         .minha-carteira-app .import-textarea::placeholder { color:#94a3b8; line-height:1.5; }
         .minha-carteira-app .import-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
-        .minha-carteira-app .import-security { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:10.5px; line-height:1.35; }
-        .minha-carteira-app .import-btn,.minha-carteira-app .rec-build-btn { min-height:40px; border-radius:9px; background:#1f674f; padding:9px 15px; color:#fff; font-size:12px; font-weight:750; }
+        .minha-carteira-app .import-security { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:12px; line-height:1.35; }
+        .minha-carteira-app .import-btn,.minha-carteira-app .rec-build-btn { min-height:40px; border-radius:9px; background:#2B6E76; padding:9px 15px; color:#fff; font-size:12px; font-weight:750; }
         .minha-carteira-app .import-btn:hover,.minha-carteira-app .rec-build-btn:hover { background:#174f3d; }
         .minha-carteira-app .import-btn:disabled { cursor:wait; opacity:.65; }
         .minha-carteira-app .import-builder-warn { margin:12px 0 0; color:#9a5b0b; background:#fff9ed; border-color:#efd8ac; line-height:1.45; }
         .minha-carteira-app .rec-builder-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
-        .minha-carteira-app .rec-field { display:flex; min-width:0; flex-direction:column; gap:5px; color:var(--muted); font-size:10.5px; font-weight:700; }
-        .minha-carteira-app .rec-builder-row select { width:100%; min-width:0; min-height:38px; border-color:#d7ded9; padding:8px 9px; font-size:11.5px; }
+        .minha-carteira-app .rec-field { display:flex; min-width:0; flex-direction:column; gap:5px; color:var(--muted); font-size:12px; font-weight:600; }
+        .minha-carteira-app .rec-builder-row select { width:100%; min-width:0; min-height:38px; border-color:#d7ded9; padding:8px 9px; font-size:12px; }
         .minha-carteira-app .rec-action-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:13px; }
-        .minha-carteira-app .rec-builder-hint { flex:1; font-size:10.5px; }
+        .minha-carteira-app .rec-builder-hint { flex:1; font-size:12px; }
         .minha-carteira-app .workspace-panel { border-color:#dedbd2; }
         .minha-carteira-app .workspace-title-row { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:6px; }
         .minha-carteira-app .workspace-title-row h2 { margin:0 0 5px; }
@@ -3463,7 +3465,7 @@ export default function MinhaCarteiraPage() {
           <div class="import-modal-inner" style="max-width:520px;">
             <div class="import-modal-header">
               <div>
-                <h3 style="margin:0; font-size:17px; font-weight:700; color:#1e293b;">Adicionar ativo manual</h3>
+                <h3 style="margin:0; font-size:17px; font-weight:600; color:#1e293b;">Adicionar ativo manual</h3>
                 <p style="margin:4px 0 0 0; font-size:12.5px; color:#64748b;">
                   Adicionar diretamente à carteira: <b id="manualAssetTargetName" style="color:#0f172a;">Carteira A</b>
                 </p>
@@ -3472,18 +3474,18 @@ export default function MinhaCarteiraPage() {
             </div>
             <div class="import-modal-body" style="padding:20px; display:flex; flex-direction:column; gap:16px;">
               <div>
-                <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">
+                <label style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px;">
                   Nome do ativo *
                 </label>
-                <input type="text" id="manualAssetName" placeholder="Ex: CDB Banco Inter 110% CDI, LCI Caixa, Vale3..." style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
-                <span id="manualAssetNameWarn" style="display:none; color:#ef4444; font-size:11.5px; margin-top:4px;">Por favor, digite o nome do ativo.</span>
+                <input type="text" id="manualAssetName" placeholder="Ex: CDB Banco Inter 110% CDI, LCI Caixa, Vale3..." style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
+                <span id="manualAssetNameWarn" style="display:none; color:#ef4444; font-size:12px; margin-top:4px;">Por favor, digite o nome do ativo.</span>
               </div>
 
               <div>
-                <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">
+                <label style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px;">
                   Classe / Indexador
                 </label>
-                <select id="manualAssetIndexador" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; background:#fff; box-sizing:border-box;">
+                <select id="manualAssetIndexador" style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; background:#fff; box-sizing:border-box;">
                   <option value="Pós-fixado (CDI)">Pós-fixado (CDI) — ex: CDB, LCI, LCA a % do CDI</option>
                   <option value="IPCA+">IPCA+ (Inflação) — ex: Tesouro IPCA+, CDB IPCA + taxa</option>
                   <option value="Prefixado">Prefixado — taxa fixa anual (ex: 12% a.a.)</option>
@@ -3497,35 +3499,35 @@ export default function MinhaCarteiraPage() {
 
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                  <label style="font-size:12.5px; font-weight:700; color:#334155;">Taxa contratada / rentabilidade</label>
-                  <span style="font-size:11.5px; color:#64748b;">(opcional)</span>
+                  <label style="font-size:12.5px; font-weight:600; color:#334155;">Taxa contratada / rentabilidade</label>
+                  <span style="font-size:12px; color:#64748b;">(opcional)</span>
                 </div>
-                <input type="text" id="manualAssetTaxa" placeholder="ex: 110% CDI ou 120%" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
-                <div id="manualAssetYieldHint" style="font-size:11.5px; color:#0284c7; margin-top:5px; font-weight:500;">
+                <input type="text" id="manualAssetTaxa" placeholder="ex: 110% CDI ou 120%" style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
+                <div id="manualAssetYieldHint" style="font-size:12px; color:#0284c7; margin-top:5px; font-weight:500;">
                   Rentabilidade estimada: ~1,20% ao mês
                 </div>
               </div>
 
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
                 <div>
-                  <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px;">
                     Valor alocado (R$)
                   </label>
-                  <input type="text" inputmode="decimal" id="manualAssetAmount" placeholder="R$ 10.000,00" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
+                  <input type="text" inputmode="decimal" id="manualAssetAmount" placeholder="R$ 10.000,00" style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
                 </div>
                 <div>
-                  <label style="display:block; font-size:12.5px; font-weight:700; color:#334155; margin-bottom:6px;">
+                  <label style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px;">
                     Peso na carteira (%)
                   </label>
-                  <input type="number" step="0.1" min="0" max="100" id="manualAssetWeight" placeholder="10.0" style="width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
+                  <input type="number" step="0.1" min="0" max="100" id="manualAssetWeight" placeholder="10.0" style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; box-sizing:border-box;">
                 </div>
               </div>
             </div>
             <div class="import-modal-footer" style="display:flex; justify-content:flex-end; gap:10px; padding:16px 20px; border-top:1px solid #e2e8f0; background:#f8fafc;">
-              <button type="button" id="manualAssetCancelBtn" style="background:#fff; border:1px solid #cbd5e1; color:#475569; padding:9px 16px; border-radius:8px; font-size:13px; font-weight:600; cursor:pointer;">
+              <button type="button" id="manualAssetCancelBtn" style="background:#fff; border:1px solid #cbd5e1; color:#475569; padding:9px 16px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer;">
                 Cancelar
               </button>
-              <button type="button" id="manualAssetSubmitBtn" style="background:#1e293b; border:none; color:#fff; padding:9px 20px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;">
+              <button type="button" id="manualAssetSubmitBtn" style="background:#1e293b; border:none; color:#fff; padding:9px 20px; border-radius:12px; font-size:13px; font-weight:600; cursor:pointer;">
                 + Adicionar à Carteira
               </button>
             </div>

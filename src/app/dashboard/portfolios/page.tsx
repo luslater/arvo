@@ -60,7 +60,7 @@ const portfolios = [
         bg: "#F0F5FF",
         border: "#BFD0F0",
         riskLabel: "Sofisticada",
-        riskColor: "text-indigo-700 bg-indigo-50",
+        riskColor: "text-[#2B6E76] bg-[#E3EEEF]",
         returns: "IPCA + 16,0% a.a.",
         volatility: "Alto Global",
     },
@@ -130,14 +130,14 @@ export default function DashboardPortfoliosPage() {
                     return (
                         <Link href={`/portfolio/${p.type.toLowerCase()}?iq=${isIQ ? '1' : '0'}`} key={p.type} style={{ backgroundColor: p.bg, borderColor: p.border }} className="relative border rounded-2xl p-6 flex flex-col gap-3 hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer group">
                             {userProfile === p.type && (
-                                <span className="absolute top-4 right-4 text-[10px] font-bold px-2 py-0.5 rounded-full bg-dash-accent text-white">Meu perfil</span>
+                                <span className="absolute top-4 right-4 text-xs font-bold px-2 py-0.5 rounded-full bg-dash-accent text-white">Meu perfil</span>
                             )}
 
                             <div className="flex items-center gap-3">
                                 <div className="w-9 h-9 rounded-full shrink-0" style={{ backgroundColor: p.color }} />
                                 <div>
                                     <div className="font-bold text-[18px] text-dash-text leading-tight">{p.name}</div>
-                                    <div className="text-[11px] text-dash-text-muted">{p.subtitle}</div>
+                                    <div className="text-xs text-dash-text-muted">{p.subtitle}</div>
                                 </div>
                             </div>
 
@@ -145,20 +145,20 @@ export default function DashboardPortfoliosPage() {
 
                             <div className="flex gap-4 mt-1">
                                 <div>
-                                    <div className="text-[10px] text-dash-text-light uppercase tracking-wider mb-0.5">Retorno Est.</div>
+                                    <div className="text-xs text-dash-text-light uppercase tracking-wider mb-0.5">Retorno Est.</div>
                                     <div className="text-[13px] font-semibold text-dash-text">{p.returns}</div>
                                 </div>
                                 <div>
-                                    <div className="text-[10px] text-dash-text-light uppercase tracking-wider mb-0.5">Volatilidade</div>
+                                    <div className="text-xs text-dash-text-light uppercase tracking-wider mb-0.5">Volatilidade</div>
                                     <div className="text-[13px] font-semibold text-dash-text">{p.volatility}</div>
                                 </div>
                                 <div>
-                                    <div className="text-[10px] text-dash-text-light uppercase tracking-wider mb-0.5">Fundos</div>
+                                    <div className="text-xs text-dash-text-light uppercase tracking-wider mb-0.5">Fundos</div>
                                     <div className="text-[13px] font-semibold text-dash-text">{fundCount} ativos</div>
                                 </div>
                                 <div>
-                                    <div className="text-[10px] text-dash-text-light uppercase tracking-wider mb-0.5">Perfil</div>
-                                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${p.riskColor}`}>{p.riskLabel}</span>
+                                    <div className="text-xs text-dash-text-light uppercase tracking-wider mb-0.5">Perfil</div>
+                                    <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${p.riskColor}`}>{p.riskLabel}</span>
                                 </div>
                             </div>
 

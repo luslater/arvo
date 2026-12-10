@@ -11,6 +11,7 @@ import {
 } from "lucide-react"
 import PlanoArvoDashboard from "@/components/plano-arvo-dashboard"
 import { RaioXFluxoCaixa } from "@/components/dashboard/raio-x-fluxo-caixa"
+import { PageHeader } from "@/components/ui/arvo-primitives"
 import { saveJornadaProgress, getJornadaProgress } from "./actions"
 import { calculateInvestorProfile, getSuitabilityDiagnostic } from "@/lib/profile-calculator"
 
@@ -144,7 +145,7 @@ const PLAN_DATA: Array<{
         objective: "Criar clareza sobre suas entradas líquidas, padrão de gastos e fluxo de caixa mensal.",
         delivery: "Diagnóstico de capacidade de aporte e meta técnica de reserva de emergência.",
         signal: "Você sabe exatamente quanto pode poupar e investir sem comprometer sua segurança.",
-        icon: <Wallet className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <Wallet className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "salarioLiquido", label: "Salário / Pró-labore Líquido Mensal", type: "currency", placeholder: "R$ 0,00", required: true, helpText: "Valor líquido que entra na conta após descontos em folha." },
             { name: "tipoVinculo", label: "Tipo de Vínculo Profissional", type: "select", options: ["CLT", "PJ", "Autônomo", "Funcionário Público", "Empresário", "Misto"], required: true, helpText: "Determina o fator de meses recomendado para a reserva (6m para estáveis, 12m para renda variável)." },
@@ -175,7 +176,7 @@ const PLAN_DATA: Array<{
         objective: "Identificar exposições a riscos biológicos e estruturar blindagem do padrão de vida.",
         delivery: "Diagnóstico de coberturas necessárias e capital segurado sugerido.",
         signal: "Riscos graves estão mitigados sem gerar custos excessivos de apólices desnecessárias.",
-        icon: <HeartPulse className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <HeartPulse className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "idade", label: "Sua Idade Atual", type: "number", placeholder: "Ex: 35", required: true, min: 18, max: 100 },
             { name: "estadoCivil", label: "Estado Civil", type: "select", options: ["Solteiro", "Casado / União Estável", "Divorciado", "Viúvo"], required: true },
@@ -203,7 +204,7 @@ const PLAN_DATA: Array<{
         objective: "Conectar sua capacidade de poupança mensal a objetivos concretos de vida.",
         delivery: "Cronograma de metas com alocação e cálculo de viabilidade temporal.",
         signal: "Cada aporte mensal tem destino e meta quantitativa definidos.",
-        icon: <Target className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <Target className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "patrimonioInvestido", label: "Patrimônio Investido Atual", type: "currency", placeholder: "R$ 0,00", required: true, helpText: "Soma de todos os seus investimentos atuais (Renda Fixa, Ações, FIIs, Fundos), excluindo a reserva de emergência." },
             { name: "aporteMensal", label: "Capacidade de Aporte Mensal", type: "currency", placeholder: "R$ 0,00", required: true, helpText: "Valor que você planeja destinar todo mês para novos investimentos." },
@@ -265,7 +266,7 @@ const PLAN_DATA: Array<{
         objective: "Calcular o capital de independência financeira e medir o gap temporal.",
         delivery: "Projeção de acumulação, gap de independência e aporte ideal necessário.",
         signal: "Você tem um plano com data-alvo e aporte calibrado para sua meta de renda.",
-        icon: <Landmark className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <Landmark className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "idadeIf", label: "Idade Desejada para Aposentadoria / Transição", type: "number", placeholder: "Ex: 60", required: true, min: 25, max: 100, helpText: "Idade em que você planeja parar ou ter independência para trabalhar por escolha." },
             { name: "rendaAposentadoria", label: "Renda Mensal Desejada na Aposentadoria (Valores de Hoje)", type: "currency", placeholder: "R$ 0,00", required: true, helpText: "Renda líquida mensal pretendida a poder de compra de hoje." },
@@ -289,7 +290,7 @@ const PLAN_DATA: Array<{
         objective: "Identificar atalhos fiscais legítimos e evitar perdas silenciosas com tributação ineficiente.",
         delivery: "Diagnóstico de elegibilidade a PGBL e oportunidades de ativos isentos.",
         signal: "Sua estrutura fiscal está otimizada para o seu regime de renda.",
-        icon: <ShieldCheck className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <ShieldCheck className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "declaracaoIr", label: "Modelo de Declaração do Imposto de Renda", type: "select", options: ["Completa (por deduções legais)", "Simplificada (desconto padrão de 20%)", "Isento", "Não sei informar"], required: true, helpText: "A declaração completa é pré-requisito legal para deduzir até 12% da renda bruta via PGBL." },
             { name: "faixaRenda", label: "Faixa de Renda Tributável Anual", type: "select", options: ["Isento de IRPF", "Faixa Intermediária (7,5% a 22,5%)", "Alíquota Máxima (27,5%)"], required: true },
@@ -312,7 +313,7 @@ const PLAN_DATA: Array<{
         objective: "Mapear a divisão legal de bens e estruturar transferência de patrimônio com liquidez.",
         delivery: "Diagnóstico sucessório, impacto de ITCMD e diretrizes de blindagem familiar.",
         signal: "Sua família possui diretrizes claras e liquidez estruturada para processos sucessórios.",
-        icon: <Building2 className="text-[#1f674f] shrink-0" size={24} />,
+        icon: <Building2 className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "regimeBens", label: "Regime de Bens do Casamento ou União Estável", type: "select", options: ["Comunhão Parcial de Bens", "Comunhão Universal de Bens", "Separação Total de Bens", "Participação Final nos Aquestos", "Solteiro / Não se aplica"], required: true, helpText: "Define a meação patrimonial e os direitos concorrentes do cônjuge na herança." },
             { name: "pactoAntenupcial", label: "Possui Pacto Antenupcial ou Escritura de União Estável?", type: "radio", options: ["Sim", "Não", "Não se aplica"], required: false },
@@ -360,7 +361,7 @@ const ROUTE_PROGRESS_DESCRIPTIONS = [
 
 const MARCO_THEME_COLORS = [
     "#123044", // Marco 1 - Raio-X Financeiro
-    "#1F674F", // Marco 2 - Riscos Pessoais
+    "#2F8466", // Marco 2 - Riscos Pessoais
     "#5687AF", // Marco 3 - Patrimônio & Metas
     "#C08A34", // Marco 4 - Futuro & Aposentadoria
     "#B34A3C", // Marco 5 - Inteligência Fiscal
@@ -940,9 +941,9 @@ export default function PlanejamentoJornadaPage() {
 
     if (!isHydrated) {
         return (
-            <div className="min-h-[calc(100vh-62px)] flex flex-col items-center justify-center bg-[#f6f4ef] text-[#123044] space-y-3">
-                <Loader2 className="w-8 h-8 animate-spin text-[#1f674f]" />
-                <p className="text-xs font-semibold text-[#667085]">Carregando seus dados da Jornada ARVO...</p>
+            <div className="min-h-[calc(100vh-62px)] flex flex-col items-center justify-center bg-[#F5F6F4] text-[#123044] space-y-3">
+                <Loader2 className="w-8 h-8 animate-spin text-[#2B6E76]" />
+                <p className="text-xs font-semibold text-[#5B6B75]">Carregando seus dados da Jornada ARVO...</p>
             </div>
         )
     }
@@ -960,97 +961,93 @@ export default function PlanejamentoJornadaPage() {
     const currentQuizQ = SUITABILITY_QUESTIONS[quizQuestionIndex]
 
     return (
-        <div ref={containerRef} className="min-h-screen text-slate-900 font-sans p-4 sm:p-6 md:p-8 bg-[#f6f4ef]">
-            <div className="max-w-[1100px] mx-auto space-y-6 sm:space-y-8">
+        <div ref={containerRef} className="min-h-screen text-[var(--arvo-ink)] font-sans bg-[var(--arvo-bg)]">
+            <div className="max-w-[1200px] mx-auto space-y-6 sm:space-y-8">
                 
                 {/* ─── HEADER & NAUTICAL ROUTE STATUS ────────────────────────────────── */}
-                <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
-                    <div className="max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-dash-accent-light text-dash-accent text-[11px] font-bold rounded-full border border-dash-border">
-                                <Compass size={13} />
-                                Carta Náutica ARVO · Rota Patrimonial
-                            </span>
-                            
-                            {/* Save Status Indicator */}
-                            <div className="inline-flex items-center gap-1.5 text-xs text-dash-text-light px-2.5 py-0.5">
-                                {saveStatus === "saving" && (
-                                    <>
-                                        <Loader2 size={12} className="animate-spin text-dash-accent" />
-                                        <span>Salvando rota...</span>
-                                    </>
-                                )}
-                                {saveStatus === "saved" && lastSavedTime && (
-                                    <>
-                                        <Check size={12} className="text-dash-accent" />
-                                        <span>Salvo às {lastSavedTime}</span>
-                                    </>
-                                )}
-                                {saveStatus === "pending" && (
-                                    <span className="text-amber-700">Alterações pendentes</span>
-                                )}
-                                {saveStatus === "error" && (
-                                    <span className="text-red-600 flex items-center gap-1">
-                                        <AlertCircle size={12} /> Salvo apenas localmente
-                                    </span>
-                                )}
-                            </div>
-                        </div>
-
-                        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-light tracking-tight text-dash-text leading-snug">
-                            Diagnóstico em <span className="font-semibold text-dash-text">6 Marcos Estratégicos</span>
-                        </h1>
-                        <p className="text-dash-text-light text-sm sm:text-base mt-2 leading-relaxed">
-                            Organizamos suas finanças com dados reais para identificar vulnerabilidades, projetar sua independência e estruturar o seu patrimônio.
-                        </p>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0 self-start md:self-auto flex-wrap">
-                        {/* Suitability Trigger Button */}
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setIsSuitabilityOpen(true)
-                                document.getElementById("form-section")?.scrollIntoView({ behavior: "smooth" })
-                            }}
-                            className={`flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border transition-all cursor-pointer shadow-xs ${
-                                isSuitabilityOpen
-                                    ? "bg-[#2B6E76] text-white border-[#2B6E76]"
-                                    : isSuitabilityCompleted
-                                        ? "bg-[#e8f1ed] text-[#1f674f] border-[#a3beae] hover:bg-[#d8e8df]"
-                                        : "bg-white text-[#123044] border-dash-border hover:bg-[#faf9f5]"
-                            }`}
-                        >
-                            <Compass size={18} className={isSuitabilityOpen ? "text-white" : isSuitabilityCompleted ? "text-[#1f674f]" : "text-[#2B6E76]"} />
-                            <div className="text-left">
-                                <div className="text-[10px] font-bold uppercase tracking-wider text-dash-text-light">
-                                    Perfil & Suitability
-                                </div>
-                                <div className="text-xs font-bold leading-tight">
-                                    {isSuitabilityCompleted ? suitabilityDiagnostic.label : "Preencher quando quiser"}
-                                </div>
-                            </div>
-                            {isSuitabilityCompleted && (
-                                <Check size={13} className="text-[#1f674f] ml-0.5" strokeWidth={3} />
+                <div className="space-y-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                        <span className="arvo-eyebrow">Carta Náutica ARVO</span>
+                        <div className="inline-flex items-center gap-1.5 text-xs text-[var(--arvo-muted)]">
+                            {saveStatus === "saving" && (
+                                <>
+                                    <Loader2 size={12} className="animate-spin text-[var(--arvo-primary)]" />
+                                    <span>Salvando rota...</span>
+                                </>
                             )}
-                        </button>
-
-                        {/* Consolidated Progress Pill */}
-                        <div className="flex items-center gap-3 bg-white border border-dash-border rounded-2xl px-4 py-3 shadow-xs">
-                            <div className="w-10 h-10 rounded-xl bg-dash-accent-light text-dash-accent flex items-center justify-center font-extrabold text-sm tabular-nums">
-                                {globalProgressPct}%
-                            </div>
-                            <div>
-                                <div className="text-[10px] font-bold text-dash-text-light uppercase tracking-wider">
-                                    Progresso da Rota
-                                </div>
-                                <div className="text-xs font-extrabold text-dash-text tabular-nums">
-                                    {completedStepsCount} de {PLAN_DATA.length} marcos concluídos
-                                </div>
-                            </div>
+                            {saveStatus === "saved" && lastSavedTime && (
+                                <>
+                                    <Check size={12} className="text-[var(--arvo-positive)]" />
+                                    <span>Salvo às {lastSavedTime}</span>
+                                </>
+                            )}
+                            {saveStatus === "pending" && (
+                                <span className="text-[var(--arvo-attention)]">Alterações pendentes</span>
+                            )}
+                            {saveStatus === "error" && (
+                                <span className="text-[var(--arvo-negative)] flex items-center gap-1">
+                                    <AlertCircle size={12} /> Salvo apenas localmente
+                                </span>
+                            )}
                         </div>
                     </div>
-                </header>
+
+                    <PageHeader
+                        title="Diagnóstico em 6 marcos"
+                        description="Organizamos suas finanças com dados reais para identificar vulnerabilidades, projetar sua independência e estruturar o seu patrimônio."
+                        actions={
+                            <div className="flex items-stretch gap-3 flex-wrap">
+                                {/* KPI: Perfil & Suitability */}
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setIsSuitabilityOpen(true)
+                                        document.getElementById("form-section")?.scrollIntoView({ behavior: "smooth" })
+                                    }}
+                                    className={`flex items-center gap-3 px-4 py-3 rounded-[16px] border transition-colors cursor-pointer ${
+                                        isSuitabilityOpen
+                                            ? "bg-[var(--arvo-primary)] text-white border-[var(--arvo-primary)]"
+                                            : isSuitabilityCompleted
+                                                ? "bg-[var(--arvo-primary-tint)] text-[var(--arvo-ink)] border-[var(--arvo-line)] hover:border-[var(--arvo-primary)]"
+                                                : "bg-[var(--arvo-surface)] text-[var(--arvo-ink)] border-[var(--arvo-line)] shadow-[var(--arvo-shadow)] hover:border-[var(--arvo-primary)]"
+                                    }`}
+                                >
+                                    <span className={`w-9 h-9 rounded-[12px] flex items-center justify-center shrink-0 ${
+                                        isSuitabilityOpen ? "bg-white/15 text-white" : "bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)]"
+                                    }`}>
+                                        <Compass size={18} />
+                                    </span>
+                                    <div className="text-left">
+                                        <div className={`text-xs font-semibold uppercase tracking-[0.06em] ${isSuitabilityOpen ? "text-white/80" : "text-[var(--arvo-muted)]"}`}>
+                                            Perfil
+                                        </div>
+                                        <div className="text-sm font-semibold leading-tight">
+                                            {isSuitabilityCompleted ? suitabilityDiagnostic.label : "Preencher suitability"}
+                                        </div>
+                                    </div>
+                                    {isSuitabilityCompleted && !isSuitabilityOpen && (
+                                        <Check size={14} className="text-[var(--arvo-positive)] ml-0.5" strokeWidth={2.5} />
+                                    )}
+                                </button>
+
+                                {/* KPI: Progresso da rota */}
+                                <div className="flex items-center gap-3 bg-[var(--arvo-surface)] border border-[var(--arvo-line)] rounded-[16px] px-4 py-3 shadow-[var(--arvo-shadow)]">
+                                    <div className="w-10 h-10 rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)] flex items-center justify-center font-semibold text-sm num">
+                                        {globalProgressPct}%
+                                    </div>
+                                    <div>
+                                        <div className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.06em]">
+                                            Progresso da rota
+                                        </div>
+                                        <div className="text-sm font-semibold text-[var(--arvo-ink)] num">
+                                            {completedStepsCount} de {PLAN_DATA.length} marcos
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    />
+                </div>
 
                 {/* ─── NAVEGAÇÃO DOS 6 MARCOS: CIRCULAR WHEEL + PILL TABS + EXECUTIVE CARD ─── */}
                 <section aria-label="Navegação dos 6 Marcos">
@@ -1119,8 +1116,8 @@ export default function PlanejamentoJornadaPage() {
                                                     fill={color}
                                                     stroke="#ffffff"
                                                     strokeWidth={isSelected ? 3.5 : 1.5}
-                                                    opacity={isSelected ? 1 : 0.72}
-                                                    className="transition-all duration-200 group-hover:opacity-100 group-hover:brightness-105"
+                                                    opacity={isSelected ? 1 : 0.85}
+                                                    className="transition-all duration-200 group-hover:opacity-100"
                                                     style={{
                                                         filter: isSelected ? "drop-shadow(0 4px 10px rgba(18, 48, 68, 0.28))" : undefined
                                                     }}
@@ -1131,7 +1128,8 @@ export default function PlanejamentoJornadaPage() {
                                                     textAnchor="middle"
                                                     fill="#ffffff"
                                                     pointerEvents="none"
-                                                    className="font-extrabold select-none text-[22px] font-sans"
+                                                    style={{ textShadow: "0 1px 2px rgba(18, 48, 68, 0.45)" }}
+                                                    className="font-semibold select-none text-[22px] font-display num"
                                                 >
                                                     {idx + 1}
                                                 </text>
@@ -1140,12 +1138,12 @@ export default function PlanejamentoJornadaPage() {
                                     })}
 
                                     {/* Donut center */}
-                                    <circle cx="160" cy="160" r="72" fill="#ffffff" stroke="#f0ece1" strokeWidth={1} />
+                                    <circle cx="160" cy="160" r="72" fill="#ffffff" stroke="#DDE1E3" strokeWidth={1} />
                                     <text
                                         x="160"
                                         y="146"
                                         textAnchor="middle"
-                                        className="text-[13px] font-medium fill-[#8A928E] select-none"
+                                        className="text-[13px] font-medium fill-[#5B6B75] select-none"
                                     >
                                         seu
                                     </text>
@@ -1153,7 +1151,7 @@ export default function PlanejamentoJornadaPage() {
                                         x="160"
                                         y="170"
                                         textAnchor="middle"
-                                        className="text-[21px] font-serif font-bold fill-[#123044] select-none tracking-tight"
+                                        className="text-[21px] font-display font-semibold fill-[#123044] select-none tracking-tight"
                                     >
                                         plano
                                     </text>
@@ -1161,13 +1159,13 @@ export default function PlanejamentoJornadaPage() {
                                         x="160"
                                         y="190"
                                         textAnchor="middle"
-                                        className="text-[11px] font-bold fill-[#1F674F] select-none tabular-nums"
+                                        className="text-[12px] font-semibold fill-[#2B6E76] select-none num"
                                     >
                                         {completedStepsCount} de 6 concluídos
                                     </text>
                                 </svg>
                             </div>
-                            <div className="text-[11px] text-[#667085] mt-2 text-center">
+                            <div className="text-xs text-[var(--arvo-muted)] mt-2 text-center">
                                 Clique em qualquer marco do círculo para navegar
                             </div>
                         </div>
@@ -1195,7 +1193,7 @@ export default function PlanejamentoJornadaPage() {
                                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer border ${
                                                 isCurrent
                                                     ? "bg-[#123044] text-white border-[#123044] shadow-sm font-bold"
-                                                    : "bg-white hover:bg-[#faf9f5] text-[#123044] border-[#e4dfd5] font-medium"
+                                                    : "bg-white hover:bg-[#F5F6F4] text-[#123044] border-[#DDE1E3] font-medium"
                                             }`}
                                         >
                                             <span
@@ -1204,7 +1202,7 @@ export default function PlanejamentoJornadaPage() {
                                             />
                                             <span>{idx + 1}. {item.title.split("&")[0].trim()}</span>
                                             {isCompleted && !isCurrent && (
-                                                <Check size={11} className="text-[#1F674F]" strokeWidth={3} />
+                                                <Check size={11} className="text-[#2B6E76]" strokeWidth={3} />
                                             )}
                                         </button>
                                     )
@@ -1223,14 +1221,14 @@ export default function PlanejamentoJornadaPage() {
                                         isSuitabilityOpen
                                             ? "bg-[#2B6E76] text-white border-[#2B6E76] shadow-sm font-bold"
                                             : isSuitabilityCompleted
-                                                ? "bg-[#e8f1ed] text-[#1F674F] border-[#a3beae] font-semibold"
-                                                : "bg-[#fbfaf5] text-[#2B6E76] border-[#cfd9d5] hover:bg-[#f0ece1] font-semibold"
+                                                ? "bg-[#E3EEEF] text-[#2B6E76] border-[#a3beae] font-semibold"
+                                                : "bg-[#F5F6F4] text-[#2B6E76] border-[#cfd9d5] hover:bg-[#EEF0F1] font-semibold"
                                     }`}
                                 >
                                     <Compass size={12} className={isSuitabilityOpen ? "text-white" : "text-[#2B6E76]"} />
                                     <span>Suitability</span>
                                     {isSuitabilityCompleted && (
-                                        <span className="text-[10px] font-bold px-1.5 py-0.2 bg-white/70 rounded-md">
+                                        <span className="text-xs font-bold px-1.5 py-0.2 bg-white/70 rounded-md">
                                             {suitabilityDiagnostic.label}
                                         </span>
                                     )}
@@ -1238,11 +1236,11 @@ export default function PlanejamentoJornadaPage() {
                             </div>
 
                             {/* Executive Summary Card (Presentation Slide Style) */}
-                            <div className="bg-white border border-[#e4dfd5] rounded-3xl p-6 sm:p-8 shadow-xs flex flex-col justify-between min-h-[380px]">
+                            <div className="bg-white border border-[#DDE1E3] rounded-[16px] p-6 sm:p-8 shadow-xs flex flex-col justify-between min-h-[380px]">
                                 {isSuitabilityOpen ? (
                                     <div>
                                         {/* Header with pill tag */}
-                                        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#f0ece1]">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#EEF0F1]">
                                             <div className="flex items-center gap-2">
                                                 <span className="w-2.5 h-2.5 rounded-full bg-[#2B6E76]" />
                                                 <span className="text-xs font-bold uppercase tracking-wider text-[#2B6E76]">
@@ -1252,11 +1250,11 @@ export default function PlanejamentoJornadaPage() {
 
                                             <div className="flex items-center gap-2">
                                                 {isSuitabilityCompleted ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                         <Check size={12} strokeWidth={3} /> {suitabilityDiagnostic.label}
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf9f5] text-[#8A928E] border border-[#e4dfd5]">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F5F6F4] text-[#5B6B75] border border-[#DDE1E3]">
                                                         Opcional
                                                     </span>
                                                 )}
@@ -1264,17 +1262,17 @@ export default function PlanejamentoJornadaPage() {
                                         </div>
 
                                         {/* Title & Key Question */}
-                                        <h2 className="text-2xl sm:text-3xl font-serif text-[#123044] tracking-tight mb-2">
+                                        <h2 className="text-2xl sm:text-3xl font-display text-[#123044] tracking-tight mb-2">
                                             Suitability & Tolerância ao Risco
                                         </h2>
-                                        <p className="text-sm italic text-[#2B6E76] font-serif mb-6 leading-relaxed">
+                                        <p className="text-sm italic text-[#2B6E76] font-display mb-6 leading-relaxed">
                                             "{SUITABILITY_INFO.question}"
                                         </p>
 
                                         {/* Two Columns: O QUE OLHAMOS vs COMO A ARVO FAZ */}
                                         <div className="grid sm:grid-cols-2 gap-6 pt-1">
                                             <div>
-                                                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#123044] mb-3">
+                                                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#123044] mb-3">
                                                     O que olhamos
                                                 </h4>
                                                 <ul className="space-y-2">
@@ -1288,13 +1286,13 @@ export default function PlanejamentoJornadaPage() {
                                             </div>
 
                                             <div>
-                                                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#1F674F] mb-3">
+                                                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#2B6E76] mb-3">
                                                     Como a ARVO faz & entregáveis
                                                 </h4>
                                                 <ul className="space-y-2">
                                                     {SUITABILITY_INFO.howArvoDoes.map((item, idx) => (
                                                         <li key={idx} className="flex items-start gap-2 text-xs text-[#4A5568] leading-relaxed">
-                                                            <span className="text-[#1F674F] font-bold mt-0.5">•</span>
+                                                            <span className="text-[#2B6E76] font-bold mt-0.5">•</span>
                                                             <span>{item}</span>
                                                         </li>
                                                     ))}
@@ -1305,7 +1303,7 @@ export default function PlanejamentoJornadaPage() {
                                 ) : (
                                     <div>
                                         {/* Header with pill tag */}
-                                        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#f0ece1]">
+                                        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#EEF0F1]">
                                             <div className="flex items-center gap-2">
                                                 <span
                                                     className="w-2.5 h-2.5 rounded-full"
@@ -1321,11 +1319,11 @@ export default function PlanejamentoJornadaPage() {
 
                                             <div className="flex items-center gap-2">
                                                 {stepStatuses[current] === "completed" ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                                         <Check size={12} strokeWidth={3} /> Preenchido
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#faf9f5] text-[#8A928E] border border-[#e4dfd5]">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F5F6F4] text-[#5B6B75] border border-[#DDE1E3]">
                                                         Pendente
                                                     </span>
                                                 )}
@@ -1333,17 +1331,17 @@ export default function PlanejamentoJornadaPage() {
                                         </div>
 
                                         {/* Title & Key Question */}
-                                        <h2 className="text-2xl sm:text-3xl font-serif text-[#123044] tracking-tight mb-2">
+                                        <h2 className="text-2xl sm:text-3xl font-display text-[#123044] tracking-tight mb-2">
                                             {currentStepData.title}
                                         </h2>
-                                        <p className="text-sm italic text-[#2B6E76] font-serif mb-6 leading-relaxed">
+                                        <p className="text-sm italic text-[#2B6E76] font-display mb-6 leading-relaxed">
                                             "{MARCO_QUESTIONS[current]}"
                                         </p>
 
                                         {/* Two Columns: O QUE OLHAMOS vs COMO A ARVO FAZ */}
                                         <div className="grid sm:grid-cols-2 gap-6 pt-1">
                                             <div>
-                                                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#123044] mb-3">
+                                                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#123044] mb-3">
                                                     O que olhamos
                                                 </h4>
                                                 <ul className="space-y-2">
@@ -1357,13 +1355,13 @@ export default function PlanejamentoJornadaPage() {
                                             </div>
 
                                             <div>
-                                                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-[#1F674F] mb-3">
+                                                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#2B6E76] mb-3">
                                                     Como a ARVO faz & entregáveis
                                                 </h4>
                                                 <ul className="space-y-2">
                                                     {MARCO_HOW_ARVO_DOES[current].map((item, idx) => (
                                                         <li key={idx} className="flex items-start gap-2 text-xs text-[#4A5568] leading-relaxed">
-                                                            <span className="text-[#1F674F] font-bold mt-0.5">•</span>
+                                                            <span className="text-[#2B6E76] font-bold mt-0.5">•</span>
                                                             <span>{item}</span>
                                                         </li>
                                                     ))}
@@ -1374,7 +1372,7 @@ export default function PlanejamentoJornadaPage() {
                                 )}
 
                                 {/* Action Bar */}
-                                <div className="mt-8 pt-5 border-t border-[#f0ece1] flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <div className="mt-8 pt-5 border-t border-[#EEF0F1] flex flex-col sm:flex-row items-center justify-between gap-3">
                                     {isSuitabilityOpen ? (
                                         <>
                                             <a
@@ -1383,7 +1381,7 @@ export default function PlanejamentoJornadaPage() {
                                                     e.preventDefault()
                                                     document.getElementById("form-section")?.scrollIntoView({ behavior: "smooth" })
                                                 }}
-                                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2B6E76] hover:bg-[#23585e] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer"
+                                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2B6E76] hover:bg-[#245E65] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer"
                                             >
                                                 <span>Responder Perguntas de Suitability</span>
                                                 <ArrowRight size={14} />
@@ -1392,7 +1390,7 @@ export default function PlanejamentoJornadaPage() {
                                             <button
                                                 type="button"
                                                 onClick={() => setIsSuitabilityOpen(false)}
-                                                className="px-3 py-2 text-xs font-semibold text-[#667085] hover:text-[#123044] transition-colors cursor-pointer"
+                                                className="px-3 py-2 text-xs font-semibold text-[#5B6B75] hover:text-[#123044] transition-colors cursor-pointer"
                                             >
                                                 ← Voltar para Marco {current + 1}
                                             </button>
@@ -1405,7 +1403,7 @@ export default function PlanejamentoJornadaPage() {
                                                     e.preventDefault()
                                                     document.getElementById("form-section")?.scrollIntoView({ behavior: "smooth" })
                                                 }}
-                                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#123044] hover:bg-[#1e4866] text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer"
+                                                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#2B6E76] hover:bg-[#245E65] text-white text-sm font-medium rounded-full transition-colors cursor-pointer"
                                             >
                                                 <span>Preencher dados deste Marco</span>
                                                 <ArrowRight size={14} />
@@ -1416,7 +1414,7 @@ export default function PlanejamentoJornadaPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleStepJump(current - 1)}
-                                                        className="px-3 py-2 text-xs font-semibold text-[#667085] hover:text-[#123044] transition-colors cursor-pointer"
+                                                        className="px-3 py-2 text-xs font-semibold text-[#5B6B75] hover:text-[#123044] transition-colors cursor-pointer"
                                                     >
                                                         ← Anterior
                                                     </button>
@@ -1425,7 +1423,7 @@ export default function PlanejamentoJornadaPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => handleStepJump(current + 1)}
-                                                        className="px-3 py-2 text-xs font-semibold text-[#1F674F] hover:text-[#123044] transition-colors cursor-pointer"
+                                                        className="px-3 py-2 text-xs font-semibold text-[#2B6E76] hover:text-[#123044] transition-colors cursor-pointer"
                                                     >
                                                         Próximo Marco →
                                                     </button>
@@ -1433,7 +1431,7 @@ export default function PlanejamentoJornadaPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => setShowDashboard(true)}
-                                                        className="px-3 py-2 text-xs font-bold text-[#1F674F] hover:text-[#123044] transition-colors cursor-pointer"
+                                                        className="px-3 py-2 text-xs font-bold text-[#2B6E76] hover:text-[#123044] transition-colors cursor-pointer"
                                                     >
                                                         Ver Meu Plano ARVO →
                                                     </button>
@@ -1449,7 +1447,7 @@ export default function PlanejamentoJornadaPage() {
 
                 {/* ─── MAIN PANEL CONTENT (DIAGNÓSTICO E FORMULÁRIO) ────────────────── */}
                 <div id="form-section" className="scroll-mt-6">
-                <main className="bg-white border border-[#e4e0d7] rounded-3xl p-5 sm:p-8 md:p-10 shadow-sm flex flex-col w-full min-h-[520px]">
+                <main className="bg-white border border-[#DDE1E3] rounded-[16px] p-5 sm:p-8 md:p-10 shadow-sm flex flex-col w-full min-h-[520px]">
                     <AnimatePresence mode="wait">
                         <motion.div 
                             key={current}
@@ -1461,7 +1459,7 @@ export default function PlanejamentoJornadaPage() {
                         >
                             {/* Step Header */}
                             {isSuitabilityOpen ? (
-                                <div className="pb-5 border-b border-[#e4e0d7] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div className="pb-5 border-b border-[#DDE1E3] mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                     <div>
                                         <div className="text-xs font-bold text-[#2B6E76] uppercase tracking-wider mb-1 flex items-center gap-2">
                                             <Compass size={18} className="text-[#2B6E76]" />
@@ -1470,28 +1468,28 @@ export default function PlanejamentoJornadaPage() {
                                         <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#123044]">
                                             Suitability & Tolerância ao Risco
                                         </h2>
-                                        <p className="text-sm text-[#667085] mt-1.5 max-w-2xl leading-relaxed">
+                                        <p className="text-sm text-[#5B6B75] mt-1.5 max-w-2xl leading-relaxed">
                                             Avaliação técnica das 4 dimensões de suitability da CVM e ANBIMA para calibrar sua tolerância a risco e definir sua carteira ideal na Bússola ARVO.
                                         </p>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={() => setIsSuitabilityOpen(false)}
-                                        className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#123044] bg-[#f0ece1] hover:bg-[#e4dfd5] rounded-xl transition-colors cursor-pointer shrink-0"
+                                        className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#123044] bg-[#EEF0F1] hover:bg-[#DDE1E3] rounded-xl transition-colors cursor-pointer shrink-0"
                                     >
                                         <ArrowLeft size={14} /> Voltar para os 6 Passos
                                     </button>
                                 </div>
                             ) : (
-                                <div className="pb-5 border-b border-[#e4e0d7] mb-6">
-                                    <div className="text-xs font-bold text-[#1f674f] uppercase tracking-wider mb-1 flex items-center gap-2">
+                                <div className="pb-5 border-b border-[#DDE1E3] mb-6">
+                                    <div className="text-xs font-bold text-[#2B6E76] uppercase tracking-wider mb-1 flex items-center gap-2">
                                         {currentStepData.icon}
                                         <span>{currentStepData.status}</span>
                                     </div>
                                     <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#123044]">
                                         {currentStepData.title}
                                     </h2>
-                                    <p className="text-sm text-[#667085] mt-1.5 max-w-2xl leading-relaxed">
+                                    <p className="text-sm text-[#5B6B75] mt-1.5 max-w-2xl leading-relaxed">
                                         {currentStepData.desc}
                                     </p>
                                 </div>
@@ -1499,7 +1497,7 @@ export default function PlanejamentoJornadaPage() {
 
                             {/* Global Step Validation Banner (if attempted with errors) */}
                             {Object.keys(fieldErrors).length > 0 && !isSuitabilityOpen && (
-                                <div className="mb-6 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-900 flex items-start gap-3">
+                                <div className="mb-6 p-4 rounded-[16px] bg-red-50 border border-red-200 text-red-900 flex items-start gap-3">
                                     <AlertCircle size={18} className="text-red-600 shrink-0 mt-0.5" />
                                     <div className="text-xs leading-relaxed">
                                         <strong className="font-bold block mb-0.5">Campos obrigatórios pendentes:</strong>
@@ -1512,14 +1510,14 @@ export default function PlanejamentoJornadaPage() {
                             {isSuitabilityOpen ? (
                                 <div className="my-2 flex-1 flex flex-col">
                                     {!showQuizResult ? (
-                                        <div className="bg-[#fbfaf5] border border-[#e4e0d7] rounded-2xl p-5 sm:p-7 flex-1 flex flex-col justify-between">
+                                        <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-5 sm:p-7 flex-1 flex flex-col justify-between">
                                             <div>
-                                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#e4e0d7]">
+                                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#DDE1E3]">
                                                     <div>
-                                                        <span className="text-xs font-bold text-[#1f674f] uppercase tracking-wider block">
+                                                        <span className="text-xs font-bold text-[#2B6E76] uppercase tracking-wider block">
                                                             Avaliação de Suitability & Tolerância ao Risco
                                                         </span>
-                                                        <span className="text-xs text-[#667085]">
+                                                        <span className="text-xs text-[#5B6B75]">
                                                             Pergunta {quizQuestionIndex + 1} de {SUITABILITY_QUESTIONS.length}
                                                         </span>
                                                     </div>
@@ -1529,7 +1527,7 @@ export default function PlanejamentoJornadaPage() {
                                                             <button
                                                                 type="button"
                                                                 onClick={() => setShowQuizResult(true)}
-                                                                className="text-[11px] font-extrabold text-[#1f674f] hover:text-[#123044] bg-[#e8f1ed] hover:bg-[#d6e5de] px-2.5 py-1 rounded-lg border border-[#1f674f]/20 transition-colors cursor-pointer"
+                                                                className="text-xs font-semibold text-[#2B6E76] hover:text-[#123044] bg-[#E3EEEF] hover:bg-[#d6e5de] px-2.5 py-1 rounded-lg border border-[#2B6E76]/20 transition-colors cursor-pointer"
                                                             >
                                                                 Ver Diagnóstico ({suitabilityDiagnostic.label}) →
                                                             </button>
@@ -1550,8 +1548,8 @@ export default function PlanejamentoJornadaPage() {
                                                                             isQCurrent 
                                                                                 ? "w-8 bg-[#475569]" 
                                                                                 : isQAnswered 
-                                                                                    ? "w-2.5 bg-[#1f674f]" 
-                                                                                    : "w-2.5 bg-[#e4e0d7]"
+                                                                                    ? "w-2.5 bg-[#2B6E76]" 
+                                                                                    : "w-2.5 bg-[#DDE1E3]"
                                                                         }`}
                                                                     />
                                                                 )
@@ -1564,7 +1562,7 @@ export default function PlanejamentoJornadaPage() {
                                                     <h3 className="text-lg sm:text-xl font-bold text-[#123044] leading-snug">
                                                         {currentQuizQ.title}
                                                     </h3>
-                                                    <p className="text-xs text-[#667085] mt-1">
+                                                    <p className="text-xs text-[#5B6B75] mt-1">
                                                         {currentQuizQ.subtitle}
                                                     </p>
                                                 </div>
@@ -1580,15 +1578,15 @@ export default function PlanejamentoJornadaPage() {
                                                                 className={`w-full p-4 rounded-xl border text-left flex items-center justify-between gap-3.5 transition-all duration-150 cursor-pointer ${
                                                                     isSelected
                                                                         ? "bg-[#e8e4da] text-[#123044] border-2 border-[#475569] shadow-sm"
-                                                                        : "bg-white hover:bg-[#f6f4ef] text-[#123044] border-[#e4e0d7] hover:border-[#b8b2a5]"
+                                                                        : "bg-white hover:bg-[#F5F6F4] text-[#123044] border-[#DDE1E3] hover:border-[#b8b2a5]"
                                                                 }`}
                                                             >
                                                                 <div className="flex items-center gap-3">
                                                                     <span 
-                                                                        className={`w-7 h-7 rounded-lg text-xs flex items-center justify-center shrink-0 font-extrabold ${
+                                                                        className={`w-7 h-7 rounded-lg text-xs flex items-center justify-center shrink-0 font-semibold ${
                                                                             isSelected 
                                                                                 ? "bg-[#475569] text-white shadow-xs" 
-                                                                                : "bg-[#f0ece1] text-[#667085]"
+                                                                                : "bg-[#EEF0F1] text-[#5B6B75]"
                                                                         }`}
                                                                     >
                                                                         {opt.letter}
@@ -1612,12 +1610,12 @@ export default function PlanejamentoJornadaPage() {
                                                 </div>
                                             </div>
 
-                                            <div className="flex items-center justify-between pt-4 border-t border-[#e4e0d7] mt-4">
+                                            <div className="flex items-center justify-between pt-4 border-t border-[#DDE1E3] mt-4">
                                                 <button
                                                     type="button"
                                                     onClick={() => setQuizQuestionIndex(prev => Math.max(0, prev - 1))}
                                                     disabled={quizQuestionIndex === 0}
-                                                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#667085] hover:text-[#123044] disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
+                                                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#5B6B75] hover:text-[#123044] disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
                                                 >
                                                     <ArrowLeft size={14} /> Pergunta Anterior
                                                 </button>
@@ -1627,7 +1625,7 @@ export default function PlanejamentoJornadaPage() {
                                                         type="button"
                                                         onClick={() => setQuizQuestionIndex(prev => prev + 1)}
                                                         disabled={!formData[currentQuizQ.name]}
-                                                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#1f674f] hover:bg-[#18533f] disabled:opacity-30 disabled:pointer-events-none text-white text-xs font-bold rounded-xl transition-all shadow-sm cursor-pointer"
+                                                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#2B6E76] hover:bg-[#18533f] disabled:opacity-30 disabled:pointer-events-none text-white text-xs font-bold rounded-xl transition-all shadow-sm cursor-pointer"
                                                     >
                                                         Próxima Pergunta <ArrowRight size={14} />
                                                     </button>
@@ -1644,30 +1642,30 @@ export default function PlanejamentoJornadaPage() {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="bg-[#fbfaf5] border border-[#e4e0d7] rounded-2xl p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
+                                        <div className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-[16px] p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-6">
                                             <div>
-                                                <div className="flex justify-between items-center bg-white border border-[#e4e0d7] rounded-xl px-4 py-2.5 mb-6">
-                                                    <div className="flex items-center gap-2 text-xs font-bold text-[#1f674f]">
+                                                <div className="flex justify-between items-center bg-white border border-[#DDE1E3] rounded-xl px-4 py-2.5 mb-6">
+                                                    <div className="flex items-center gap-2 text-xs font-bold text-[#2B6E76]">
                                                         <CheckCircle2 size={16} />
                                                         Perfil Diagnosticado com Sucesso
                                                     </div>
                                                     <button 
                                                         type="button" 
                                                         onClick={() => { setShowQuizResult(false); setQuizQuestionIndex(0); }}
-                                                        className="text-xs font-bold text-[#123044] hover:text-[#1f674f] flex items-center gap-1 px-3 py-1 rounded-lg border border-[#e4e0d7] hover:bg-[#f6f4ef] transition-colors cursor-pointer"
+                                                        className="text-xs font-bold text-[#123044] hover:text-[#2B6E76] flex items-center gap-1 px-3 py-1 rounded-lg border border-[#DDE1E3] hover:bg-[#F5F6F4] transition-colors cursor-pointer"
                                                     >
                                                         <RotateCcw size={12} /> Refazer Perguntas
                                                     </button>
                                                 </div>
 
                                                 <div className="text-center max-w-xl mx-auto mb-8">
-                                                    <span className="text-xs font-bold text-[#1f674f] uppercase tracking-wider block mb-1">
+                                                    <span className="text-xs font-bold text-[#2B6E76] uppercase tracking-wider block mb-1">
                                                         Resultado Oficial de Suitability
                                                     </span>
-                                                    <h3 className="text-3xl sm:text-4xl font-extrabold text-[#123044]">
+                                                    <h3 className="text-3xl sm:text-4xl font-semibold text-[#123044]">
                                                         {suitabilityDiagnostic.label}
                                                     </h3>
-                                                    <p className="text-sm text-[#667085] mt-2 leading-relaxed">
+                                                    <p className="text-sm text-[#5B6B75] mt-2 leading-relaxed">
                                                         {suitabilityDiagnostic.description}
                                                     </p>
                                                 </div>
@@ -1675,15 +1673,15 @@ export default function PlanejamentoJornadaPage() {
                                                 {/* Dimensões Avaliadas */}
                                                 <div className="grid sm:grid-cols-2 gap-3 mb-6">
                                                     {Object.values(suitabilityDiagnostic.dimensions).map((dim, i) => (
-                                                        <div key={i} className="p-4 bg-white rounded-xl border border-[#e4e0d7] space-y-1.5">
+                                                        <div key={i} className="p-4 bg-white rounded-xl border border-[#DDE1E3] space-y-1.5">
                                                             <div className="flex justify-between items-center text-xs">
                                                                 <span className="font-bold text-[#123044]">{dim.name}</span>
-                                                                <span className="font-extrabold text-[#1f674f]">{dim.score}%</span>
+                                                                <span className="font-semibold text-[#2B6E76]">{dim.score}%</span>
                                                             </div>
-                                                            <div className="h-1.5 bg-[#e4e0d7] rounded-full overflow-hidden">
-                                                                <div className="h-full bg-[#1f674f] rounded-full" style={{ width: `${dim.score}%` }} />
+                                                            <div className="h-1.5 bg-[#DDE1E3] rounded-full overflow-hidden">
+                                                                <div className="h-full bg-[#2B6E76] rounded-full" style={{ width: `${dim.score}%` }} />
                                                             </div>
-                                                            <p className="text-[11px] text-[#667085] leading-tight pt-1">
+                                                            <p className="text-xs text-[#5B6B75] leading-tight pt-1">
                                                                 {dim.description}
                                                             </p>
                                                         </div>
@@ -1691,14 +1689,14 @@ export default function PlanejamentoJornadaPage() {
                                                 </div>
 
                                                 {/* Resumo das 6 Respostas */}
-                                                <div className="bg-white border border-[#e4e0d7] rounded-xl p-4">
+                                                <div className="bg-white border border-[#DDE1E3] rounded-xl p-4">
                                                     <span className="text-xs font-bold text-[#123044] block mb-2">
                                                         Suas Respostas Registradas:
                                                     </span>
                                                     <div className="grid sm:grid-cols-2 gap-2 text-xs">
                                                         {SUITABILITY_QUESTIONS.map((q, idx) => (
-                                                            <div key={q.id} className="p-2 bg-[#f6f4ef] rounded-lg border border-[#e4e0d7]/70 truncate">
-                                                                <span className="text-[10px] font-bold text-[#667085] block truncate">{idx + 1}. {q.title}</span>
+                                                            <div key={q.id} className="p-2 bg-[#F5F6F4] rounded-lg border border-[#DDE1E3]/70 truncate">
+                                                                <span className="text-xs font-bold text-[#5B6B75] block truncate">{idx + 1}. {q.title}</span>
                                                                 <span className="font-semibold text-[#123044] truncate block mt-0.5">{formData[q.name] || "Não respondido"}</span>
                                                             </div>
                                                         ))}
@@ -1706,11 +1704,11 @@ export default function PlanejamentoJornadaPage() {
                                                 </div>
                                             </div>
 
-                                            <div className="pt-6 border-t border-[#e4e0d7] flex flex-col sm:flex-row items-center justify-between gap-4">
+                                            <div className="pt-6 border-t border-[#DDE1E3] flex flex-col sm:flex-row items-center justify-between gap-4">
                                                 <button
                                                     type="button"
                                                     onClick={() => { setShowQuizResult(false); setQuizQuestionIndex(0); }}
-                                                    className="px-4 py-2 text-xs font-bold text-[#667085] hover:text-[#123044] transition-colors flex items-center gap-1.5 cursor-pointer"
+                                                    className="px-4 py-2 text-xs font-bold text-[#5B6B75] hover:text-[#123044] transition-colors flex items-center gap-1.5 cursor-pointer"
                                                 >
                                                     <RotateCcw size={13} /> Revisar Perguntas
                                                 </button>
@@ -1719,7 +1717,7 @@ export default function PlanejamentoJornadaPage() {
                                                     <button
                                                         type="button"
                                                         onClick={() => setIsSuitabilityOpen(false)}
-                                                        className="w-full sm:w-auto px-4 py-2.5 text-xs font-bold text-[#123044] bg-[#f0ece1] hover:bg-[#e4dfd5] rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                                                        className="w-full sm:w-auto px-4 py-2.5 text-xs font-bold text-[#123044] bg-[#EEF0F1] hover:bg-[#DDE1E3] rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                                                     >
                                                         <ArrowLeft size={13} /> Voltar para os 6 Passos
                                                     </button>
@@ -1746,14 +1744,14 @@ export default function PlanejamentoJornadaPage() {
                                     />
 
                                     {/* ─── DELIVERABLES LIST DO MARCO 1 ─── */}
-                                    <div className="mt-8 pt-6 border-t border-[#e4e0d7]">
-                                        <span className="text-xs font-bold text-[#667085] uppercase tracking-wider block mb-3">
+                                    <div className="mt-8 pt-6 border-t border-[#DDE1E3]">
+                                        <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider block mb-3">
                                             Entregáveis do Marco 1
                                         </span>
                                         <div className="grid sm:grid-cols-2 gap-2.5">
                                             {currentStepData.analysis.map((an, i) => (
-                                                <div key={i} className="flex items-center gap-2 text-xs font-medium text-[#123044] bg-[#f6f4ef]/80 p-2.5 rounded-xl border border-[#e4e0d7]/70">
-                                                    <Check size={13} className="text-[#1f674f] shrink-0" />
+                                                <div key={i} className="flex items-center gap-2 text-xs font-medium text-[#123044] bg-[#F5F6F4]/80 p-2.5 rounded-xl border border-[#DDE1E3]/70">
+                                                    <Check size={13} className="text-[#2B6E76] shrink-0" />
                                                     <span>{an}</span>
                                                 </div>
                                             ))}
@@ -1784,11 +1782,11 @@ export default function PlanejamentoJornadaPage() {
                                                         <div className="flex justify-between items-baseline">
                                                             <label 
                                                                 htmlFor={fieldId} 
-                                                                className="text-xs font-bold text-[#123044] flex items-center gap-1"
+                                                                className="text-sm font-semibold text-[#123044] flex items-center gap-1"
                                                             >
                                                                 {fieldLabel}
                                                                 {field.required && <span className="text-red-500 font-bold" title="Campo obrigatório">*</span>}
-                                                                {!field.required && <span className="text-[#a09e99] font-normal text-[11px]">(Opcional)</span>}
+                                                                {!field.required && <span className="text-[#5B6B75] font-normal text-xs">(Opcional)</span>}
                                                             </label>
                                                         </div>
 
@@ -1806,10 +1804,10 @@ export default function PlanejamentoJornadaPage() {
                                                                     aria-invalid={hasFieldError}
                                                                     aria-describedby={hasFieldError ? `err-${field.name}` : undefined}
                                                                     onChange={(e) => handleInputChange(field.name, formatCurrencyInput(e.target.value))}
-                                                                    className={`w-full bg-[#f6f4ef] rounded-xl px-4 py-3 text-sm text-[#123044] font-medium placeholder:text-[#a09e99] focus:outline-none transition-all border ${
+                                                                    className={`w-full bg-white rounded-[12px] px-4 py-3 text-base text-[#123044] font-medium placeholder:text-[#5B6B75]/70 focus:outline-none transition-all border ${
                                                                         hasFieldError 
                                                                             ? "border-red-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-red-50/20" 
-                                                                            : "border-[#e4e0d7] focus:border-[#1f674f] focus:ring-1 focus:ring-[#1f674f]"
+                                                                            : "border-[#DDE1E3] focus:border-[#2B6E76] focus:ring-1 focus:ring-[#2B6E76]"
                                                                         }`}
                                                                 />
                                                             </div>
@@ -1830,10 +1828,10 @@ export default function PlanejamentoJornadaPage() {
                                                                 aria-invalid={hasFieldError}
                                                                 aria-describedby={hasFieldError ? `err-${field.name}` : undefined}
                                                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                                                className={`w-full bg-[#f6f4ef] rounded-xl px-4 py-3 text-sm text-[#123044] font-medium placeholder:text-[#a09e99] focus:outline-none transition-all border ${
+                                                                className={`w-full bg-white rounded-[12px] px-4 py-3 text-base text-[#123044] font-medium placeholder:text-[#5B6B75]/70 focus:outline-none transition-all border ${
                                                                     hasFieldError 
                                                                         ? "border-red-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-red-50/20" 
-                                                                        : "border-[#e4e0d7] focus:border-[#1f674f] focus:ring-1 focus:ring-[#1f674f]"
+                                                                        : "border-[#DDE1E3] focus:border-[#2B6E76] focus:ring-1 focus:ring-[#2B6E76]"
                                                                     }`}
                                                             />
                                                         )}
@@ -1850,10 +1848,10 @@ export default function PlanejamentoJornadaPage() {
                                                                 aria-invalid={hasFieldError}
                                                                 aria-describedby={hasFieldError ? `err-${field.name}` : undefined}
                                                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                                                className={`w-full bg-[#f6f4ef] rounded-xl px-4 py-3 text-sm text-[#123044] font-medium placeholder:text-[#a09e99] focus:outline-none transition-all border ${
+                                                                className={`w-full bg-white rounded-[12px] px-4 py-3 text-base text-[#123044] font-medium placeholder:text-[#5B6B75]/70 focus:outline-none transition-all border ${
                                                                     hasFieldError 
                                                                         ? "border-red-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-red-50/20" 
-                                                                        : "border-[#e4e0d7] focus:border-[#1f674f] focus:ring-1 focus:ring-[#1f674f]"
+                                                                        : "border-[#DDE1E3] focus:border-[#2B6E76] focus:ring-1 focus:ring-[#2B6E76]"
                                                                     }`}
                                                             />
                                                         )}
@@ -1868,10 +1866,10 @@ export default function PlanejamentoJornadaPage() {
                                                                 aria-invalid={hasFieldError}
                                                                 aria-describedby={hasFieldError ? `err-${field.name}` : undefined}
                                                                 onChange={(e) => handleInputChange(field.name, e.target.value)}
-                                                                className={`w-full bg-[#f6f4ef] rounded-xl px-4 py-3 text-sm text-[#123044] font-medium focus:outline-none transition-all border cursor-pointer ${
+                                                                className={`w-full bg-white rounded-[12px] px-4 py-3 text-base text-[#123044] font-medium focus:outline-none transition-all border cursor-pointer ${
                                                                     hasFieldError 
                                                                         ? "border-red-400 focus:border-red-600 focus:ring-1 focus:ring-red-600 bg-red-50/20" 
-                                                                        : "border-[#e4e0d7] focus:border-[#1f674f] focus:ring-1 focus:ring-[#1f674f]"
+                                                                        : "border-[#DDE1E3] focus:border-[#2B6E76] focus:ring-1 focus:ring-[#2B6E76]"
                                                                     }`}
                                                             >
                                                                 <option value="">Selecione uma opção...</option>
@@ -1900,8 +1898,8 @@ export default function PlanejamentoJornadaPage() {
                                                                             val === opt 
                                                                                 ? "bg-[#123044] text-white !text-white border-[#123044] shadow-sm" 
                                                                                 : hasFieldError
-                                                                                    ? "bg-red-50/40 text-[#123044] border-red-200 hover:bg-[#e4e0d7]/60"
-                                                                                    : "bg-[#f6f4ef] text-[#123044] border-[#e4e0d7] hover:bg-[#e4e0d7]/60"
+                                                                                    ? "bg-red-50/40 text-[#123044] border-red-200 hover:bg-[#DDE1E3]/60"
+                                                                                    : "bg-[#F5F6F4] text-[#123044] border-[#DDE1E3] hover:bg-[#DDE1E3]/60"
                                                                         }`}
                                                                         style={val === opt ? { color: "#ffffff" } : undefined}
                                                                     >
@@ -1917,7 +1915,7 @@ export default function PlanejamentoJornadaPage() {
                                                                 <AlertCircle size={12} /> {fieldErrors[field.name]}
                                                             </p>
                                                         ) : fieldHelpText ? (
-                                                            <p className="text-[11px] text-[#667085] leading-normal">
+                                                            <p className="text-xs text-[#5B6B75] leading-normal">
                                                                 {fieldHelpText}
                                                             </p>
                                                         ) : null}
@@ -1928,14 +1926,14 @@ export default function PlanejamentoJornadaPage() {
                                     </div>
 
                                     {/* ─── DELIVERABLES LIST ────────────────────────────────────── */}
-                                    <div className="mt-8 pt-6 border-t border-[#e4e0d7]">
-                                        <span className="text-xs font-bold text-[#667085] uppercase tracking-wider block mb-3">
+                                    <div className="mt-8 pt-6 border-t border-[#DDE1E3]">
+                                        <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider block mb-3">
                                             Entregáveis do Marco {current + 1}
                                         </span>
                                         <div className="grid sm:grid-cols-2 gap-2.5">
                                             {currentStepData.analysis.map((an, i) => (
-                                                <div key={i} className="flex items-center gap-2 text-xs font-medium text-[#123044] bg-[#f6f4ef]/80 p-2.5 rounded-xl border border-[#e4e0d7]/70">
-                                                    <Check size={13} className="text-[#1f674f] shrink-0" />
+                                                <div key={i} className="flex items-center gap-2 text-xs font-medium text-[#123044] bg-[#F5F6F4]/80 p-2.5 rounded-xl border border-[#DDE1E3]/70">
+                                                    <Check size={13} className="text-[#2B6E76] shrink-0" />
                                                     <span>{an}</span>
                                                 </div>
                                             ))}
@@ -1948,11 +1946,11 @@ export default function PlanejamentoJornadaPage() {
 
                     {/* ─── BOTTOM NAVIGATION BUTTONS ────────────────────────────────── */}
                     {isSuitabilityOpen ? (
-                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-[#e4e0d7]">
+                        <div className="flex items-center justify-between mt-auto pt-8 border-t border-[#DDE1E3]">
                             <button
                                 type="button"
                                 onClick={() => setIsSuitabilityOpen(false)}
-                                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#667085] hover:text-[#123044] transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold text-[#5B6B75] hover:text-[#123044] transition-colors cursor-pointer"
                             >
                                 <ArrowLeft size={14} /> Voltar para Marco {current + 1}
                             </button>
@@ -1967,12 +1965,12 @@ export default function PlanejamentoJornadaPage() {
                             </button>
                         </div>
                     ) : (
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-auto pt-8 border-t border-[#e4e0d7]">
+                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-auto pt-8 border-t border-[#DDE1E3]">
                             <button
                                 type="button"
                                 onClick={() => handleStepJump(Math.max(0, current - 1))}
                                 disabled={current === 0}
-                                className="w-full sm:w-auto px-4 py-2.5 text-xs font-bold text-[#667085] hover:text-[#123044] disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
+                                className="w-full sm:w-auto px-4 py-2.5 text-xs font-bold text-[#5B6B75] hover:text-[#123044] disabled:opacity-20 disabled:pointer-events-none transition-colors cursor-pointer"
                             >
                                 Voltar para Marco {current}
                             </button>
@@ -1986,7 +1984,7 @@ export default function PlanejamentoJornadaPage() {
                                                 setIsSuitabilityOpen(true)
                                                 window.scrollTo({ top: 0, behavior: "smooth" })
                                             }}
-                                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#eef4f1] hover:bg-[#dce9e3] text-[#1f674f] text-xs font-bold rounded-xl transition-all cursor-pointer border border-[#1f674f]/20"
+                                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#E3EEEF] hover:bg-[#D3E4E6] text-[#2B6E76] text-xs font-bold rounded-xl transition-all cursor-pointer border border-[#2B6E76]/20"
                                         >
                                             <Compass size={15} />
                                             Preencher Suitability (Opcional)
@@ -2004,7 +2002,7 @@ export default function PlanejamentoJornadaPage() {
                                     <button
                                         type="button"
                                         onClick={goNext}
-                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 bg-[#123044] hover:bg-[#1e4866] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
+                                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#2B6E76] hover:bg-[#245E65] text-white text-sm font-medium rounded-full transition-colors cursor-pointer"
                                     >
                                         Avançar para Marco {current + 2}
                                         <ArrowRight size={16} />

@@ -149,7 +149,7 @@ function parseMoneyInput(value: string) {
 }
 
 const formatBRLCompact = (v: number) => {
-  if (v >= 1_000_000) return `R$ ${(v / 1_000_000).toFixed(1)}M`;
+  if (v >= 1_000_000) return `R$ ${(v / 1_000_000).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
   if (v >= 1_000) return `R$ ${(v / 1_000).toFixed(0)}k`;
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(v);
 };
@@ -253,8 +253,8 @@ function TrendChart({ points, mode }: { points: ChartPoint[]; mode: CalcMode }) 
         <AreaChart data={points} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#1f674f" stopOpacity={0.25} />
-              <stop offset="95%" stopColor="#1f674f" stopOpacity={0.02} />
+              <stop offset="5%" stopColor="#2B6E76" stopOpacity={0.25} />
+              <stop offset="95%" stopColor="#2B6E76" stopOpacity={0.02} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
@@ -300,7 +300,7 @@ function TrendChart({ points, mode }: { points: ChartPoint[]; mode: CalcMode }) 
             type="monotone" 
             dataKey="value" 
             name={seriesName} 
-            stroke="#1f674f" 
+            stroke="#2B6E76" 
             fill="url(#colorValue)" 
             strokeWidth={2.5} 
           />
@@ -467,7 +467,7 @@ export default function CalculadoraInflacao() {
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/60 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-2.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1f674f]" /> Correção Monetária & Poder de Compra
+            <ShieldCheck className="w-3.5 h-3.5 text-[#2B6E76]" /> Correção Monetária & Poder de Compra
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-dash-text">
             Calculadora de Inflação & Poder de Compra
@@ -495,14 +495,14 @@ export default function CalculadoraInflacao() {
                     }}
                     className={`py-2.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200 flex flex-col items-center justify-center gap-0.5 text-center ${
                       mode === "forward"
-                        ? "bg-[#1f674f] text-white shadow-xs"
+                        ? "bg-[#2B6E76] text-white shadow-xs"
                         : "text-dash-text-muted hover:text-dash-text hover:bg-dash-surface"
                     }`}
                   >
                     <span className="flex items-center gap-1">
                       <TrendingUp className="w-3.5 h-3.5" /> Atualizar valor
                     </span>
-                    <span className={`text-[10px] font-normal ${mode === "forward" ? "text-white/80" : "text-dash-text-light"}`}>
+                    <span className={`text-xs font-normal ${mode === "forward" ? "text-white/80" : "text-dash-text-light"}`}>
                       Passado → Hoje
                     </span>
                   </button>
@@ -516,14 +516,14 @@ export default function CalculadoraInflacao() {
                     }}
                     className={`py-2.5 px-2 rounded-lg text-xs font-semibold transition-all duration-200 flex flex-col items-center justify-center gap-0.5 text-center ${
                       mode === "backward"
-                        ? "bg-[#1f674f] text-white shadow-xs"
+                        ? "bg-[#2B6E76] text-white shadow-xs"
                         : "text-dash-text-muted hover:text-dash-text hover:bg-dash-surface"
                     }`}
                   >
                     <span className="flex items-center gap-1">
                       <RotateCcw className="w-3.5 h-3.5" /> Voltar no tempo
                     </span>
-                    <span className={`text-[10px] font-normal ${mode === "backward" ? "text-white/80" : "text-dash-text-light"}`}>
+                    <span className={`text-xs font-normal ${mode === "backward" ? "text-white/80" : "text-dash-text-light"}`}>
                       Hoje → Passado
                     </span>
                   </button>
@@ -606,8 +606,8 @@ export default function CalculadoraInflacao() {
 
                 {/* Atalhos Rápidos */}
                 <div className="pt-1">
-                  <div className="flex items-center gap-1 text-[11px] text-dash-text-muted mb-1.5 font-medium">
-                    <Calendar className="w-3 h-3 text-[#1f674f]" /> Atalhos de período:
+                  <div className="flex items-center gap-1 text-xs text-dash-text-muted mb-1.5 font-medium">
+                    <Calendar className="w-3 h-3 text-[#2B6E76]" /> Atalhos de período:
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[
@@ -643,7 +643,7 @@ export default function CalculadoraInflacao() {
                   <button 
                     type="submit" 
                     disabled={loading}
-                    className="w-full bg-[#1f674f] hover:bg-[#18533f] text-white font-semibold py-3 px-4 rounded-xl transition-colors disabled:opacity-70 shadow-sm flex items-center justify-center gap-2"
+                    className="w-full bg-[#2B6E76] hover:bg-[#18533f] text-white font-semibold py-3 px-4 rounded-xl transition-colors disabled:opacity-70 shadow-sm flex items-center justify-center gap-2"
                   >
                     {loading ? (
                       "Consultando BACEN..."
@@ -673,7 +673,7 @@ export default function CalculadoraInflacao() {
           <div className="lg:col-span-2 space-y-6">
             {!result ? (
               <div className="bg-dash-surface border border-dash-border rounded-2xl h-full min-h-[360px] flex flex-col items-center justify-center text-dash-text-muted p-8 text-center shadow-xs">
-                <div className="w-16 h-16 bg-emerald-50 text-[#1f674f] rounded-2xl flex items-center justify-center mb-4 border border-emerald-100">
+                <div className="w-16 h-16 bg-emerald-50 text-[#2B6E76] rounded-2xl flex items-center justify-center mb-4 border border-emerald-100">
                   <TrendingUp className="w-8 h-8" />
                 </div>
                 <h3 className="font-semibold text-lg text-dash-text">Seu resultado aparecerá aqui</h3>
@@ -687,7 +687,7 @@ export default function CalculadoraInflacao() {
               <>
                 {/* Hero do Resultado */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="bg-[#1f674f] text-white p-6 rounded-2xl shadow-lg relative overflow-hidden flex flex-col justify-between">
+                  <div className="bg-[#2B6E76] text-white p-6 rounded-2xl shadow-lg relative overflow-hidden flex flex-col justify-between">
                     <div className="absolute top-0 right-0 p-4 opacity-10">
                       <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
                     </div>
@@ -727,45 +727,45 @@ export default function CalculadoraInflacao() {
                   {/* 4 Cards de Métricas */}
                   <div className="grid grid-cols-2 gap-3.5">
                     <div className="bg-dash-surface p-4 sm:p-4.5 rounded-2xl border border-dash-border shadow-xs">
-                      <p className="text-[10px] sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
+                      <p className="text-xs sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
                         Inflação Acumulada
                       </p>
-                      <p className="text-xl sm:text-2xl font-bold text-[#1f674f]">
+                      <p className="text-xl sm:text-2xl font-bold text-[#2B6E76]">
                         +{percent.format(result.accumulated)}%
                       </p>
-                      <p className="text-[10px] text-dash-text-muted mt-0.5">Em {result.months} meses analisados</p>
+                      <p className="text-xs text-dash-text-muted mt-0.5">Em {result.months} meses analisados</p>
                     </div>
 
                     <div className="bg-dash-surface p-4 sm:p-4.5 rounded-2xl border border-dash-border shadow-xs">
-                      <p className="text-[10px] sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
+                      <p className="text-xs sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
                         Diferença Nominal
                       </p>
                       <p className="text-xl sm:text-2xl font-bold text-dash-text">
                         {money.format(result.increase)}
                       </p>
-                      <p className="text-[10px] text-dash-text-muted mt-0.5">
+                      <p className="text-xs text-dash-text-muted mt-0.5">
                         {result.mode === "forward" ? "Correção da inflação" : "Impacto em reais"}
                       </p>
                     </div>
 
                     <div className="bg-dash-surface p-4 sm:p-4.5 rounded-2xl border border-dash-border shadow-xs">
-                      <p className="text-[10px] sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
+                      <p className="text-xs sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
                         Perda de Poder de Compra
                       </p>
                       <p className="text-xl sm:text-2xl font-bold text-rose-600">
                         -{percent.format(result.purchasingPowerLoss)}%
                       </p>
-                      <p className="text-[10px] text-dash-text-muted mt-0.5">Erosão real no período</p>
+                      <p className="text-xs text-dash-text-muted mt-0.5">Erosão real no período</p>
                     </div>
 
                     <div className="bg-dash-surface p-4 sm:p-4.5 rounded-2xl border border-dash-border shadow-xs">
-                      <p className="text-[10px] sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
+                      <p className="text-xs sm:text-xs text-dash-text-light font-semibold uppercase tracking-wider mb-1">
                         {result.mode === "forward" ? "Fator Multiplicador" : "Fator Divisor"}
                       </p>
                       <p className="text-lg sm:text-xl font-bold text-dash-text">
                         {result.factor.toFixed(6).replace(".", ",")}
                       </p>
-                      <p className="text-[10px] text-dash-text-muted mt-0.5">Média: {percent.format(result.annualized)}% a.a.</p>
+                      <p className="text-xs text-dash-text-muted mt-0.5">Média: {percent.format(result.annualized)}% a.a.</p>
                     </div>
                   </div>
                 </div>
@@ -781,7 +781,7 @@ export default function CalculadoraInflacao() {
                         Série histórica de {result.months} meses divulgada pelo {currentIndex.source} ({currentIndex.name})
                       </p>
                     </div>
-                    <div className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-[#1f674f] border border-emerald-100">
+                    <div className="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-[#2B6E76] border border-emerald-100">
                       {result.mode === "forward" ? "Passado → Hoje" : "Hoje → Passado"}
                     </div>
                   </div>
@@ -790,7 +790,7 @@ export default function CalculadoraInflacao() {
                 
                 {/* Aviso Educativo Obrigatório */}
                 <div className="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-4 sm:p-5 text-sm text-emerald-950 flex items-start gap-3.5 shadow-xs">
-                  <div className="p-2 rounded-xl bg-emerald-100/80 text-[#1f674f] shrink-0 mt-0.5">
+                  <div className="p-2 rounded-xl bg-emerald-100/80 text-[#2B6E76] shrink-0 mt-0.5">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">

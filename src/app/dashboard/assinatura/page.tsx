@@ -1,8 +1,12 @@
 "use client"
 
 import Link from "next/link"
-import { Crown, ArrowRight, CheckCircle2, Zap } from "lucide-react"
+import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react"
 import { useSession } from "next-auth/react"
+import { Card } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { PageHeader } from "@/components/ui/arvo-primitives"
 
 export default function DashboardAssinaturaPage() {
     const { data: session } = useSession()
@@ -10,131 +14,110 @@ export default function DashboardAssinaturaPage() {
     const isPremium = subscriptionStatus !== "FREE"
 
     return (
-        <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 space-y-6">
-            <div className="space-y-1">
-                <div className="text-2xl sm:text-3xl font-bold text-dash-text tracking-tight">Assinatura</div>
-                <div className="text-sm text-dash-text-muted">Gerencie seu plano e acesse os benefícios da ARVO.</div>
-            </div>
+        <div className="space-y-6">
+            <PageHeader
+                eyebrow="Sua conta"
+                title="Assinatura"
+                description="Gerencie seu plano e acompanhe os recursos disponíveis na plataforma ARVO."
+            />
 
-            {/* Status Card */}
-            <div
-                className="rounded-2xl p-7 mb-5 border"
-                style={{
-                    backgroundColor: isPremium ? '#0A192F' : '#FFFFFF',
-                    borderColor: isPremium ? 'transparent' : 'rgba(10,25,47,0.1)'
-                }}
-            >
-                <div className="flex items-start justify-between mb-5">
-                    <div>
-                        <div style={{ color: isPremium ? 'rgba(255,255,255,0.55)' : '#94A3B8', fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>
+            {/* Status Card — Plano atual em tint (sem fundo escuro) */}
+            <Card variant="tint" className="p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1.5">
+                        <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--arvo-primary)]">
                             Plano atual
                         </div>
-                        <div className="text-3xl font-bold tracking-tight" style={{ color: isPremium ? '#FFFFFF' : '#0A192F', lineHeight: 1 }}>
-                            {isPremium ? 'ARVO Premium' : 'Plano Gratuito'}
+                        <div className="font-display text-3xl font-semibold tracking-[-0.02em] text-[var(--arvo-ink)]">
+                            {isPremium ? "ARVO Premium" : "Plano Gratuito"}
                         </div>
-                        {isPremium && (
-                            <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: 13, marginTop: 6 }}>Acesso completo a todos os recursos</div>
+                        <p className="text-sm text-[var(--arvo-ink-2)]">
+                            {isPremium
+                                ? "Acesso completo a todas as carteiras, ferramentas e orientação da equipe ARVO."
+                                : "Você tem acesso às ferramentas iniciais. Assine para liberar todas as carteiras e o acompanhamento completo."}
+                        </p>
+                    </div>
+                    <div className="flex items-center gap-3 shrink-0">
+                        <div className="w-12 h-12 rounded-[12px] bg-[var(--arvo-surface)] border border-[var(--arvo-line)] text-[var(--arvo-primary)] flex items-center justify-center">
+                            <ShieldCheck className="w-6 h-6" />
+                        </div>
+                        {!isPremium && (
+                            <Button asChild variant="primary">
+                                <Link href="/premium">
+                                    Assinar plano
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </Button>
                         )}
                     </div>
-                    <div style={{
-                        padding: 12,
-                        borderRadius: 12,
-                        backgroundColor: isPremium ? 'rgba(255,255,255,0.1)' : '#EEF2F7'
-                    }}>
-                        <Crown style={{ width: 28, height: 28, color: isPremium ? '#FFFFFF' : '#0A192F' }} />
-                    </div>
                 </div>
+            </Card>
 
-                {!isPremium && (
-                    <Link
-                        href="/premium"
-                        className="flex items-center gap-2 px-6 py-3 text-sm font-semibold rounded-xl w-fit transition-colors hover:opacity-90"
-                        style={{ backgroundColor: '#0A192F', color: '#FFFFFF' }}
-                    >
-                        <Zap className="w-4 h-4" />
-                        Assinar Premium
-                        <ArrowRight className="w-4 h-4" />
-                    </Link>
-                )}
-            </div>
-
-            {/* Upgrade CTA Banner — only for FREE users */}
-            {!isPremium && (
-                <div
-                    className="rounded-2xl p-6 sm:p-7 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6 bg-gradient-to-r from-[#C08A34] to-[#A06F20] text-white border border-[#D89F48]/40 shadow-sm"
-                >
+            {/* Comparação de planos — dois cards brancos lado a lado */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card className="p-6 flex flex-col justify-between">
                     <div>
-                        <div className="text-white text-base sm:text-lg font-bold mb-1 flex items-center gap-2">
-                            <Crown className="w-5 h-5 text-amber-200 shrink-0" />
-                            Pronto para assinar o plano ARVO Premium?
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                            <h2 className="font-display text-xl font-semibold text-[var(--arvo-ink)]">
+                                Plano Gratuito
+                            </h2>
+                            {!isPremium && <Badge variant="neutral">Atual</Badge>}
                         </div>
-                        <div className="text-amber-100/90 text-xs sm:text-sm">
-                            Acesso a todas as 4 carteiras, relatórios trimestrais e agendamento 1:1. Pague com <strong>Pix</strong> ou <strong>Cartão de Crédito</strong>.
+                        <div className="flex flex-col gap-3">
+                            {[
+                                "Acesso à 1 carteira ARVO",
+                                "Simulador de independência financeira",
+                                "Acompanhamento básico de portfólio",
+                                "Trilhas de educação financeira",
+                            ].map((feature) => (
+                                <div key={feature} className="flex items-center gap-2.5 text-sm text-[var(--arvo-ink-2)]">
+                                    <CheckCircle2 className="w-4 h-4 text-[var(--arvo-muted)] shrink-0" />
+                                    <span>{feature}</span>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                    <Link
-                        href="/premium"
-                        className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold whitespace-nowrap transition-all hover:bg-[#0F2A3D] hover:text-white bg-white text-[#0F2A3D] text-sm shrink-0 shadow-xs"
-                    >
-                        <Zap className="w-4 h-4 text-amber-600" />
-                        Assinar agora
-                        <ArrowRight className="w-4 h-4" />
-                    </Link>
-                </div>
-            )}
+                </Card>
 
-            {/* Feature comparison */}
-            <div className="grid grid-cols-2 gap-4">
-                <div className="bg-dash-surface border border-dash-border rounded-2xl p-6">
-                    <div className="text-sm font-semibold text-dash-text mb-4">Plano Gratuito</div>
-                    <div className="flex flex-col gap-3">
-                        {[
-                            "Acesso à 1 carteira ARVO",
-                            "Simulador de independência financeira",
-                            "Acompanhamento básico de portfólio",
-                            "Trilhas de educação financeira",
-                        ].map((feature) => (
-                            <div key={feature} className="flex items-center gap-2.5 text-[13px] text-dash-text-muted">
-                                <CheckCircle2 className="w-4 h-4 text-dash-text-light shrink-0" />
-                                {feature}
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                {/* Premium card with explicit inline styles to bypass Tailwind opacity issues */}
-                <div className="rounded-2xl p-6" style={{ backgroundColor: '#0A192F' }}>
-                    <div className="flex items-center justify-between mb-4">
-                        <div style={{ fontSize: 14, fontWeight: 600, color: '#FFFFFF' }}>Plano Premium</div>
-                        <Crown style={{ width: 16, height: 16, color: 'rgba(255,255,255,0.6)' }} />
-                    </div>
-                    <div className="flex flex-col gap-3">
-                        {[
-                            "Acesso a todas as 4 carteiras ARVO",
-                            "Planejamento financeiro personalizado",
-                            "Acompanhamento em tempo real",
-                            "Vídeos exclusivos da equipe",
-                            "Suporte prioritário",
-                            "Relatórios trimestrais de desempenho",
-                        ].map((feature) => (
-                            <div key={feature} className="flex items-center gap-2.5" style={{ fontSize: 13, color: 'rgba(255,255,255,0.75)' }}>
-                                <CheckCircle2 style={{ width: 16, height: 16, color: '#FFFFFF', flexShrink: 0 }} />
-                                {feature}
-                            </div>
-                        ))}
+                <Card className="p-6 flex flex-col justify-between border-2 border-[var(--arvo-primary)]">
+                    <div>
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                            <h2 className="font-display text-xl font-semibold text-[var(--arvo-ink)]">
+                                Plano ARVO Premium
+                            </h2>
+                            <Badge variant="primary">Recomendado</Badge>
+                        </div>
+                        <div className="flex flex-col gap-3">
+                            {[
+                                "Acesso a todas as 4 carteiras ARVO",
+                                "Planejamento financeiro personalizado",
+                                "Acompanhamento em tempo real",
+                                "Vídeos exclusivos da equipe",
+                                "Suporte prioritário e agendamento 1:1",
+                                "Relatórios trimestrais de desempenho",
+                            ].map((feature) => (
+                                <div key={feature} className="flex items-center gap-2.5 text-sm text-[var(--arvo-ink-2)]">
+                                    <CheckCircle2 className="w-4 h-4 text-[var(--arvo-primary)] shrink-0" />
+                                    <span>{feature}</span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     {!isPremium && (
-                        <Link
-                            href="/premium"
-                            className="mt-5 flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold rounded-xl transition-colors hover:opacity-90"
-                            style={{ backgroundColor: '#FFFFFF', color: '#0A192F' }}
-                        >
-                            Fazer upgrade
-                            <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        <div className="mt-6 pt-4 border-t border-[var(--arvo-line-soft)]">
+                            <Button asChild variant="primary" className="w-full">
+                                <Link href="/premium">
+                                    Assinar agora
+                                    <ArrowRight className="w-4 h-4" />
+                                </Link>
+                            </Button>
+                            <p className="text-xs text-[var(--arvo-muted)] text-center mt-2.5">
+                                Pagamento via Pix ou cartão de crédito · Garantia de 7 dias
+                            </p>
+                        </div>
                     )}
-                </div>
+                </Card>
             </div>
         </div>
     )

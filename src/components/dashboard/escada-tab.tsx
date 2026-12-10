@@ -376,7 +376,7 @@ function DadosStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                         <div className="grid gap-2 sm:grid-cols-3">
                             {(Object.keys(EXPENSE_LABELS) as ExpenseKey[]).map((k) => (
                                 <div key={k}>
-                                    <label className="mb-0.5 block text-[11px] text-dash-text-light">{EXPENSE_LABELS[k]}</label>
+                                    <label className="mb-0.5 block text-xs text-dash-text-light">{EXPENSE_LABELS[k]}</label>
                                     <DashInput value={expenses[k]} onChange={(v) => setExpense(k, v)} />
                                 </div>
                             ))}
@@ -403,7 +403,7 @@ function DadosStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                                     ? "border-dash-accent bg-dash-accent-light ring-1 ring-dash-accent/20"
                                     : "border-dash-border hover:border-dash-border-strong"}`}>
                                 <div className="text-xl font-bold text-dash-text">{label}</div>
-                                <div className="mt-0.5 text-[10px] text-dash-text-light">{help}</div>
+                                <div className="mt-0.5 text-xs text-dash-text-light">{help}</div>
                             </button>
                         ))}
                     </div>
@@ -415,7 +415,7 @@ function DadosStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                                 { label: "Reserva-alvo", value: fmt(computed.metaReserva) },
                             ].map(({ label, value }) => (
                                 <div key={label} className="rounded-lg border border-dash-border bg-dash-bg px-3 py-2">
-                                    <div className="text-[10px] uppercase tracking-widest text-dash-text-light">{label}</div>
+                                    <div className="text-xs uppercase tracking-widest text-dash-text-light">{label}</div>
                                     <div className="mt-0.5 font-semibold text-dash-text">{value}</div>
                                 </div>
                             ))}
@@ -451,10 +451,10 @@ function FundCardDrag({ fund, allocated }: { fund: FundCard; allocated: boolean 
         >
             <div className="mb-1 flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${c.dot}`} />
-                <span className="text-[10px] uppercase tracking-[0.14em] text-dash-text-light">{fund.type}</span>
+                <span className="text-xs uppercase tracking-[0.14em] text-dash-text-light">{fund.type}</span>
             </div>
             <div className="text-xs font-medium text-dash-text">{fund.shortName}</div>
-            <div className="mt-0.5 text-[11px] text-dash-text-muted">{fund.yield12m}</div>
+            <div className="mt-0.5 text-xs text-dash-text-muted">{fund.yield12m}</div>
             <div className="mt-1.5 flex items-center gap-0.5">
                 {Array.from({ length: 5 }).map((_, i) => (
                     <span key={i} className={`h-1 w-2.5 rounded-full ${i < fund.risk ? c.bar : "bg-dash-surface-active"}`} />
@@ -462,7 +462,7 @@ function FundCardDrag({ fund, allocated }: { fund: FundCard; allocated: boolean 
             </div>
             {allocated && (
                 <div className="absolute inset-0 flex items-center justify-center rounded-xl bg-white/60">
-                    <span className="text-[10px] text-dash-text-light font-medium">alocado</span>
+                    <span className="text-xs text-dash-text-light font-medium">alocado</span>
                 </div>
             )}
         </div>
@@ -478,13 +478,13 @@ function BucketRow({ entry, bucketKey }: { entry: BucketEntry; bucketKey: StepKe
     return (
         <div className={`flex items-center justify-between gap-1 rounded-lg border ${c.border} ${c.bg} px-2 py-1.5`}>
             <div className="min-w-0 flex-1 group relative cursor-help">
-                <div className="truncate text-[11px] font-bold text-dash-text tracking-tight">{fund ? (fund.shortName || fund.name) : entry.customName ?? "Fundo externo"}</div>
+                <div className="truncate text-xs font-bold text-dash-text tracking-tight">{fund ? (fund.shortName || fund.name) : entry.customName ?? "Fundo externo"}</div>
                 <div className="truncate text-[9.5px] text-dash-text-light">{fund ? fund.type : "Externo"}</div>
 
                 {/* CSS Tooltip Hover Card */}
                 {fund && hist && (
                     <div className="pointer-events-none absolute left-0 bottom-full mb-2 w-48 opacity-0 group-hover:opacity-100 transition-opacity z-[100] bg-dash-surface rounded-xl border border-dash-border shadow-xl p-3 text-xs text-dash-text overflow-hidden">
-                        <div className="font-bold border-b border-dash-border pb-1.5 mb-2 leading-tight text-[11px]">{fund.name}</div>
+                        <div className="font-bold border-b border-dash-border pb-1.5 mb-2 leading-tight text-xs">{fund.name}</div>
                         <div className="grid grid-cols-2 gap-y-1.5 text-[10.5px]">
                             <span className="text-dash-text-muted">1 Mês:</span><span className={`font-semibold text-right ${hist.m1 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{(hist.m1 > 0 ? "+" : "")}{hist.m1.toFixed(2)}%</span>
                             <span className="text-dash-text-muted">12 Meses:</span><span className={`font-semibold text-right ${hist.m12 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{(hist.m12 > 0 ? "+" : "")}{hist.m12.toFixed(2)}%</span>
@@ -495,9 +495,9 @@ function BucketRow({ entry, bucketKey }: { entry: BucketEntry; bucketKey: StepKe
                 )}
             </div>
             <div className="flex shrink-0 items-center justify-end gap-1 w-max">
-                <div className="text-[11px] font-bold text-dash-text truncate max-w-[65px]">{fmt(entry.value)}</div>
-                <button onClick={() => openEditEntry(bucketKey, entry.entryId)} className="rounded border border-dash-border px-1 py-0.5 text-[9px] font-medium text-dash-text-muted hover:bg-dash-surface-active transition shrink-0">editar</button>
-                <button onClick={() => removeEntry(bucketKey, entry.entryId)} className="rounded border border-dash-border px-1.5 py-0.5 text-[9px] font-medium text-red-500 hover:bg-red-50 transition shrink-0">✕</button>
+                <div className="text-xs font-bold text-dash-text truncate max-w-[65px]">{fmt(entry.value)}</div>
+                <button onClick={() => openEditEntry(bucketKey, entry.entryId)} className="rounded border border-dash-border px-1 py-0.5 text-xs font-medium text-dash-text-muted hover:bg-dash-surface-active transition shrink-0">editar</button>
+                <button onClick={() => removeEntry(bucketKey, entry.entryId)} className="rounded border border-dash-border px-1.5 py-0.5 text-xs font-medium text-red-500 hover:bg-red-50 transition shrink-0">✕</button>
             </div>
         </div>
     );
@@ -532,26 +532,26 @@ function BucketDrop({ stepKey, status, computed }: { stepKey: StepKey; status: S
                 <div>
                     <div className="flex items-center gap-1.5">
                         <span className={`h-2 w-2 shrink-0 rounded-full ${c.dot}`} />
-                        <span className="text-[10px] uppercase tracking-[0.16em] text-dash-text-light truncate">{meta.title}</span>
+                        <span className="text-xs uppercase tracking-[0.16em] text-dash-text-light truncate">{meta.title}</span>
                     </div>
                     <div className="mt-0.5 text-sm font-medium text-dash-text leading-tight">{meta.subtitle}</div>
                 </div>
-                <span className={`rounded-full border px-2 py-0.5 text-[10px] ${statusColor[status]}`}>{statusLabel[status]}</span>
+                <span className={`rounded-full border px-2 py-0.5 text-xs ${statusColor[status]}`}>{statusLabel[status]}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5 p-3">
                 <div className="rounded-lg bg-dash-bg px-2 py-1.5 min-w-0">
-                    <div className="text-[10px] text-dash-text-light">Total</div>
+                    <div className="text-xs text-dash-text-light">Total</div>
                     <div className="text-sm font-semibold text-dash-text truncate">{fmt(total)}</div>
                 </div>
                 <div className="rounded-lg bg-dash-bg px-2 py-1.5 min-w-0">
-                    <div className="text-[10px] text-dash-text-light">{stepKey === "reserva" ? "Meta" : "Faixa"}</div>
+                    <div className="text-xs text-dash-text-light">{stepKey === "reserva" ? "Meta" : "Faixa"}</div>
                     <div className="text-sm font-semibold text-dash-text truncate">{stepKey === "reserva" ? fmt(target) : band ? `${band.min}–${band.max}%` : "—"}</div>
                 </div>
             </div>
 
             <div className="px-3 pb-2">
-                <div className="mb-1 flex justify-between text-[10px] text-dash-text-light">
+                <div className="mb-1 flex justify-between text-xs text-dash-text-light">
                     <span>{Math.round(pct)}%</span>
                     {band && <span className={pct >= band.min && pct <= band.max ? "text-emerald-600" : "text-amber-600"}>alvo {band.target}%</span>}
                 </div>
@@ -604,7 +604,7 @@ function AllocModal({ computed }: { computed: ReturnType<typeof useComputed> }) 
         const bucketTargetVol = computed.bucketTargets[bk] ?? 0;
         const recommnendedVolume = bucketTargetVol * (suggestionForFund.weight / 100);
         recommendationEl = (
-            <div className="mt-2.5 text-[11px] text-dash-accent bg-dash-accent-light/40 px-3 py-2 rounded-lg border border-dash-accent/20">
+            <div className="mt-2.5 text-xs text-dash-accent bg-dash-accent-light/40 px-3 py-2 rounded-lg border border-dash-accent/20">
                 <span className="opacity-80">Recomendado na Carteira ARVO:</span> <br />
                 <span className="font-bold">{suggestionForFund.weight}%</span> do alvo da gaveta ({fmt(recommnendedVolume)})
             </div>
@@ -643,7 +643,7 @@ function AllocModal({ computed }: { computed: ReturnType<typeof useComputed> }) 
                     <div className="mb-2">
                         <label className="mb-1 block text-xs text-dash-text-muted">Quanto você tem neste fundo?</label>
                         <DashInput value={val} onChange={setVal} />
-                        <p className="mt-1 text-[11px] text-dash-text-light">Disponível: {fmt(maxAvailable)}</p>
+                        <p className="mt-1 text-xs text-dash-text-light">Disponível: {fmt(maxAvailable)}</p>
                         {recommendationEl}
                     </div>
                     <div className="mt-4 flex gap-2">
@@ -673,7 +673,7 @@ function GabaritoModal({ isOpen, onClose, computed }: { isOpen: boolean, onClose
                     onClick={(e) => e.stopPropagation()}>
                     <div className="flex justify-between items-center mb-6">
                         <div>
-                            <h3 className="text-xl font-bold text-dash-text font-serif">Gabarito Recomendado</h3>
+                            <h3 className="text-xl font-bold text-dash-text font-display">Gabarito Recomendado</h3>
                             <p className="text-sm text-dash-text-muted mt-0.5">Sugestão de alocação ARVO para o perfil <span className="font-semibold text-dash-accent">{isQualificado ? "Investidor Qualificado" : "Público Geral"}</span>.</p>
                         </div>
                         <button onClick={onClose} className="rounded-full w-8 h-8 flex items-center justify-center bg-dash-surface-active text-dash-text-light hover:text-dash-text transition">✕</button>
@@ -688,7 +688,7 @@ function GabaritoModal({ isOpen, onClose, computed }: { isOpen: boolean, onClose
                             return (
                                 <div key={bk} className={`rounded-xl border ${c.border} ${c.bg} p-4 overflow-hidden`}>
                                     <div className="text-xs uppercase tracking-widest font-bold mb-3 flex justify-between items-center">
-                                        <span className={`text-[10px] ${c.text}`}>{BUCKET_META[bk].title}</span>
+                                        <span className={`text-xs ${c.text}`}>{BUCKET_META[bk].title}</span>
                                         <span className="text-dash-text-muted">Alvo da gaveta: {fmt(targetVol)}</span>
                                     </div>
                                     <div className="grid sm:grid-cols-2 gap-2.5">
@@ -698,8 +698,8 @@ function GabaritoModal({ isOpen, onClose, computed }: { isOpen: boolean, onClose
                                             return (
                                                 <div key={a.fundId} className="flex justify-between items-center bg-white/60 p-2.5 rounded-lg border border-white/50 shadow-sm">
                                                     <div className="truncate min-w-0 flex-1 pr-2">
-                                                        <div className="text-[11px] font-bold text-dash-text truncate">{f ? (f.shortName || f.name) : a.fundId}</div>
-                                                        <div className="text-[10px] text-dash-accent flex items-center gap-1.5 mt-0.5">
+                                                        <div className="text-xs font-bold text-dash-text truncate">{f ? (f.shortName || f.name) : a.fundId}</div>
+                                                        <div className="text-xs text-dash-accent flex items-center gap-1.5 mt-0.5">
                                                             <span className="font-bold">{a.weight}%</span>
                                                             <span className="text-dash-text-light font-medium">({fmt(vol)})</span>
                                                         </div>
@@ -775,16 +775,16 @@ function MotorStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                     <div>
                         <div className="flex items-center gap-3">
                             <div className="text-xs uppercase tracking-[0.18em] text-dash-text-light">Etapa 3</div>
-                            <button onClick={() => setShowGabarito(true)} className="rounded-full bg-dash-surface-active px-3 py-1 text-[10px] uppercase font-bold text-dash-text transition hover:opacity-80 flex items-center gap-1">
+                            <button onClick={() => setShowGabarito(true)} className="rounded-full bg-dash-surface-active px-3 py-1 text-xs uppercase font-bold text-dash-text transition hover:opacity-80 flex items-center gap-1">
                                 📖 Gabarito
                             </button>
                             <button onClick={() => {
                                 store.applySuggestedAllocation(computed.bucketTargets);
-                            }} className="rounded-full bg-dash-surface-active px-3 py-1 text-[10px] uppercase font-bold text-dash-accent transition hover:opacity-80 flex items-center gap-1">
+                            }} className="rounded-full bg-dash-surface-active px-3 py-1 text-xs uppercase font-bold text-dash-accent transition hover:opacity-80 flex items-center gap-1">
                                 ⚡ Carteira Sugerida
                             </button>
                             <label className="group flex cursor-pointer items-center gap-1.5" title="Investidor Qualificado (IQ)">
-                                <span className="text-[10px] font-semibold uppercase text-dash-text-light transition group-hover:text-dash-text">Investidor Qualificado</span>
+                                <span className="text-xs font-semibold uppercase text-dash-text-light transition group-hover:text-dash-text">Investidor Qualificado</span>
                                 <div className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${store.isQualificado ? "bg-dash-accent" : "bg-dash-surface-active"}`}>
                                     <input type="checkbox" className="peer sr-only" checked={store.isQualificado} onChange={(e) => store.setQualificado(e.target.checked)} />
                                     <div className={`inline-block h-3 w-3 transform rounded-full bg-white transition ${store.isQualificado ? "translate-x-3.5" : "translate-x-0.5"}`} />
@@ -795,7 +795,7 @@ function MotorStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                         <p className="mt-1 max-w-xl text-sm text-dash-text-muted">Arraste os fundos para os potes manualmente, ou utilize nosso modelo inteligente clicando no botão para aplicar sua Carteira Sugerida ideal.</p>
                     </div>
                     <div className="rounded-xl border border-dash-border bg-dash-bg px-4 py-2.5 text-right">
-                        <div className="text-[10px] text-dash-text-light">Engrenagem</div>
+                        <div className="text-xs text-dash-text-light">Engrenagem</div>
                         <div className={`text-2xl font-bold ${computed.engineComplete ? "text-emerald-600" : "text-dash-text"}`}>{Math.round(computed.overallProgress)}%</div>
                         <div className="mt-1 h-1.5 w-20 overflow-hidden rounded-full bg-dash-surface-active">
                             <motion.div className={`h-full rounded-full ${computed.engineComplete ? "bg-emerald-500" : "bg-dash-accent"}`}
@@ -817,7 +817,7 @@ function MotorStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                                 const col = key !== "all" ? lc(BUCKET_COLORS[key]) : null;
                                 return (
                                     <button key={key} onClick={() => setFilterCat(key)}
-                                        className={`rounded-full border px-2.5 py-1 text-[11px] transition ${filterCat === key
+                                        className={`rounded-full border px-2.5 py-1 text-xs transition ${filterCat === key
                                             ? col ? `${col.border} ${col.bg} ${col.text}` : "border-dash-accent bg-dash-accent-light text-dash-accent"
                                             : "border-dash-border text-dash-text-light hover:text-dash-text-muted"}`}>
                                         {label}
@@ -840,7 +840,7 @@ function MotorStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                     {activeFund && (
                         <div className={`w-28 rounded-xl border p-3 shadow-lg ${lc(activeFund.color).border} ${lc(activeFund.color).bg}`}>
                             <div className="text-xs font-medium text-dash-text">{activeFund.shortName}</div>
-                            <div className="mt-0.5 text-[11px] text-dash-text-muted">{activeFund.yield12m}</div>
+                            <div className="mt-0.5 text-xs text-dash-text-muted">{activeFund.yield12m}</div>
                         </div>
                     )}
                 </DragOverlay>
@@ -852,7 +852,7 @@ function MotorStep({ computed }: { computed: ReturnType<typeof useComputed> }) {
                 <div className="flex items-center gap-3">
                     <span className="text-sm font-semibold text-dash-text">{fmt(computed.totalAllocated)}</span>
                     {computed.totalAllocated > store.patrimonioAtual && (
-                        <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] text-amber-700">⚠ Ultrapassa patrimônio</span>
+                        <span className="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs text-amber-700">⚠ Ultrapassa patrimônio</span>
                     )}
                 </div>
             </DashCard>
@@ -967,7 +967,7 @@ export function EscadaTab({
         <div className="space-y-6">
             {/* Intro */}
             <div>
-                <h3 className="font-serif text-2xl text-dash-text tracking-tight">Carteira ARVO</h3>
+                <h3 className="font-display text-2xl text-dash-text tracking-tight">Carteira ARVO</h3>
                 <p className="mt-1 text-sm text-dash-text-muted">Construa seu patrimônio por camadas: descubra seu perfil, mapeie seus recursos e encaixe cada fundo no pote certo.</p>
             </div>
 

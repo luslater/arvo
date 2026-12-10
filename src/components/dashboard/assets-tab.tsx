@@ -195,7 +195,7 @@ export function AssetsTab({
                                 <div className="mb-1 flex items-center justify-between">
                                     <div className="flex items-center gap-1.5">
                                         <span className="h-2 w-2 rounded-full bg-dash-text-light" />
-                                        <span className="text-[10px] uppercase tracking-widest text-dash-text-light">{asset.id}</span>
+                                        <span className="text-xs uppercase tracking-widest text-dash-text-light">{asset.id}</span>
                                     </div>
                                     <Plus className="w-3 h-3 text-dash-text-muted opacity-50" />
                                 </div>
@@ -255,12 +255,12 @@ export function AssetsTab({
                 <Card className="border-0 shadow-sm bg-white">
                     <CardContent className="pt-6">
                         <div className="flex items-center gap-3 mb-2">
-                            <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center">
-                                <Briefcase className="h-5 w-5 text-indigo-600" />
+                            <div className="w-10 h-10 rounded-full bg-[#E3EEEF] flex items-center justify-center">
+                                <Briefcase className="h-5 w-5 text-[#2B6E76]" />
                             </div>
                             <div>
                                 <p className="text-xs text-gray-500">Total em Ativos</p>
-                                <p className="text-lg font-semibold text-indigo-600">
+                                <p className="text-lg font-semibold text-[#2B6E76]">
                                     {new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: 0 }).format(totalCarteira)}
                                 </p>
                             </div>
@@ -297,7 +297,7 @@ export function AssetsTab({
                                 </Button>
                                 <input type="file" accept=".xlsx, .xls, .csv" hidden ref={fileRef} onChange={handleFileUpload} />
 
-                                <Button size="sm" onClick={handleSaveSync} disabled={isSaving} className="bg-indigo-600 hover:bg-indigo-700 text-white gap-2">
+                                <Button size="sm" onClick={handleSaveSync} disabled={isSaving} className="bg-[#2B6E76] hover:bg-[#245E65] text-white gap-2">
                                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                                     Salvar Carteira
                                 </Button>

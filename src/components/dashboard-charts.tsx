@@ -24,14 +24,14 @@ interface ChartProps {
 }
 
 const COLORS: Record<string, string> = {
-    "Minha Carteira": "#0A192F",
-    "CDI": "#94A3B8",
-    "IPCA": "#3B82F6",
-    "IBOV": "#EF4444",
-    "ABRIGO": "#10B981",
-    "RITMO": "#F59E0B",
-    "VISÃO": "#8B5CF6",
-    "OCEANO": "#EC4899",
+    "Minha Carteira": "#123044",
+    "CDI": "#8A918A",
+    "IPCA": "#A0772F",
+    "IBOV": "#5B6B75",
+    "ABRIGO": "#BFA075",
+    "RITMO": "#4FA080",
+    "VISÃO": "#123044",
+    "OCEANO": "#2B6E76",
 }
 
 export function DashboardCharts({
@@ -201,13 +201,13 @@ export function DashboardCharts({
                                     )
                                 })}
                             </div>
-                            <span className="text-[11.5px] text-dash-text-light">
+                            <span className="text-xs text-dash-text-light">
                                 Acumulado desde {monthsLabels[0] || "o início"}
                             </span>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 text-[11px]">
+                    <div className="flex flex-wrap gap-2 text-xs">
                         {(["CDI", "IPCA", "IBOV", "ABRIGO", "RITMO", "VISÃO", "OCEANO"] as Comparative[]).map(comp => (
                             <button
                                 key={comp}
@@ -227,12 +227,12 @@ export function DashboardCharts({
                 <div className="w-full">
                     <ResponsiveContainer width="100%" height={280}>
                         <LineChart data={chartData} margin={{ top: 10, right: 10, bottom: 0, left: -20 }}>
-                            <CartesianGrid vertical={false} stroke="rgba(0,0,0,0.04)" />
-                            <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: '#94A3B8', fontSize: 11 }} dy={8} />
-                            <YAxis axisLine={false} tickLine={false} tickFormatter={v => `${v.toFixed(1)}%`} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                            <CartesianGrid vertical={false} stroke="#EEF0F1" />
+                            <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fill: "#5B6B75", fontSize: 12 }} dy={8} />
+                            <YAxis axisLine={false} tickLine={false} tickFormatter={v => `${Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`} tick={{ fill: "#5B6B75", fontSize: 12 }} />
                             <Tooltip
                                 contentStyle={{ borderRadius: 8, border: '1px solid rgba(10,25,47,0.1)', fontSize: 12, boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }}
-                                formatter={(v: number) => [`${v.toFixed(2)}%`, undefined]}
+                                formatter={(v: number) => [`${Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`, undefined]}
                             />
 
                             <Line
@@ -266,7 +266,7 @@ export function DashboardCharts({
                     <div className="flex items-center gap-1.5 text-[14px] font-semibold text-dash-text mb-1">
                         <BarChart3 className="w-4 h-4 text-dash-text-muted" /> Evolução Patrimonial (Projeção)
                     </div>
-                    <div className="text-[11.5px] text-dash-text-light mb-6">
+                    <div className="text-xs text-dash-text-light mb-6">
                         Crescimento projetado do seu capital até a aposentadoria ({prazoAnos || 70} anos)
                     </div>
                 </div>
@@ -274,20 +274,20 @@ export function DashboardCharts({
                 <div className="w-full mt-4">
                     <ResponsiveContainer width="100%" height={280}>
                         <BarChart data={projectionData} margin={{ top: 10, right: 0, bottom: 0, left: -20 }}>
-                            <CartesianGrid vertical={false} stroke="rgba(0,0,0,0.04)" />
-                            <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: '#94A3B8', fontSize: 10 }} dy={8} />
+                            <CartesianGrid vertical={false} stroke="#EEF0F1" />
+                            <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#5B6B75", fontSize: 12 }} dy={8} />
                             <YAxis
                                 axisLine={false}
                                 tickLine={false}
                                 tickFormatter={v => `R$${(v / 1000).toFixed(0)}k`}
-                                tick={{ fill: '#94A3B8', fontSize: 10 }}
+                                tick={{ fill: "#5B6B75", fontSize: 12 }}
                             />
                             <Tooltip
                                 cursor={{ fill: 'rgba(0,0,0,0.02)' }}
                                 contentStyle={{ borderRadius: 8, border: '1px solid rgba(10,25,47,0.1)', fontSize: 12 }}
                                 formatter={(v: number) => [formatBRL(v), "Patrimônio Projetado"]}
                             />
-                            <Bar dataKey="patrimonio" fill="#0A192F" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                            <Bar dataKey="patrimonio" fill="#2B6E76" radius={[4, 4, 0, 0]} maxBarSize={40} />
                         </BarChart>
                     </ResponsiveContainer>
                 </div>

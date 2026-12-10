@@ -82,8 +82,8 @@ export function AllocationTab({
             <Card className="border-0 shadow-sm bg-white">
                 <CardHeader>
                     <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center">
-                            <Target className="h-5 w-5 text-indigo-600" />
+                        <div className="w-10 h-10 rounded-full bg-[#E3EEEF] flex items-center justify-center">
+                            <Target className="h-5 w-5 text-[#2B6E76]" />
                         </div>
                         <div>
                             <CardTitle className="text-lg font-semibold text-gray-900">Score de Aderência</CardTitle>
@@ -109,7 +109,7 @@ export function AllocationTab({
                                     <div
                                         key={i}
                                         className={`w-2 h-2 rounded-full ${i < Math.round(adherenceScore.score / 10)
-                                            ? "bg-indigo-500"
+                                            ? "bg-[#E3EEEF]0"
                                             : "bg-gray-200"
                                             }`}
                                     />

@@ -129,7 +129,7 @@ export const INFLATION_GROUPS: InflationGroupDef[] = [
     id: "alimentacao",
     label: "Alimentação e bebidas",
     sub: "supermercado, feira, delivery e restaurantes",
-    color: "#1F674F",
+    color: "#2B6E76",
     icon: Utensils,
     groupVar: 3.40,
     groupNat: 21.67,
@@ -581,15 +581,15 @@ const CustomDonutTooltip = ({
   if (active && payload && payload.length) {
     const data = payload[0].payload;
     return (
-      <div className="bg-white p-3 rounded-2xl border border-[#e4e0d7] shadow-xl text-xs space-y-1.5 font-sans pointer-events-none z-50">
+      <div className="bg-white p-3 rounded-2xl border border-[#DDE1E3] shadow-xl text-xs space-y-1.5 font-sans pointer-events-none z-50">
         <div className="flex items-center gap-2 font-bold text-[#123044]">
           <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: data.color }} />
           <span className="truncate">{data.name}</span>
         </div>
-        <div className="text-[#123044] font-black text-sm">
-          {fmtMoney(data.value)} <span className="text-[11px] font-normal text-[#667085]">/mês</span>
+        <div className="text-[#123044] font-semibold text-sm">
+          {fmtMoney(data.value)} <span className="text-xs font-normal text-[#5B6B75]">/mês</span>
         </div>
-        <div className="text-[11px] text-[#667085] flex items-center justify-between gap-4 pt-1.5 border-t border-[#f0ece1]">
+        <div className="text-xs text-[#5B6B75] flex items-center justify-between gap-4 pt-1.5 border-t border-[#EEF0F1]">
           <span>Participação no consumo:</span>
           <strong className="text-[#123044] font-bold">{fmtPct(data.pct, 1)}</strong>
         </div>
@@ -1174,17 +1174,17 @@ export function CalculadoraMinhaInflacaoReal() {
   return (
     <div className="space-y-8 max-w-6xl mx-auto">
       {/* ─── TOPO: NOME DA FERRAMENTA E CONTROLES ─── */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e4e0d7] shadow-xs">
+      <div className="bg-white rounded-[16px] p-6 sm:p-8 border border-[#DDE1E3] shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e8f1ed] text-[#1f674f] text-xs font-bold mb-2">
-              <Sparkles size={13} className="text-[#1f674f]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E3EEEF] text-[#2B6E76] text-xs font-bold mb-2">
+              <Sparkles size={13} className="text-[#2B6E76]" />
               Minha Inflação Real · Metodologia ARVO
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#123044] font-sans">
               Minha Inflação Real
             </h2>
-            <p className="text-xs sm:text-sm text-[#667085] mt-1">
+            <p className="text-xs sm:text-sm text-[#5B6B75] mt-1">
               Acumulado de 12 meses (Ago/2025 a Jul/2026) · Fontes: IBGE e FGV. Gastos ponderados pelo seu perfil.
             </p>
           </div>
@@ -1193,7 +1193,7 @@ export function CalculadoraMinhaInflacaoReal() {
             <button
               type="button"
               onClick={handleClearAll}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#123044] hover:text-black bg-[#f6f4ef] hover:bg-[#e4e0d7] border border-[#e4e0d7] rounded-xl transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-[#123044] hover:text-black bg-[#F5F6F4] hover:bg-[#DDE1E3] border border-[#DDE1E3] rounded-xl transition-colors cursor-pointer"
               title="Limpar todos os campos preenchidos"
             >
               <RotateCcw size={13} className="text-[#123044]" />
@@ -1208,12 +1208,12 @@ export function CalculadoraMinhaInflacaoReal() {
             {/* COLUNA ESQUERDA: CONFIGURAÇÃO + CATEGORIAS + COMPROMISSOS + RENDA */}
             <div className="lg:col-span-7 space-y-6">
               {/* Card 1: Localidade & Seleção da Base Metodológica */}
-              <div className="bg-white rounded-3xl p-6 border border-[#e4e0d7] shadow-xs space-y-5">
+              <div className="bg-white rounded-[16px] p-6 border border-[#DDE1E3] shadow-xs space-y-5">
                 {/* Localidade */}
                 <div className="space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#e8f1ed] border border-[#d2e4dc] text-[#1f674f] flex items-center justify-center font-bold shrink-0">
-                      <MapPin size={16} className="text-[#1f674f]" />
+                    <div className="w-8 h-8 rounded-xl bg-[#E3EEEF] border border-[#d2e4dc] text-[#2B6E76] flex items-center justify-center font-bold shrink-0">
+                      <MapPin size={16} className="text-[#2B6E76]" />
                     </div>
                     <div>
                       <h3 className="text-sm font-bold text-[#123044]">Sua Localidade</h3>
@@ -1226,7 +1226,7 @@ export function CalculadoraMinhaInflacaoReal() {
                       <select
                         value={selectedUf}
                         onChange={(e) => handleUfChange(e.target.value)}
-                        className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f] transition-all cursor-pointer"
+                        className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76] transition-all cursor-pointer"
                       >
                         <option value="nacional">Brasil (Média Nacional)</option>
                         <optgroup label="Estados">
@@ -1243,7 +1243,7 @@ export function CalculadoraMinhaInflacaoReal() {
                         <select
                           value={selectedCity}
                           onChange={(e) => setSelectedCity(e.target.value)}
-                          className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f] transition-all cursor-pointer"
+                          className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76] transition-all cursor-pointer"
                         >
                           {(() => {
                             const reg = REGIONS.find((r) => r.uf === selectedUf);
@@ -1262,18 +1262,18 @@ export function CalculadoraMinhaInflacaoReal() {
                   </div>
 
                   {cityNote && (
-                    <p className="text-[11px] text-[#667085] bg-[#fbfaf5] p-2.5 rounded-xl border border-[#e4e0d7] flex items-center gap-2">
-                      <Info size={14} className="text-[#1f674f] shrink-0" />
+                    <p className="text-xs text-[#5B6B75] bg-[#F5F6F4] p-2.5 rounded-xl border border-[#DDE1E3] flex items-center gap-2">
+                      <Info size={14} className="text-[#2B6E76] shrink-0" />
                       <span>{cityNote}</span>
                     </p>
                   )}
                 </div>
 
                 {/* Base Temporal dos Gastos: Atuais vs Início */}
-                <div className="pt-4 border-t border-[#f0ece1] space-y-3">
+                <div className="pt-4 border-t border-[#EEF0F1] space-y-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#e8f1ed] border border-[#d2e4dc] text-[#1f674f] flex items-center justify-center font-bold shrink-0">
-                      <SlidersHorizontal size={16} className="text-[#1f674f]" />
+                    <div className="w-8 h-8 rounded-xl bg-[#E3EEEF] border border-[#d2e4dc] text-[#2B6E76] flex items-center justify-center font-bold shrink-0">
+                      <SlidersHorizontal size={16} className="text-[#2B6E76]" />
                     </div>
                     <div>
                       <h3 className="text-sm font-bold text-[#123044]">Base Temporal dos Gastos</h3>
@@ -1286,15 +1286,15 @@ export function CalculadoraMinhaInflacaoReal() {
                       onClick={() => setExpenseBase("final")}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         expenseBase === "final"
-                          ? "bg-[#e8f1ed] border-[#1f674f] text-[#1f674f] ring-1 ring-[#1f674f]"
-                          : "bg-[#fbfaf5] border-[#e4e0d7] text-[#667085] hover:border-[#1f674f]"
+                          ? "bg-[#E3EEEF] border-[#2B6E76] text-[#2B6E76] ring-1 ring-[#2B6E76]"
+                          : "bg-[#F5F6F4] border-[#DDE1E3] text-[#5B6B75] hover:border-[#2B6E76]"
                       }`}
                     >
                       <div className="flex items-center justify-between font-bold text-xs">
                         <span>Gastos Atuais (Padrão)</span>
-                        {expenseBase === "final" && <CheckCircle2 size={14} className="text-[#1f674f]" />}
+                        {expenseBase === "final" && <CheckCircle2 size={14} className="text-[#2B6E76]" />}
                       </div>
-                      <p className="text-[11px] text-[#667085] mt-1 leading-snug">
+                      <p className="text-xs text-[#5B6B75] mt-1 leading-snug">
                         Desconta a inflação de cada item para reconstruir o custo de 1 ano atrás.
                       </p>
                     </button>
@@ -1304,15 +1304,15 @@ export function CalculadoraMinhaInflacaoReal() {
                       onClick={() => setExpenseBase("initial")}
                       className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
                         expenseBase === "initial"
-                          ? "bg-[#e8f1ed] border-[#1f674f] text-[#1f674f] ring-1 ring-[#1f674f]"
-                          : "bg-[#fbfaf5] border-[#e4e0d7] text-[#667085] hover:border-[#1f674f]"
+                          ? "bg-[#E3EEEF] border-[#2B6E76] text-[#2B6E76] ring-1 ring-[#2B6E76]"
+                          : "bg-[#F5F6F4] border-[#DDE1E3] text-[#5B6B75] hover:border-[#2B6E76]"
                       }`}
                     >
                       <div className="flex items-center justify-between font-bold text-xs">
                         <span>Gastos de 12 Meses Atrás</span>
-                        {expenseBase === "initial" && <CheckCircle2 size={14} className="text-[#1f674f]" />}
+                        {expenseBase === "initial" && <CheckCircle2 size={14} className="text-[#2B6E76]" />}
                       </div>
-                      <p className="text-[11px] text-[#667085] mt-1 leading-snug">
+                      <p className="text-xs text-[#5B6B75] mt-1 leading-snug">
                         Aplica a variação acumulada para projetar o custo atual da mesma cesta.
                       </p>
                     </button>
@@ -1323,7 +1323,7 @@ export function CalculadoraMinhaInflacaoReal() {
               {/* 9 Grupos Oficiais de Consumo (Accordions) */}
               <div className="space-y-3">
                 <div className="px-1">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#667085]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#5B6B75]">
                     Cesta de Consumo (9 Grupos Oficiais do IPCA)
                   </h3>
                 </div>
@@ -1338,7 +1338,7 @@ export function CalculadoraMinhaInflacaoReal() {
                   return (
                     <div
                       key={g.id}
-                      className="bg-white rounded-2xl border border-[#e4e0d7] overflow-hidden shadow-xs transition-all"
+                      className="bg-white rounded-2xl border border-[#DDE1E3] overflow-hidden shadow-xs transition-all"
                     >
                       <button
                         type="button"
@@ -1349,11 +1349,11 @@ export function CalculadoraMinhaInflacaoReal() {
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 border transition-all ${
                               isOpen
-                                ? "bg-[#e8f1ed] text-[#1f674f] border-[#1f674f]/30 shadow-xs"
-                                : "bg-[#f6f4ef] text-[#123044] border-[#e4e0d7]"
+                                ? "bg-[#E3EEEF] text-[#2B6E76] border-[#2B6E76]/30 shadow-xs"
+                                : "bg-[#F5F6F4] text-[#123044] border-[#DDE1E3]"
                             }`}
                           >
-                            <IconComp size={17} className={isOpen ? "text-[#1f674f]" : "text-[#123044]"} />
+                            <IconComp size={17} className={isOpen ? "text-[#2B6E76]" : "text-[#123044]"} />
                           </div>
                           <div className="truncate">
                             <span className="text-sm font-bold text-[#123044] block truncate">{g.label}</span>
@@ -1365,13 +1365,13 @@ export function CalculadoraMinhaInflacaoReal() {
                             <span className="text-xs font-bold text-[#123044] block font-sans">
                               {fmtMoney(gVal)}/mês
                             </span>
-                            <span className="text-[10px] font-bold text-[#667085]">
+                            <span className="text-xs font-bold text-[#5B6B75]">
                               {fmtPct(gShare, 1)} do consumo
                             </span>
                           </div>
                           <ChevronDown
                             size={16}
-                            className={`text-[#123044] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#1f674f]" : ""}`}
+                            className={`text-[#123044] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#2B6E76]" : ""}`}
                           />
                         </div>
                       </button>
@@ -1384,7 +1384,7 @@ export function CalculadoraMinhaInflacaoReal() {
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.2 }}
                           >
-                            <div className="px-5 pb-5 pt-2 border-t border-[#f0ece1] bg-[#fbfaf5]/50 space-y-3">
+                            <div className="px-5 pb-5 pt-2 border-t border-[#EEF0F1] bg-[#F5F6F4]/50 space-y-3">
                               {g.items.map((it) => {
                                 const key = `${g.id}.${it.id}`;
                                 const raw = rawValues[key] || "";
@@ -1397,7 +1397,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                 return (
                                   <div
                                     key={it.id}
-                                    className="bg-white p-3.5 rounded-xl border border-[#e4e0d7]/80 space-y-2.5 transition-all"
+                                    className="bg-white p-3.5 rounded-xl border border-[#DDE1E3]/80 space-y-2.5 transition-all"
                                   >
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                       <div className="space-y-0.5 min-w-0">
@@ -1408,13 +1408,13 @@ export function CalculadoraMinhaInflacaoReal() {
 
                                           {/* Badge discreto apenas se for reajuste personalizado */}
                                           {isCustomized && (
-                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#fbf4e8] text-[#9e6919] border border-[#f0dfbe]">
+                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-[#fbf4e8] text-[#9e6919] border border-[#f0dfbe]">
                                               ★ Reajuste pessoal
                                             </span>
                                           )}
                                         </div>
 
-                                        <div className="flex items-center gap-2 text-[11px] text-[#667085]">
+                                        <div className="flex items-center gap-2 text-xs text-[#5B6B75]">
                                           <span>
                                             Variação 12m:{" "}
                                             <strong className="text-[#123044] font-bold font-sans">
@@ -1426,7 +1426,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                           <button
                                             type="button"
                                             onClick={() => setEditingItemKey(isEditing ? null : key)}
-                                            className="text-[10px] font-bold text-[#1f674f] hover:underline cursor-pointer ml-1"
+                                            className="text-xs font-bold text-[#2B6E76] hover:underline cursor-pointer ml-1"
                                           >
                                             {isCustomized ? "Editar" : "Personalizar"}
                                           </button>
@@ -1435,7 +1435,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                             <button
                                               type="button"
                                               onClick={() => handleResetCustomItem(key)}
-                                              className="text-[10px] font-bold text-[#b34a3c] hover:underline cursor-pointer flex items-center gap-0.5"
+                                              className="text-xs font-bold text-[#b34a3c] hover:underline cursor-pointer flex items-center gap-0.5"
                                               title="Restaurar variação oficial do IBGE"
                                             >
                                               <RotateCcw size={10} className="text-[#b34a3c]" />
@@ -1451,10 +1451,10 @@ export function CalculadoraMinhaInflacaoReal() {
                                           <button
                                             type="button"
                                             onClick={() => handleFrequencyToggle(key)}
-                                            className={`px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
+                                            className={`px-2 py-1 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
                                               freq === "anual"
-                                                ? "bg-[#1f674f] text-white border-[#1f674f]"
-                                                : "bg-[#f6f4ef] text-[#667085] border-[#e4e0d7] hover:text-[#123044]"
+                                                ? "bg-[#2B6E76] text-white border-[#2B6E76]"
+                                                : "bg-[#F5F6F4] text-[#5B6B75] border-[#DDE1E3] hover:text-[#123044]"
                                             }`}
                                             title="Clique para alternar entre valor mensal ou anual (/12)"
                                           >
@@ -1463,7 +1463,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                         )}
 
                                         <div className="relative w-36">
-                                          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#667085]">
+                                          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5B6B75]">
                                             R$
                                           </span>
                                           <input
@@ -1473,7 +1473,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                             placeholder="0"
                                             value={raw}
                                             onChange={(e) => handleRawValueChange(key, e.target.value)}
-                                            className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl pl-8 pr-2.5 py-1.5 text-xs font-bold text-right text-[#123044] focus:outline-none focus:border-[#1f674f] transition-all font-sans"
+                                            className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl pl-8 pr-2.5 py-1.5 text-xs font-bold text-right text-[#123044] focus:outline-none focus:border-[#2B6E76] transition-all font-sans"
                                           />
                                         </div>
                                       </div>
@@ -1486,9 +1486,9 @@ export function CalculadoraMinhaInflacaoReal() {
                                           initial={{ height: 0, opacity: 0 }}
                                           animate={{ height: "auto", opacity: 1 }}
                                           exit={{ height: 0, opacity: 0 }}
-                                          className="overflow-hidden pt-2 border-t border-[#f0ece1]"
+                                          className="overflow-hidden pt-2 border-t border-[#EEF0F1]"
                                         >
-                                          <div className="p-3 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-2.5 text-xs">
+                                          <div className="p-3 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-2.5 text-xs">
                                             <div className="flex items-center justify-between">
                                               <span className="font-bold text-[#123044]">
                                                 Personalizar Preço / Reajuste de {it.label}
@@ -1496,7 +1496,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                               <button
                                                 type="button"
                                                 onClick={() => setEditingItemKey(null)}
-                                                className="text-[#667085] hover:text-[#123044]"
+                                                className="text-[#5B6B75] hover:text-[#123044]"
                                               >
                                                 <X size={14} />
                                               </button>
@@ -1506,10 +1506,10 @@ export function CalculadoraMinhaInflacaoReal() {
                                               <button
                                                 type="button"
                                                 onClick={() => handleCustomModeChange(key, "pct")}
-                                                className={`px-3 py-1.5 rounded-lg font-bold text-[11px] border cursor-pointer ${
+                                                className={`px-3 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${
                                                   custom?.mode === "pct"
-                                                    ? "bg-[#1f674f] text-white border-[#1f674f]"
-                                                    : "bg-white text-[#667085] border-[#e4e0d7]"
+                                                    ? "bg-[#2B6E76] text-white border-[#2B6E76]"
+                                                    : "bg-white text-[#5B6B75] border-[#DDE1E3]"
                                                 }`}
                                               >
                                                 Informar Reajuste (%)
@@ -1517,10 +1517,10 @@ export function CalculadoraMinhaInflacaoReal() {
                                               <button
                                                 type="button"
                                                 onClick={() => handleCustomModeChange(key, "prices")}
-                                                className={`px-3 py-1.5 rounded-lg font-bold text-[11px] border cursor-pointer ${
+                                                className={`px-3 py-1.5 rounded-lg font-bold text-xs border cursor-pointer ${
                                                   custom?.mode === "prices"
-                                                    ? "bg-[#1f674f] text-white border-[#1f674f]"
-                                                    : "bg-white text-[#667085] border-[#e4e0d7]"
+                                                    ? "bg-[#2B6E76] text-white border-[#2B6E76]"
+                                                    : "bg-white text-[#5B6B75] border-[#DDE1E3]"
                                                 }`}
                                               >
                                                 Preço Anterior vs. Atual
@@ -1529,7 +1529,7 @@ export function CalculadoraMinhaInflacaoReal() {
 
                                             {custom?.mode === "pct" && (
                                               <div className="space-y-1 pt-1">
-                                                <label className="text-[11px] font-bold text-[#123044] block">
+                                                <label className="text-xs font-bold text-[#123044] block">
                                                   Reajuste anual observado no seu contrato (%):
                                                 </label>
                                                 <div className="relative w-36">
@@ -1549,9 +1549,9 @@ export function CalculadoraMinhaInflacaoReal() {
                                                         }
                                                       }))
                                                     }
-                                                    className="w-full bg-white border border-[#e4e0d7] rounded-lg px-2.5 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                                                    className="w-full bg-white border border-[#DDE1E3] rounded-lg px-2.5 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                                                   />
-                                                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 font-bold text-[#667085]">
+                                                  <span className="absolute right-2.5 top-1/2 -translate-y-1/2 font-bold text-[#5B6B75]">
                                                     %
                                                   </span>
                                                 </div>
@@ -1561,11 +1561,11 @@ export function CalculadoraMinhaInflacaoReal() {
                                             {custom?.mode === "prices" && (
                                               <div className="grid sm:grid-cols-2 gap-2 pt-1">
                                                 <div>
-                                                  <label className="text-[11px] font-bold text-[#123044] block">
+                                                  <label className="text-xs font-bold text-[#123044] block">
                                                     Preço 12 meses atrás:
                                                   </label>
                                                   <div className="relative">
-                                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#667085]">
+                                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#5B6B75]">
                                                       R$
                                                     </span>
                                                     <input
@@ -1583,17 +1583,17 @@ export function CalculadoraMinhaInflacaoReal() {
                                                           }
                                                         }))
                                                       }
-                                                      className="w-full bg-white border border-[#e4e0d7] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                                                      className="w-full bg-white border border-[#DDE1E3] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                                                     />
                                                   </div>
                                                 </div>
 
                                                 <div>
-                                                  <label className="text-[11px] font-bold text-[#123044] block">
+                                                  <label className="text-xs font-bold text-[#123044] block">
                                                     Preço atual:
                                                   </label>
                                                   <div className="relative">
-                                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#667085]">
+                                                    <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs text-[#5B6B75]">
                                                       R$
                                                     </span>
                                                     <input
@@ -1611,14 +1611,14 @@ export function CalculadoraMinhaInflacaoReal() {
                                                           }
                                                         }))
                                                       }
-                                                      className="w-full bg-white border border-[#e4e0d7] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                                                      className="w-full bg-white border border-[#DDE1E3] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                                                     />
                                                   </div>
                                                 </div>
                                               </div>
                                             )}
 
-                                            <p className="text-[10px] text-[#667085] leading-relaxed pt-1">
+                                            <p className="text-xs text-[#5B6B75] leading-relaxed pt-1">
                                               💡 <em>Atenção metodológica:</em> Certifique-se de comparar o <strong>mesmo produto ou serviço</strong> (mesma cobertura de plano, mesma velocidade de internet ou mesmo imóvel), sem misturar aumento de quantidade com aumento de preço.
                                             </p>
                                           </div>
@@ -1638,14 +1638,14 @@ export function CalculadoraMinhaInflacaoReal() {
               </div>
 
               {/* Seção 3: Compromissos Financeiros (Dívidas & Financiamentos - Separado do Consumo) */}
-              <div className="bg-white rounded-3xl p-6 border border-[#e4e0d7] shadow-xs space-y-4">
+              <div className="bg-white rounded-[16px] p-6 border border-[#DDE1E3] shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#e8f1ed] border border-[#d2e4dc] text-[#1f674f] flex items-center justify-center font-bold shrink-0">
-                    <Wallet size={16} className="text-[#1f674f]" />
+                  <div className="w-8 h-8 rounded-xl bg-[#E3EEEF] border border-[#d2e4dc] text-[#2B6E76] flex items-center justify-center font-bold shrink-0">
+                    <Wallet size={16} className="text-[#2B6E76]" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-[#123044]">Compromissos Financeiros (Opcional)</h3>
-                    <p className="text-[11px] text-[#667085]">
+                    <p className="text-xs text-[#5B6B75]">
                       Financiamentos e parcelas para acompanhar a pressão sobre o orçamento total, fora da cesta de consumo.
                     </p>
                   </div>
@@ -1657,18 +1657,18 @@ export function CalculadoraMinhaInflacaoReal() {
                     const adj = financialAdjustments[fc.id] || "";
 
                     return (
-                      <div key={fc.id} className="p-3 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-2">
+                      <div key={fc.id} className="p-3 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-2">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div>
                             <span className="text-xs font-bold text-[#123044] block">{fc.label}</span>
-                            <span className="text-[11px] text-[#667085] block">{fc.sub}</span>
+                            <span className="text-xs text-[#5B6B75] block">{fc.sub}</span>
                           </div>
 
                           <div className="flex items-center gap-3">
                             <div className="w-32">
-                              <label className="text-[10px] font-bold text-[#667085] block">Parcela Atual:</label>
+                              <label className="text-xs font-bold text-[#5B6B75] block">Parcela Atual:</label>
                               <div className="relative">
-                                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#667085]">R$</span>
+                                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5B6B75]">R$</span>
                                 <input
                                   type="text"
                                   placeholder="0"
@@ -1679,13 +1679,13 @@ export function CalculadoraMinhaInflacaoReal() {
                                       [fc.id]: e.target.value.replace(/[^\d.,]/g, "").replace(",", ".")
                                     }))
                                   }
-                                  className="w-full bg-white border border-[#e4e0d7] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-right text-[#123044]"
+                                  className="w-full bg-white border border-[#DDE1E3] rounded-lg pl-8 pr-2 py-1 text-xs font-bold text-right text-[#123044]"
                                 />
                               </div>
                             </div>
 
                             <div className="w-24">
-                              <label className="text-[10px] font-bold text-[#667085] block">Reajuste (%):</label>
+                              <label className="text-xs font-bold text-[#5B6B75] block">Reajuste (%):</label>
                               <div className="relative">
                                 <input
                                   type="text"
@@ -1697,7 +1697,7 @@ export function CalculadoraMinhaInflacaoReal() {
                                       [fc.id]: e.target.value
                                     }))
                                   }
-                                  className="w-full bg-white border border-[#e4e0d7] rounded-lg px-2 py-1 text-xs font-bold text-center text-[#123044]"
+                                  className="w-full bg-white border border-[#DDE1E3] rounded-lg px-2 py-1 text-xs font-bold text-center text-[#123044]"
                                 />
                               </div>
                             </div>
@@ -1710,14 +1710,14 @@ export function CalculadoraMinhaInflacaoReal() {
               </div>
 
               {/* Seção 4: Renda Familiar Líquida Inicial e Atual (Opcional) */}
-              <div className="bg-white rounded-3xl p-6 border border-[#e4e0d7] shadow-xs space-y-4">
+              <div className="bg-white rounded-[16px] p-6 border border-[#DDE1E3] shadow-xs space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#e8f1ed] border border-[#d2e4dc] text-[#1f674f] flex items-center justify-center font-bold shrink-0">
-                    <TrendingUp size={16} className="text-[#1f674f]" />
+                  <div className="w-8 h-8 rounded-xl bg-[#E3EEEF] border border-[#d2e4dc] text-[#2B6E76] flex items-center justify-center font-bold shrink-0">
+                    <TrendingUp size={16} className="text-[#2B6E76]" />
                   </div>
                   <div>
                     <h3 className="text-sm font-bold text-[#123044]">Evolução da Renda Líquida (Opcional)</h3>
-                    <p className="text-[11px] text-[#667085]">
+                    <p className="text-xs text-[#5B6B75]">
                       Compara a evolução dos seus rendimentos com a inflação da sua cesta.
                     </p>
                   </div>
@@ -1729,13 +1729,13 @@ export function CalculadoraMinhaInflacaoReal() {
                       Renda Líquida 12 Meses Atrás:
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#667085]">R$</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5B6B75]">R$</span>
                       <input
                         type="text"
                         placeholder="Ex: 15.000"
                         value={incomeInitial}
                         onChange={(e) => setIncomeInitial(e.target.value)}
-                        className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                        className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                       />
                     </div>
                   </div>
@@ -1745,19 +1745,19 @@ export function CalculadoraMinhaInflacaoReal() {
                       Renda Líquida Atual:
                     </label>
                     <div className="relative">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#667085]">R$</span>
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#5B6B75]">R$</span>
                       <input
                         type="text"
                         placeholder="Ex: 16.500"
                         value={incomeCurrent}
                         onChange={(e) => setIncomeCurrent(e.target.value)}
-                        className="w-full bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#1f674f]"
+                        className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl pl-9 pr-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:border-[#2B6E76]"
                       />
                     </div>
                   </div>
                 </div>
 
-                <p className="text-[11px] text-[#667085] leading-relaxed">
+                <p className="text-xs text-[#5B6B75] leading-relaxed">
                   💡 Compara a renda familiar total, abrangendo salários, pró-labore e receitas de investimentos. Se a composição familiar mudou, o resultado reflete o orçamento do domicílio como um todo.
                 </p>
               </div>
@@ -1766,26 +1766,26 @@ export function CalculadoraMinhaInflacaoReal() {
             {/* COLUNA DIREITA: RESULTADOS PRINCIPAIS & ANÁLISE (Sticky) */}
             <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-6">
               {/* Card Principal: Inflação Pessoal Estimada */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e4e0d7] shadow-sm space-y-6">
+              <div className="bg-white rounded-[16px] p-6 sm:p-8 border border-[#DDE1E3] shadow-sm space-y-6">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#667085] block mb-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#5B6B75] block mb-1">
                     Inflação estimada da sua cesta (12 Meses)
                     {currentRegionId !== "nacional" && ` · ${regionLabel(currentRegionId)}`}
                   </span>
 
                   {basketCalc.totalInflationPct === null ? (
                     <div className="py-6 text-center space-y-2">
-                      <div className="text-4xl font-extrabold text-[#a09e99] font-sans">—</div>
-                      <p className="text-xs text-[#667085] max-w-xs mx-auto">
+                      <div className="text-4xl font-semibold text-[#a09e99] font-sans">—</div>
+                      <p className="text-xs text-[#5B6B75] max-w-xs mx-auto">
                         Preencha ao menos uma categoria à esquerda para calcular a taxa de inflação estimada da sua cesta.
                       </p>
                     </div>
                   ) : (
                     <div className="space-y-3 pt-2">
                       <div
-                        className="text-4xl sm:text-5xl font-black tracking-tight font-sans"
+                        className="text-4xl sm:text-5xl font-semibold tracking-tight font-sans"
                         style={{
-                          color: delta !== null && delta > 0.05 ? "#B34A3C" : delta !== null && delta < -0.05 ? "#1F674F" : "#123044"
+                          color: delta !== null && delta > 0.05 ? "#B34A3C" : delta !== null && delta < -0.05 ? "#2B6E76" : "#123044"
                         }}
                       >
                         {fmtPct(basketCalc.totalInflationPct)}
@@ -1795,8 +1795,8 @@ export function CalculadoraMinhaInflacaoReal() {
                       {delta !== null && (
                         <div>
                           {Math.abs(delta) < 0.05 ? (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#f6f4ef] text-[#123044] border border-[#e4e0d7]">
-                              <CheckCircle2 size={13} className="text-[#1f674f]" />
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#F5F6F4] text-[#123044] border border-[#DDE1E3]">
+                              <CheckCircle2 size={13} className="text-[#2B6E76]" />
                               Alinhada ao IPCA de referência ({fmtPct(referenceIpca)})
                             </span>
                           ) : delta > 0 ? (
@@ -1805,7 +1805,7 @@ export function CalculadoraMinhaInflacaoReal() {
                               ▲ {fmtPp(Math.abs(delta))} acima do IPCA ({fmtPct(referenceIpca)})
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E8F1ED] text-[#1F674F] border border-[#1F674F]/20">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#E3EEEF] text-[#2B6E76] border border-[#2B6E76]/20">
                               <TrendingDown size={13} />
                               ▼ {fmtPp(Math.abs(delta))} abaixo do IPCA ({fmtPct(referenceIpca)})
                             </span>
@@ -1815,7 +1815,7 @@ export function CalculadoraMinhaInflacaoReal() {
 
                       {/* Alerta de Cesta Parcial */}
                       {basketCalc.filledItemsCount < 4 && (
-                        <div className="p-2.5 bg-[#fbf4e8] rounded-xl border border-[#c08a34]/30 text-[11px] text-[#9e6919] flex items-center gap-2">
+                        <div className="p-2.5 bg-[#fbf4e8] rounded-xl border border-[#c08a34]/30 text-xs text-[#9e6919] flex items-center gap-2">
                           <ShieldAlert size={14} className="text-[#9e6919] shrink-0" />
                           <span>
                             Cesta com {basketCalc.filledItemsCount} {basketCalc.filledItemsCount === 1 ? "item informado" : "itens informados"}. Preencha mais categorias para ampliar a precisão.
@@ -1828,36 +1828,36 @@ export function CalculadoraMinhaInflacaoReal() {
 
                 {/* Bloco 2: Impacto em Reais */}
                 {basketCalc.totalInflationPct !== null && (
-                  <div className="p-4 bg-[#fbfaf5] rounded-2xl border border-[#e4e0d7] space-y-3 text-xs">
-                    <span className="font-bold text-[#123044] block uppercase tracking-wider text-[11px]">
+                  <div className="p-4 bg-[#F5F6F4] rounded-2xl border border-[#DDE1E3] space-y-3 text-xs">
+                    <span className="font-bold text-[#123044] block uppercase tracking-wider text-xs">
                       Impacto em Reais da Mesma Cesta
                     </span>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <span className="text-[#667085] block text-[11px]">Custo 12 meses atrás:</span>
+                        <span className="text-[#5B6B75] block text-xs">Custo 12 meses atrás:</span>
                         <strong className="text-sm font-bold text-[#123044] font-sans">
                           {fmtMoney(basketCalc.costInitial)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[#667085] block text-[11px]">Custo atual:</span>
+                        <span className="text-[#5B6B75] block text-xs">Custo atual:</span>
                         <strong className="text-sm font-bold text-[#123044] font-sans">
                           {fmtMoney(basketCalc.costCurrent)}
                         </strong>
                       </div>
                     </div>
 
-                    <div className="pt-2 border-t border-[#f0ece1] flex items-center justify-between">
+                    <div className="pt-2 border-t border-[#EEF0F1] flex items-center justify-between">
                       <div>
-                        <span className="text-[#667085] block text-[11px]">Diferença mensal:</span>
+                        <span className="text-[#5B6B75] block text-xs">Diferença mensal:</span>
                         <span className="text-xs font-bold text-[#123044] font-sans">
                           {basketCalc.monthlyDiff >= 0 ? "+" : ""}{fmtMoney(basketCalc.monthlyDiff)}/mês
                         </span>
                       </div>
                       <div className="text-right">
-                        <span className="text-[#667085] block text-[11px]">Impacto anualizado (x12):</span>
-                        <span className="text-xs font-extrabold text-[#1f674f] font-sans">
+                        <span className="text-[#5B6B75] block text-xs">Impacto anualizado (x12):</span>
+                        <span className="text-xs font-semibold text-[#2B6E76] font-sans">
                           {basketCalc.annualizedImpact >= 0 ? "+" : ""}{fmtMoney(basketCalc.annualizedImpact)}/ano
                         </span>
                       </div>
@@ -1880,15 +1880,15 @@ export function CalculadoraMinhaInflacaoReal() {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                    <div className="grid grid-cols-2 gap-2 text-xs pt-1">
                       <div>
-                        <span className="text-[#667085]">Desembolso anterior:</span>
+                        <span className="text-[#5B6B75]">Desembolso anterior:</span>
                         <strong className="block text-[#0f2a3d] font-bold font-sans">
                           {fmtMoney(financialCalc.totalOutflowInitial)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[#667085]">Desembolso atual:</span>
+                        <span className="text-[#5B6B75]">Desembolso atual:</span>
                         <strong className="block text-[#0f2a3d] font-bold font-sans">
                           {fmtMoney(financialCalc.totalOutflowCurrent)}
                         </strong>
@@ -1899,27 +1899,27 @@ export function CalculadoraMinhaInflacaoReal() {
 
                 {/* Bloco 4: Comparativo de Renda e Poder de Compra */}
                 {incomeCalc.hasData && (
-                  <div className="p-4 bg-[#fbfaf5] rounded-2xl border border-[#e4e0d7] space-y-2 text-xs">
-                    <span className="font-bold text-[#123044] block uppercase tracking-wider text-[11px]">
+                  <div className="p-4 bg-[#F5F6F4] rounded-2xl border border-[#DDE1E3] space-y-2 text-xs">
+                    <span className="font-bold text-[#123044] block uppercase tracking-wider text-xs">
                       Poder de Compra da Renda Familiar
                     </span>
 
                     {incomeCalc.hasBoth && incomeCalc.incomeGrowthPct !== null ? (
                       <div className="space-y-2">
                         <div className="flex items-center justify-between">
-                          <span className="text-[#667085]">Crescimento nominal da renda:</span>
+                          <span className="text-[#5B6B75]">Crescimento nominal da renda:</span>
                           <span className="font-bold text-[#123044] font-sans">
                             {fmtPct(incomeCalc.incomeGrowthPct)}
                           </span>
                         </div>
 
                         {incomeCalc.realPurchasingPowerChangePct !== null && (
-                          <div className="flex items-center justify-between pt-1 border-t border-[#f0ece1]">
-                            <span className="text-[#667085]">Variação real do poder de compra:</span>
+                          <div className="flex items-center justify-between pt-1 border-t border-[#EEF0F1]">
+                            <span className="text-[#5B6B75]">Variação real do poder de compra:</span>
                             <span
                               className={`font-bold font-sans ${
                                 incomeCalc.realPurchasingPowerChangePct >= 0
-                                  ? "text-[#1f674f]"
+                                  ? "text-[#2B6E76]"
                                   : "text-[#b34a3c]"
                               }`}
                             >
@@ -1932,8 +1932,8 @@ export function CalculadoraMinhaInflacaoReal() {
                     ) : null}
 
                     {incomeCalc.currentCommitmentPct !== null && (
-                      <div className="pt-2 border-t border-[#f0ece1] flex items-center justify-between text-[11px]">
-                        <span className="text-[#667085]">Comprometimento atual com consumo:</span>
+                      <div className="pt-2 border-t border-[#EEF0F1] flex items-center justify-between text-xs">
+                        <span className="text-[#5B6B75]">Comprometimento atual com consumo:</span>
                         <strong className="text-[#123044] font-bold font-sans">
                           {fmtPct(incomeCalc.currentCommitmentPct, 1)}
                         </strong>
@@ -1944,15 +1944,15 @@ export function CalculadoraMinhaInflacaoReal() {
 
                 {/* Bloco 5: Cobertura Factual dos Dados da Cesta */}
                 {basketCalc.filledItemsCount > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-[#f0ece1]">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-[#667085] uppercase tracking-wider">
+                  <div className="space-y-2 pt-2 border-t border-[#EEF0F1]">
+                    <div className="flex items-center justify-between text-xs font-bold text-[#5B6B75] uppercase tracking-wider">
                       <span>Composição dos Dados Utilizados</span>
                       <span>Cobertura</span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 text-center text-[10px]">
-                      <div className="p-2 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7]">
-                        <span className="text-[#667085] block">IBGE Local</span>
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                      <div className="p-2 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3]">
+                        <span className="text-[#5B6B75] block">IBGE Local</span>
                         <strong className="text-xs font-bold text-[#123044] font-sans">
                           {fmtPct(basketCalc.coverage.ibgePct, 0)}
                         </strong>
@@ -1963,9 +1963,9 @@ export function CalculadoraMinhaInflacaoReal() {
                           {fmtPct(basketCalc.coverage.customPct, 0)}
                         </strong>
                       </div>
-                      <div className="p-2 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7]">
-                        <span className="text-[#667085] block">Aproximações</span>
-                        <strong className="text-xs font-bold text-[#667085] font-sans">
+                      <div className="p-2 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3]">
+                        <span className="text-[#5B6B75] block">Aproximações</span>
+                        <strong className="text-xs font-bold text-[#5B6B75] font-sans">
                           {fmtPct(basketCalc.coverage.proxyPct, 0)}
                         </strong>
                       </div>
@@ -1974,18 +1974,18 @@ export function CalculadoraMinhaInflacaoReal() {
                 )}
 
                 {/* Seletor de Visão no Card: Donut vs Índices Oficiais */}
-                <div className="pt-4 border-t border-[#f0ece1] space-y-4">
-                  <div className="flex items-center p-1 bg-[#f6f4ef] rounded-xl border border-[#e4e0d7] text-xs font-bold">
+                <div className="pt-4 border-t border-[#EEF0F1] space-y-4">
+                  <div className="flex items-center p-1 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] text-xs font-bold">
                     <button
                       type="button"
                       onClick={() => setRightCardTab("gastos")}
                       className={`flex-1 py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                         rightCardTab === "gastos"
                           ? "bg-white text-[#123044] shadow-xs scale-[1.01]"
-                          : "text-[#667085] hover:text-[#123044]"
+                          : "text-[#5B6B75] hover:text-[#123044]"
                       }`}
                     >
-                      <PieIcon size={14} className={rightCardTab === "gastos" ? "text-[#1f674f]" : ""} />
+                      <PieIcon size={14} className={rightCardTab === "gastos" ? "text-[#2B6E76]" : ""} />
                       Distribuição do Consumo
                     </button>
                     <button
@@ -1994,10 +1994,10 @@ export function CalculadoraMinhaInflacaoReal() {
                       className={`flex-1 py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                         rightCardTab === "indices"
                           ? "bg-white text-[#123044] shadow-xs scale-[1.01]"
-                          : "text-[#667085] hover:text-[#123044]"
+                          : "text-[#5B6B75] hover:text-[#123044]"
                       }`}
                     >
-                      <TrendingUp size={14} className={rightCardTab === "indices" ? "text-[#1f674f]" : ""} />
+                      <TrendingUp size={14} className={rightCardTab === "indices" ? "text-[#2B6E76]" : ""} />
                       Índices Oficiais
                     </button>
                   </div>
@@ -2005,12 +2005,12 @@ export function CalculadoraMinhaInflacaoReal() {
                   {rightCardTab === "gastos" && (
                     <div className="space-y-4">
                       {basketCalc.costCurrent <= 0 ? (
-                        <div className="py-8 text-center text-xs text-[#667085] bg-[#fbfaf5] rounded-2xl border border-[#e4e0d7] p-4">
+                        <div className="py-8 text-center text-xs text-[#5B6B75] bg-[#F5F6F4] rounded-2xl border border-[#DDE1E3] p-4">
                           Preencha itens de consumo à esquerda para visualizar a distribuição da sua cesta.
                         </div>
                       ) : (
                         <>
-                          <div className="h-52 w-full relative flex items-center justify-center bg-[#fbfaf5] rounded-2xl border border-[#e4e0d7] p-2">
+                          <div className="h-52 w-full relative flex items-center justify-center bg-[#F5F6F4] rounded-2xl border border-[#DDE1E3] p-2">
                             <ResponsiveContainer width="100%" height="100%">
                               <RechartsPieChart>
                                 <Pie
@@ -2033,10 +2033,10 @@ export function CalculadoraMinhaInflacaoReal() {
                             </ResponsiveContainer>
 
                             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
-                              <span className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">
+                              <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wider">
                                 Cesta Mensal
                               </span>
-                              <span className="text-sm font-black text-[#123044] font-sans">
+                              <span className="text-sm font-semibold text-[#123044] font-sans">
                                 {fmtMoney(basketCalc.costCurrent)}
                               </span>
                             </div>
@@ -2052,10 +2052,10 @@ export function CalculadoraMinhaInflacaoReal() {
                                   </div>
                                   <div className="text-right shrink-0">
                                     <span className="font-bold text-[#123044] font-sans mr-2">{fmtMoney(item.value)}</span>
-                                    <span className="text-[11px] font-extrabold text-[#1f674f] font-sans">{fmtPct(item.pct, 1)}</span>
+                                    <span className="text-xs font-semibold text-[#2B6E76] font-sans">{fmtPct(item.pct, 1)}</span>
                                   </div>
                                 </div>
-                                <div className="h-1.5 bg-[#f0ece1] rounded-full overflow-hidden">
+                                <div className="h-1.5 bg-[#EEF0F1] rounded-full overflow-hidden">
                                   <div className="h-full rounded-full transition-all duration-300" style={{ width: `${item.pct}%`, backgroundColor: item.color }} />
                                 </div>
                               </div>
@@ -2075,17 +2075,17 @@ export function CalculadoraMinhaInflacaoReal() {
                         return (
                           <div key={r.id} className="space-y-1">
                             <div className="flex items-center justify-between text-xs">
-                              <span className={`font-bold truncate pr-2 ${r.isYou ? "text-[#1f674f] font-extrabold" : "text-[#123044]"}`}>
+                              <span className={`font-bold truncate pr-2 ${r.isYou ? "text-[#2B6E76] font-semibold" : "text-[#123044]"}`}>
                                 {r.isYou ? "★ " : ""}{r.name}
                               </span>
-                              <span className={`font-bold shrink-0 font-sans ${r.isYou ? "text-[#1f674f] text-sm" : isNeg ? "text-emerald-700" : "text-[#123044]"}`}>
+                              <span className={`font-bold shrink-0 font-sans ${r.isYou ? "text-[#2B6E76] text-sm" : isNeg ? "text-emerald-700" : "text-[#123044]"}`}>
                                 {isNeg ? "▼ " : ""}{fmtPct(r.value)}
                               </span>
                             </div>
-                            <div className="h-2 bg-[#f0ece1] rounded-full overflow-hidden">
+                            <div className="h-2 bg-[#EEF0F1] rounded-full overflow-hidden">
                               <div
                                 className={`h-full rounded-full transition-all duration-300 ${
-                                  r.isYou ? "bg-[#1f674f]" : isNeg ? "bg-emerald-600/70" : "bg-[#667085]"
+                                  r.isYou ? "bg-[#2B6E76]" : isNeg ? "bg-emerald-600/70" : "bg-[#5B6B75]"
                                 }`}
                                 style={{ width: `${barWidth}%` }}
                               />
@@ -2098,11 +2098,11 @@ export function CalculadoraMinhaInflacaoReal() {
                 </div>
 
                 {/* Glossário dos Índices */}
-                <div className="pt-4 border-t border-[#f0ece1]">
+                <div className="pt-4 border-t border-[#EEF0F1]">
                   <button
                     type="button"
                     onClick={() => setShowIdxDefs(!showIdxDefs)}
-                    className="w-full flex items-center justify-between text-xs font-bold text-[#1f674f] hover:text-[#123044] transition-colors cursor-pointer py-1"
+                    className="w-full flex items-center justify-between text-xs font-bold text-[#2B6E76] hover:text-[#123044] transition-colors cursor-pointer py-1"
                   >
                     <span className="flex items-center gap-1.5">
                       <HelpCircle size={13} />
@@ -2119,9 +2119,9 @@ export function CalculadoraMinhaInflacaoReal() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden"
                       >
-                        <div className="space-y-2.5 pt-3 text-[11px] text-[#667085] leading-relaxed">
+                        <div className="space-y-2.5 pt-3 text-xs text-[#5B6B75] leading-relaxed">
                           {HEADLINE_INDICES.map((idx) => (
-                            <div key={idx.id} className="p-2.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7]">
+                            <div key={idx.id} className="p-2.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3]">
                               <strong className="text-[#123044] block font-bold">{idx.name} ({idx.full}):</strong>
                               {idx.desc}
                             </div>
@@ -2137,12 +2137,12 @@ export function CalculadoraMinhaInflacaoReal() {
 
           {/* ─── SEÇÃO DE DESTAQUE: MAIORES RESPONSÁVEIS PELO RESULTADO (TOP CONTRIBUTORS) ─── */}
           {basketCalc.totalInflationPct !== null && (
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e4e0d7] shadow-xs space-y-5">
+            <div className="bg-white rounded-[16px] p-6 sm:p-8 border border-[#DDE1E3] shadow-xs space-y-5">
               <div>
                 <h3 className="text-lg font-bold text-[#123044] font-sans">
                   Maiores Responsáveis pelo Resultado
                 </h3>
-                <p className="text-xs text-[#667085] mt-0.5">
+                <p className="text-xs text-[#5B6B75] mt-0.5">
                   Itens com maior impacto na sua taxa, ponderados pelo peso no seu orçamento.
                 </p>
               </div>
@@ -2151,7 +2151,7 @@ export function CalculadoraMinhaInflacaoReal() {
                 {basketCalc.topPositive.map((it, idx) => (
                   <div key={it.key} className="p-4 bg-[#FBEAEA]/60 rounded-2xl border border-[#B34A3C]/20 space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#B34A3C] uppercase tracking-wider text-[10px]">
+                      <span className="font-semibold text-[#B34A3C] uppercase tracking-wider text-xs">
                         #{idx + 1} Maior Impacto
                       </span>
                       <span className="inline-flex items-center gap-1 font-bold text-xs text-[#B34A3C] font-sans">
@@ -2162,7 +2162,7 @@ export function CalculadoraMinhaInflacaoReal() {
                     <strong className="text-sm font-bold text-[#123044] block truncate">
                       {it.itemLabel}
                     </strong>
-                    <div className="text-[11px] text-[#667085] space-y-0.5 pt-1 border-t border-[#B34A3C]/10">
+                    <div className="text-xs text-[#5B6B75] space-y-0.5 pt-1 border-t border-[#B34A3C]/10">
                       <div className="flex justify-between">
                         <span>Reajuste no período:</span>
                         <strong className="text-[#123044] font-bold font-sans">{fmtPct(it.ratePct)}</strong>
@@ -2176,23 +2176,23 @@ export function CalculadoraMinhaInflacaoReal() {
                 ))}
 
                 {basketCalc.negativeContributors.map((it) => (
-                  <div key={it.key} className="p-4 bg-[#E8F1ED]/60 rounded-2xl border border-[#1F674F]/20 space-y-2">
+                  <div key={it.key} className="p-4 bg-[#E3EEEF]/60 rounded-2xl border border-[#2B6E76]/20 space-y-2">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-extrabold text-[#1F674F] uppercase tracking-wider text-[10px]">
+                      <span className="font-semibold text-[#2B6E76] uppercase tracking-wider text-xs">
                         Alívio de Preço
                       </span>
-                      <span className="inline-flex items-center gap-1 font-bold text-xs text-[#1F674F] font-sans">
-                        <ArrowDownRight size={13} className="text-[#1F674F]" />
+                      <span className="inline-flex items-center gap-1 font-bold text-xs text-[#2B6E76] font-sans">
+                        <ArrowDownRight size={13} className="text-[#2B6E76]" />
                         {fmtPp(it.contributionPp)}
                       </span>
                     </div>
                     <strong className="text-sm font-bold text-[#123044] block truncate">
                       {it.itemLabel}
                     </strong>
-                    <div className="text-[11px] text-[#667085] space-y-0.5 pt-1 border-t border-[#1F674F]/10">
+                    <div className="text-xs text-[#5B6B75] space-y-0.5 pt-1 border-t border-[#2B6E76]/10">
                       <div className="flex justify-between">
                         <span>Queda de preço:</span>
-                        <strong className="text-[#1F674F] font-bold font-sans">{fmtPct(it.ratePct)}</strong>
+                        <strong className="text-[#2B6E76] font-bold font-sans">{fmtPct(it.ratePct)}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Peso no cálculo:</span>
@@ -2206,24 +2206,24 @@ export function CalculadoraMinhaInflacaoReal() {
           )}
 
           {/* ─── TABELA DE DETALHAMENTO COMPLETO COM ORDENAÇÃO E CONTRIBUIÇÃO EM P.P. ─── */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#e4e0d7] shadow-xs space-y-5 overflow-hidden">
+          <div className="bg-white rounded-[16px] p-6 sm:p-8 border border-[#DDE1E3] shadow-xs space-y-5 overflow-hidden">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-lg font-bold text-[#123044] font-sans">
                   Detalhamento por Item
                 </h3>
-                <p className="text-xs text-[#667085] mt-0.5">
+                <p className="text-xs text-[#5B6B75] mt-0.5">
                   Contribuição em pontos percentuais (p.p.) de cada despesa no índice final.
                 </p>
               </div>
 
               {/* Seletor de Ordenação */}
-              <div className="flex items-center gap-2 text-xs font-bold text-[#667085] shrink-0">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#5B6B75] shrink-0">
                 <span>Ordenar:</span>
                 <select
                   value={tableSort}
                   onChange={(e) => setTableSort(e.target.value as any)}
-                  className="bg-[#f6f4ef] border border-[#e4e0d7] rounded-xl px-3 py-1.5 text-xs font-bold text-[#123044] cursor-pointer"
+                  className="bg-[#F5F6F4] border border-[#DDE1E3] rounded-xl px-3 py-1.5 text-xs font-bold text-[#123044] cursor-pointer"
                 >
                   <option value="contrib">Maior Contribuição (p.p.)</option>
                   <option value="peso">Maior Gasto / Peso</option>
@@ -2235,7 +2235,7 @@ export function CalculadoraMinhaInflacaoReal() {
             <div className="overflow-x-auto -mx-6 sm:mx-0">
               <table className="w-full text-left border-collapse min-w-[760px] text-xs">
                 <thead>
-                  <tr className="bg-[#fbfaf5] border-y border-[#e4e0d7] text-[#667085] uppercase tracking-wider font-bold">
+                  <tr className="bg-[#F5F6F4] border-y border-[#DDE1E3] text-[#5B6B75] uppercase tracking-wider font-bold">
                     <th className="py-3 px-4">Item / Categoria</th>
                     <th className="py-3 px-4 text-right">Gasto Mensal</th>
                     <th className="py-3 px-4 text-right">Participação Atual</th>
@@ -2245,19 +2245,19 @@ export function CalculadoraMinhaInflacaoReal() {
                     <th className="py-3 px-4 text-right">Contribuição (p.p.)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#f0ece1]">
+                <tbody className="divide-y divide-[#EEF0F1]">
                   {sortedTableItems.map((it) => {
                     const dispVal = expenseBase === "final" ? it.valCurrent : it.valInitial;
 
                     return (
-                      <tr key={it.key} className="hover:bg-[#fbfaf5] transition-colors">
+                      <tr key={it.key} className="hover:bg-[#F5F6F4] transition-colors">
                         <td className="py-2.5 px-4">
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: it.groupColor }} />
-                            <span className={it.isFilled ? "font-bold text-[#123044]" : "text-[#667085]"}>
+                            <span className={it.isFilled ? "font-bold text-[#123044]" : "text-[#5B6B75]"}>
                               {it.itemLabel}
                             </span>
-                            <span className="text-[10px] text-[#667085]">({it.groupLabel})</span>
+                            <span className="text-xs text-[#5B6B75]">({it.groupLabel})</span>
                           </div>
                         </td>
                         <td className="py-2.5 px-4 text-right font-bold text-[#123044] font-sans">
@@ -2266,18 +2266,18 @@ export function CalculadoraMinhaInflacaoReal() {
                         <td className="py-2.5 px-4 text-right font-bold text-[#123044] font-sans">
                           {it.isFilled ? fmtPct(it.currentBudgetShare, 1) : "—"}
                         </td>
-                        <td className="py-2.5 px-4 text-right text-[#667085] font-sans">
+                        <td className="py-2.5 px-4 text-right text-[#5B6B75] font-sans">
                           {it.isFilled ? fmtPct(it.weightInCalculation, 1) : "—"}
                         </td>
                         <td className="py-2.5 px-4 text-right text-[#123044] font-sans font-medium">
                           {fmtPct(it.ratePct)}
                         </td>
-                        <td className="py-2.5 px-4 text-left text-[11px] text-[#667085]">
+                        <td className="py-2.5 px-4 text-left text-xs text-[#5B6B75]">
                           <span
-                            className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                            className={`inline-flex px-2 py-0.5 rounded-md text-xs font-bold ${
                               it.sourceType.startsWith("custom")
                                 ? "bg-[#fbf4e8] text-[#9e6919] border border-[#f0dfbe]"
-                                : "bg-[#f6f4ef] text-[#667085]"
+                                : "bg-[#F5F6F4] text-[#5B6B75]"
                             }`}
                           >
                             {it.sourceType.startsWith("custom") ? "Pessoal" : "IBGE"}
@@ -2285,7 +2285,7 @@ export function CalculadoraMinhaInflacaoReal() {
                         </td>
                         <td className="py-2.5 px-4 text-right font-bold font-sans">
                           {it.isFilled ? (
-                            <span className={it.contributionPp > 0 ? "text-[#1f674f]" : it.contributionPp < 0 ? "text-emerald-700" : "text-[#667085]"}>
+                            <span className={it.contributionPp > 0 ? "text-[#2B6E76]" : it.contributionPp < 0 ? "text-emerald-700" : "text-[#5B6B75]"}>
                               {fmtPp(it.contributionPp)}
                             </span>
                           ) : (
@@ -2297,16 +2297,16 @@ export function CalculadoraMinhaInflacaoReal() {
                   })}
                 </tbody>
                 <tfoot>
-                  <tr className="bg-[#f6f4ef] border-t-2 border-[#123044] font-bold text-[#123044]">
-                    <td className="py-3 px-4 text-sm font-extrabold">Cesta Total de Consumo</td>
-                    <td className="py-3 px-4 text-right font-extrabold font-sans text-sm">
+                  <tr className="bg-[#F5F6F4] border-t-2 border-[#123044] font-bold text-[#123044]">
+                    <td className="py-3 px-4 text-sm font-semibold">Cesta Total de Consumo</td>
+                    <td className="py-3 px-4 text-right font-semibold font-sans text-sm">
                       {fmtMoney(expenseBase === "final" ? basketCalc.costCurrent : basketCalc.costInitial)}
                     </td>
-                    <td className="py-3 px-4 text-right font-extrabold font-sans">100,0%</td>
-                    <td className="py-3 px-4 text-right font-extrabold font-sans">100,0%</td>
-                    <td className="py-3 px-4 text-right text-[#667085] font-sans">—</td>
-                    <td className="py-3 px-4 text-left text-[11px] text-[#667085]">Soma Exata</td>
-                    <td className="py-3 px-4 text-right font-extrabold font-sans text-sm text-[#1f674f]">
+                    <td className="py-3 px-4 text-right font-semibold font-sans">100,0%</td>
+                    <td className="py-3 px-4 text-right font-semibold font-sans">100,0%</td>
+                    <td className="py-3 px-4 text-right text-[#5B6B75] font-sans">—</td>
+                    <td className="py-3 px-4 text-left text-xs text-[#5B6B75]">Soma Exata</td>
+                    <td className="py-3 px-4 text-right font-semibold font-sans text-sm text-[#2B6E76]">
                       {basketCalc.totalInflationPct !== null ? fmtPp(basketCalc.sumContributionsPp) : "—"}
                     </td>
                   </tr>
@@ -2316,15 +2316,15 @@ export function CalculadoraMinhaInflacaoReal() {
           </div>
 
           {/* ─── SEÇÃO EDUCATIVA (OPCIONAL / RECOLHIDA) ─── */}
-          <div className="bg-white rounded-2xl border border-[#e4e0d7] overflow-hidden shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#DDE1E3] overflow-hidden shadow-xs">
             <button
               type="button"
               onClick={() => setShowFaq(!showFaq)}
               className="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-[#fcfbf9] transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-[#e8f1ed] border border-[#d2e4dc] text-[#1f674f] flex items-center justify-center font-bold shrink-0">
-                  <BookOpen size={15} className="text-[#1f674f]" />
+                <div className="w-7 h-7 rounded-lg bg-[#E3EEEF] border border-[#d2e4dc] text-[#2B6E76] flex items-center justify-center font-bold shrink-0">
+                  <BookOpen size={15} className="text-[#2B6E76]" />
                 </div>
                 <span className="text-xs font-bold text-[#123044]">
                   Conceitos e dúvidas frequentes sobre inflação pessoal
@@ -2332,7 +2332,7 @@ export function CalculadoraMinhaInflacaoReal() {
               </div>
               <ChevronDown
                 size={16}
-                className={`text-[#123044] transition-transform duration-200 ${showFaq ? "rotate-180 text-[#1f674f]" : ""}`}
+                className={`text-[#123044] transition-transform duration-200 ${showFaq ? "rotate-180 text-[#2B6E76]" : ""}`}
               />
             </button>
 
@@ -2344,45 +2344,45 @@ export function CalculadoraMinhaInflacaoReal() {
                   exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-5 pt-2 border-t border-[#f0ece1] grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                  <div className="p-5 pt-2 border-t border-[#EEF0F1] grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">1. Inflação Menor ≠ Preços Menores</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         Desinflação é desaceleração do aumento. Os preços só caem em caso de deflação (taxa negativa).
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">2. Por que sua Cesta Difere do IPCA?</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         O IPCA afere uma família média (1 a 40 SM). Gastos maiores em educação privada, saúde ou viagens mudam o seu índice pessoal.
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">3. Efeito Preço vs. Padrão de Vida</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         Gastar mais por upgrade ou estilo de vida não é inflação. O cálculo isola o custo de manter a mesma cesta constante.
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">4. Reajuste (%) vs. Contribuição (p.p.)</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         Um item que sobe 30% mas pesa 1% contribui com 0,30 p.p. Já alimentação subindo 5% com peso 30% adiciona 1,50 p.p.
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">5. Inflação Passada não é Previsão</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         Os dados apuram os últimos 12 meses. O futuro responde à taxa Selic, câmbio e safras agrícolas.
                       </p>
                     </div>
 
-                    <div className="p-3.5 bg-[#fbfaf5] rounded-xl border border-[#e4e0d7] space-y-1.5">
+                    <div className="p-3.5 bg-[#F5F6F4] rounded-xl border border-[#DDE1E3] space-y-1.5">
                       <h4 className="font-bold text-[#123044]">6. O que é o M2 na Economia?</h4>
-                      <p className="text-[#667085] leading-relaxed text-[11px]">
+                      <p className="text-[#5B6B75] leading-relaxed text-xs">
                         M2 é liquidez e dinheiro em circulação, um agregado macroeconômico e não um índice de preços ao consumidor.
                       </p>
                     </div>

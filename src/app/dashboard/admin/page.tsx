@@ -18,6 +18,7 @@ import {
   Filter,
   Flame
 } from "lucide-react"
+import { PageHeader } from "@/components/ui/arvo-primitives"
 
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<'clients' | 'leads'>('leads')
@@ -155,59 +156,53 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f4ef] font-sans pb-12 p-4 sm:p-6 md:p-8 animate-in fade-in duration-300">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen bg-[var(--arvo-bg)] font-sans pb-12">
+      <div className="max-w-[1200px] mx-auto space-y-6">
         
         {/* HEADER */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#e4e0d7] pb-6">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2B6E76]/10 text-[#2B6E76] border border-[#2B6E76]/20">
-                <ShieldCheck size={14} /> Painel Administrativo ARVO
-              </span>
-            </div>
-            <h1 className="text-3xl font-extralight tracking-tight text-[#123044] flex items-center gap-2">
-              Gestão de Clientes & CRM de Vendas
-            </h1>
-            <p className="text-[#667085] text-sm mt-1">
-              Acompanhe a base de clientes cadastrados e converta os leads gerados no Diagnóstico Financeiro.
-            </p>
-          </div>
-
-          {/* TAB SWITCHER */}
-          <div className="flex items-center gap-1.5 bg-[#e9e5dc] p-1.5 rounded-2xl border border-[#d8d3c7] self-start md:self-auto">
-            <button
-              onClick={() => setActiveTab('leads')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                activeTab === 'leads'
-                  ? 'bg-white text-[#123044] shadow-sm'
-                  : 'text-[#667085] hover:text-[#123044]'
-              }`}
-            >
-              <Flame size={15} className={activeTab === 'leads' ? 'text-amber-500' : 'text-stone-400'} />
-              <span>Leads do Diagnóstico</span>
-              {leadsSummary.unconvertedLeads > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-amber-500 text-white">
-                  {leadsSummary.unconvertedLeads}
-                </span>
-              )}
-            </button>
-            <button
-              onClick={() => setActiveTab('clients')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-                activeTab === 'clients'
-                  ? 'bg-white text-[#123044] shadow-sm'
-                  : 'text-[#667085] hover:text-[#123044]'
-              }`}
-            >
-              <Users size={15} className={activeTab === 'clients' ? 'text-[#2B6E76]' : 'text-stone-400'} />
-              <span>Clientes da Plataforma</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#e0ded8] text-[#555]">
-                {totalUsers}
-              </span>
-            </button>
-          </div>
-        </header>
+        <div className="border-b border-[var(--arvo-line)] pb-6">
+          <PageHeader
+            eyebrow="Painel Administrativo ARVO"
+            title="Gestão de Clientes e CRM de Vendas"
+            description="Acompanhe a base de clientes cadastrados e converta os leads gerados no Diagnóstico Financeiro."
+            actions={
+              <div className="flex items-center gap-1 bg-[var(--arvo-paper)] p-1 rounded-[12px] border border-[var(--arvo-line)]">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('leads')}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'leads'
+                      ? 'bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[0_1px_2px_rgba(18,48,68,0.08)]'
+                      : 'text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)]'
+                  }`}
+                >
+                  <Flame size={15} className={activeTab === 'leads' ? 'text-[var(--arvo-primary)]' : 'text-[var(--arvo-muted)]'} />
+                  <span>Leads do Diagnóstico</span>
+                  {leadsSummary.unconvertedLeads > 0 && (
+                    <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--arvo-primary-tint)] text-[var(--arvo-primary)] num">
+                      {leadsSummary.unconvertedLeads}
+                    </span>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('clients')}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'clients'
+                      ? 'bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[0_1px_2px_rgba(18,48,68,0.08)]'
+                      : 'text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)]'
+                  }`}
+                >
+                  <Users size={15} className={activeTab === 'clients' ? 'text-[var(--arvo-primary)]' : 'text-[var(--arvo-muted)]'} />
+                  <span>Clientes da Plataforma</span>
+                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--arvo-paper)] text-[var(--arvo-ink-2)] num">
+                    {totalUsers}
+                  </span>
+                </button>
+              </div>
+            }
+          />
+        </div>
 
         {/* ========================================================================= */}
         {/* ABA 1: LEADS DO DIAGNÓSTICO (CRM COMERCIAL)                              */}
@@ -216,88 +211,88 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             {/* LEADS METRICS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600">
                     <AlertCircle size={16} />
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 uppercase tracking-wide">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 uppercase tracking-wide">
                     Para Fechamento
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Leads em Aberto</span>
-                  <div className="text-3xl font-extrabold text-amber-600 tabular-nums mt-0.5">
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Leads em Aberto</span>
+                  <div className="text-3xl font-semibold text-amber-600 tabular-nums mt-0.5">
                     {leadsSummary.unconvertedLeads}
                   </div>
-                  <p className="text-[11px] text-[#888] mt-1">Preencheram o diagnóstico e não são clientes</p>
+                  <p className="text-xs text-[#888] mt-1">Preencheram o diagnóstico e não são clientes</p>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
                     <CheckCircle2 size={16} />
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wide">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 uppercase tracking-wide">
                     Convertidos
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Clientes Ativos</span>
-                  <div className="text-3xl font-extrabold text-emerald-700 tabular-nums mt-0.5">
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Clientes Ativos</span>
+                  <div className="text-3xl font-semibold text-emerald-700 tabular-nums mt-0.5">
                     {leadsSummary.convertedClients}
                   </div>
-                  <p className="text-[11px] text-[#888] mt-1">Possuem conta registrada na plataforma</p>
+                  <p className="text-xs text-[#888] mt-1">Possuem conta registrada na plataforma</p>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center text-[#2B6E76]">
                     <TrendingUp size={16} />
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-[#2B6E76] uppercase tracking-wide">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-teal-100 text-[#2B6E76] uppercase tracking-wide">
                     Pipeline Total
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Patrimônio Declarado</span>
-                  <div className="text-2xl font-extrabold text-[#123044] tabular-nums mt-0.5 break-words">
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Patrimônio Declarado</span>
+                  <div className="text-2xl font-semibold text-[#123044] tabular-nums mt-0.5 break-words">
                     {fmtCurrency(leadsSummary.totalPotentialAum)}
                   </div>
-                  <p className="text-[11px] text-[#888] mt-1">Soma de patrimônio simulado pelos leads</p>
+                  <p className="text-xs text-[#888] mt-1">Soma de patrimônio simulado pelos leads</p>
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center justify-between mb-3">
                   <div className="w-8 h-8 rounded-xl bg-stone-100 flex items-center justify-center text-[#123044]">
                     <Users size={16} />
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 uppercase tracking-wide">
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-stone-200 text-stone-700 uppercase tracking-wide">
                     Volume
                   </span>
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Total de Leads</span>
-                  <div className="text-3xl font-extrabold text-[#123044] tabular-nums mt-0.5">
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Total de Leads</span>
+                  <div className="text-3xl font-semibold text-[#123044] tabular-nums mt-0.5">
                     {leadsSummary.totalLeads}
                   </div>
-                  <p className="text-[11px] text-[#888] mt-1">Cadastros realizados no diagnóstico</p>
+                  <p className="text-xs text-[#888] mt-1">Cadastros realizados no diagnóstico</p>
                 </div>
               </div>
             </div>
 
             {/* LEADS FILTER & SEARCH */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#e4e0d7]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-[16px] border border-[#DDE1E3]">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   onClick={() => setLeadFilter('ALL')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
                     leadFilter === 'ALL'
                       ? 'bg-[#123044] text-white'
-                      : 'bg-[#f4f1ea] text-[#667085] hover:bg-[#eae6dc]'
+                      : 'bg-[#f4f1ea] text-[#5B6B75] hover:bg-[#eae6dc]'
                   }`}
                 >
                   Todos ({leads.length})
@@ -334,13 +329,13 @@ export default function AdminDashboard() {
                     placeholder="Buscar lead, e-mail ou DDD..."
                     value={searchLead}
                     onChange={e => setSearchLead(e.target.value)}
-                    className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e4e0d7] bg-[#fbfaf8] focus:bg-white focus:outline-none focus:border-[#2B6E76]"
+                    className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#DDE1E3] bg-[#F5F6F4] focus:bg-white focus:outline-none focus:border-[#2B6E76]"
                   />
                 </div>
                 <button 
                   onClick={fetchLeads} 
                   title="Atualizar lista"
-                  className="p-2 rounded-xl border border-[#e4e0d7] hover:bg-gray-100 text-[#667085]"
+                  className="p-2 rounded-xl border border-[#DDE1E3] hover:bg-gray-100 text-[#5B6B75]"
                 >
                   <RefreshCw size={15} className={loadingLeads ? "animate-spin" : ""} />
                 </button>
@@ -348,20 +343,20 @@ export default function AdminDashboard() {
             </div>
 
             {/* LEADS TABLE */}
-            <div className="bg-white border border-[#e4e0d7] rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-[#DDE1E3] rounded-[16px] shadow-sm overflow-hidden">
               <div className="overflow-x-auto w-full">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="bg-[#faf8f2] border-b border-[#e4e0d7] whitespace-nowrap">
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider">Lead / Contato</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider">Ação Comercial</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider">Dados Simulados</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-center">Status no Banco</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-center">Status do Contato</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-right">Data</th>
+                    <tr className="bg-[#faf8f2] border-b border-[#DDE1E3] whitespace-nowrap">
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Lead / Contato</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Ação Comercial</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Dados Simulados</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-center">Status no Banco</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-center">Status do Contato</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-right">Data</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#f0ece1]">
+                  <tbody className="divide-y divide-[#EEF0F1]">
                     {loadingLeads ? (
                       <tr>
                         <td colSpan={6} className="px-4 py-12 text-center text-stone-500">
@@ -377,20 +372,20 @@ export default function AdminDashboard() {
                       </tr>
                     ) : (
                       filteredLeads.map((lead: any) => {
-                        const years = lead.months ? (lead.months / 12).toFixed(1) : null
+                        const years = lead.months ? (lead.months / 12).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : null
                         const initialVal = lead.input?.initial ?? 0
                         const monthlyVal = lead.input?.monthly ?? 0
                         const incomeVal = lead.input?.income ?? 0
 
                         return (
-                          <tr key={lead.id} className="hover:bg-[#fbfaf8] transition-colors">
+                          <tr key={lead.id} className="hover:bg-[#F5F6F4] transition-colors">
                             {/* Lead & Contato */}
                             <td className="px-4 py-4 min-w-[220px]">
                               <div className="font-bold text-[#123044] text-sm flex items-center gap-1.5">
                                 {lead.name || 'Sem nome'}
                               </div>
-                              <div className="text-xs text-[#667085] mt-0.5 break-all">{lead.email}</div>
-                              <div className="text-xs font-mono text-stone-600 mt-1 flex items-center gap-1">
+                              <div className="text-xs text-[#5B6B75] mt-0.5 break-all">{lead.email}</div>
+                              <div className="text-xs num text-stone-600 mt-1 flex items-center gap-1">
                                 <Phone size={11} className="text-stone-400" />
                                 <span>{lead.phone || 'Sem telefone'}</span>
                               </div>
@@ -419,24 +414,24 @@ export default function AdminDashboard() {
                               <div className="text-xs space-y-1">
                                 <div className="flex items-center justify-between gap-4">
                                   <span className="text-stone-500">Patrimônio:</span>
-                                  <strong className="font-mono text-[#123044]">{fmtCurrency(initialVal)}</strong>
+                                  <strong className="num text-[#123044]">{fmtCurrency(initialVal)}</strong>
                                 </div>
                                 <div className="flex items-center justify-between gap-4">
                                   <span className="text-stone-500">Aporte mensal:</span>
-                                  <span className="font-mono text-stone-700">{fmtCurrency(monthlyVal)}</span>
+                                  <span className="num text-stone-700">{fmtCurrency(monthlyVal)}</span>
                                 </div>
                                 <div className="flex items-center justify-between gap-4">
                                   <span className="text-stone-500">Renda alvo:</span>
-                                  <span className="font-mono text-[#2B6E76] font-semibold">{fmtCurrency(incomeVal)}/mês</span>
+                                  <span className="num text-[#2B6E76] font-semibold">{fmtCurrency(incomeVal)}/mês</span>
                                 </div>
                                 <div className="flex items-center gap-2 pt-1">
                                   {lead.profile && (
-                                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-[#eef3f5] text-[#24485b]">
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-[#eef3f5] text-[#24485b]">
                                       {lead.profile}
                                     </span>
                                   )}
                                   {years && (
-                                    <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-100 text-stone-700">
+                                    <span className="px-1.5 py-0.5 rounded text-xs font-semibold bg-stone-100 text-stone-700">
                                       ~{years} anos
                                     </span>
                                   )}
@@ -447,15 +442,15 @@ export default function AdminDashboard() {
                             {/* Status no Banco de Usuários */}
                             <td className="px-4 py-4 text-center whitespace-nowrap">
                               {lead.clientStatus === "CLIENTE_PREMIUM" ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                                   <CheckCircle2 size={12} /> Cliente Premium
                                 </span>
                               ) : lead.clientStatus === "CLIENTE_CADASTRADO" ? (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 border border-blue-300">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-300">
                                   <Users size={12} /> Usuário Cadastrado
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">
+                                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 animate-pulse">
                                   <AlertCircle size={12} /> Lead em Aberto
                                 </span>
                               )}
@@ -485,9 +480,9 @@ export default function AdminDashboard() {
                             </td>
 
                             {/* Data */}
-                            <td className="px-4 py-4 text-right text-stone-500 text-xs font-mono whitespace-nowrap">
+                            <td className="px-4 py-4 text-right text-stone-500 text-xs num whitespace-nowrap">
                               {new Date(lead.createdAt).toLocaleDateString('pt-BR')}
-                              <div className="text-[10px] text-stone-400">
+                              <div className="text-xs text-stone-400">
                                 {new Date(lead.createdAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                               </div>
                             </td>
@@ -509,53 +504,53 @@ export default function AdminDashboard() {
           <div className="space-y-6">
             {/* CLIENTS METRICS ROW */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center gap-2.5 mb-3">
                   <div className="w-8 h-8 rounded-xl bg-teal-50 flex items-center justify-center text-[#2B6E76] shrink-0">
                     <Users size={16} />
                   </div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Total de Clientes</span>
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Total de Clientes</span>
                 </div>
-                <div className="text-3xl font-extrabold text-[#123044] tabular-nums">{totalUsers}</div>
+                <div className="text-3xl font-semibold text-[#123044] tabular-nums">{totalUsers}</div>
               </div>
               
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center gap-2.5 mb-3">
-                  <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-[#1f674f] shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-50 flex items-center justify-center text-[#2B6E76] shrink-0">
                     <DollarSign size={16} />
                   </div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Patrimônio (AUM)</span>
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Patrimônio (AUM)</span>
                 </div>
-                <div className="text-2xl font-extrabold text-[#123044] tabular-nums break-words">
+                <div className="text-2xl font-semibold text-[#123044] tabular-nums break-words">
                   {fmtCurrency(totalAum)}
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center gap-2.5 mb-3">
                   <div className="w-8 h-8 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
                     <TrendingUp size={16} />
                   </div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Ticket Médio</span>
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Ticket Médio</span>
                 </div>
-                <div className="text-2xl font-extrabold text-[#123044] tabular-nums break-words">
+                <div className="text-2xl font-semibold text-[#123044] tabular-nums break-words">
                   {totalUsers > 0 ? fmtCurrency(totalAum / totalUsers) : 'R$ 0'}
                 </div>
               </div>
 
-              <div className="bg-white p-5 rounded-2xl border border-[#e4e0d7] shadow-xs flex flex-col justify-between">
+              <div className="bg-white p-5 rounded-[16px] border border-[#DDE1E3] shadow-xs flex flex-col justify-between">
                 <div className="flex items-center gap-2.5 mb-3">
                   <div className="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center text-purple-600 shrink-0">
                     <Wallet size={16} />
                   </div>
-                  <span className="text-[11px] font-bold text-[#667085] uppercase tracking-wide">Assinantes Ativos</span>
+                  <span className="text-xs font-bold text-[#5B6B75] uppercase tracking-wide">Assinantes Ativos</span>
                 </div>
-                <div className="text-3xl font-extrabold text-[#123044] tabular-nums">{premiumUsers}</div>
+                <div className="text-3xl font-semibold text-[#123044] tabular-nums">{premiumUsers}</div>
               </div>
             </div>
 
             {/* SEARCH CLIENTS */}
-            <div className="flex items-center justify-between gap-4 bg-white p-4 rounded-2xl border border-[#e4e0d7]">
+            <div className="flex items-center justify-between gap-4 bg-white p-4 rounded-[16px] border border-[#DDE1E3]">
               <div className="relative w-full sm:w-72">
                 <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input 
@@ -563,32 +558,32 @@ export default function AdminDashboard() {
                   placeholder="Buscar cliente por nome ou e-mail..." 
                   value={searchUser}
                   onChange={e => setSearchUser(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e4e0d7] bg-[#fbfaf8] focus:bg-white focus:outline-none focus:border-[#2B6E76]"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#DDE1E3] bg-[#F5F6F4] focus:bg-white focus:outline-none focus:border-[#2B6E76]"
                 />
               </div>
               <button 
                 onClick={fetchUsers} 
                 title="Atualizar clientes"
-                className="p-2 rounded-xl border border-[#e4e0d7] hover:bg-gray-100 text-[#667085]"
+                className="p-2 rounded-xl border border-[#DDE1E3] hover:bg-gray-100 text-[#5B6B75]"
               >
                 <RefreshCw size={15} className={loadingUsers ? "animate-spin" : ""} />
               </button>
             </div>
 
             {/* CLIENTS TABLE */}
-            <div className="bg-white border border-[#e4e0d7] rounded-2xl shadow-sm overflow-hidden">
+            <div className="bg-white border border-[#DDE1E3] rounded-[16px] shadow-sm overflow-hidden">
               <div className="overflow-x-auto w-full">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="bg-[#faf8f2] border-b border-[#e4e0d7] whitespace-nowrap">
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider">Cliente</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider">Status da Conta</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-right">Patrimônio</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-center">Data</th>
-                      <th className="px-4 py-4 text-[11px] font-bold text-[#667085] uppercase tracking-wider text-right">Ações</th>
+                    <tr className="bg-[#faf8f2] border-b border-[#DDE1E3] whitespace-nowrap">
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Cliente</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider">Status da Conta</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-right">Patrimônio</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-center">Data</th>
+                      <th className="px-4 py-4 text-xs font-bold text-[#5B6B75] uppercase tracking-wider text-right">Ações</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#f0ece1]">
+                  <tbody className="divide-y divide-[#EEF0F1]">
                     {loadingUsers ? (
                       <tr>
                         <td colSpan={5} className="px-4 py-12 text-center text-stone-500">
@@ -605,25 +600,25 @@ export default function AdminDashboard() {
                         <tr key={u.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-4 py-4 min-w-[200px]">
                             <div className="font-bold text-[#123044] text-sm break-words">{u.name || 'Sem nome'}</div>
-                            <div className="text-xs text-[#667085] mt-0.5 break-all">{u.email}</div>
-                            <span className="inline-flex items-center px-2 py-0.5 mt-2 rounded text-[10px] font-bold bg-[#eef3f5] text-[#24485b]">
+                            <div className="text-xs text-[#5B6B75] mt-0.5 break-all">{u.email}</div>
+                            <span className="inline-flex items-center px-2 py-0.5 mt-2 rounded text-xs font-bold bg-[#eef3f5] text-[#24485b]">
                               {u.profileType || 'N/A'}
                             </span>
                           </td>
                           <td className="px-4 py-4 whitespace-nowrap">
                             {u.status === "PENDING" ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700 uppercase border border-amber-200">Em Análise</span>
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700 uppercase border border-amber-200">Em Análise</span>
                             ) : u.status === "REJECTED" ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-red-700 uppercase border border-red-200">Rejeitado</span>
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-red-100 text-red-700 uppercase border border-red-200">Rejeitado</span>
                             ) : (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-700 uppercase border border-green-200">Aprovado</span>
+                              <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-green-100 text-green-700 uppercase border border-green-200">Aprovado</span>
                             )}
                           </td>
-                          <td className="px-4 py-4 text-right font-extrabold text-[#123044] font-mono tabular-nums whitespace-nowrap">
+                          <td className="px-4 py-4 text-right font-semibold text-[#123044] num tabular-nums whitespace-nowrap">
                             {fmtCurrency(u.aum)}
-                            <div className="text-[10px] text-[#667085] font-sans font-normal mt-1">{u.assetsCount} ativos</div>
+                            <div className="text-xs text-[#5B6B75] font-sans font-normal mt-1">{u.assetsCount} ativos</div>
                           </td>
-                          <td className="px-4 py-4 text-center text-[#667085] text-xs font-mono tabular-nums whitespace-nowrap">
+                          <td className="px-4 py-4 text-center text-[#5B6B75] text-xs num tabular-nums whitespace-nowrap">
                             {new Date(u.createdAt).toLocaleDateString('pt-BR')}
                           </td>
                           <td className="px-4 py-4 text-right whitespace-nowrap">
@@ -636,7 +631,7 @@ export default function AdminDashboard() {
                               )}
                               {u.status !== "PENDING" && (
                                 <>
-                                  <button onClick={() => handleUpdateStatus(u.id, "PENDING")} className="px-3 py-1.5 text-[10px] font-bold bg-white border border-gray-200 text-gray-500 rounded hover:bg-gray-50 transition">Revogar</button>
+                                  <button onClick={() => handleUpdateStatus(u.id, "PENDING")} className="px-3 py-1.5 text-xs font-bold bg-white border border-gray-200 text-gray-500 rounded hover:bg-gray-50 transition">Revogar</button>
                                 </>
                               )}
                               {u.status === "APPROVED" && (

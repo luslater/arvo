@@ -25,10 +25,10 @@ interface CarteiraARVO {
 }
 
 const CARTEIRAS_ARVO: CarteiraARVO[] = [
-  { nome: "Abrigo", nominal: 13.1, cdi: 101, vol: 0.5, caixa: 90, cor: "#8b7355" },
-  { nome: "Ritmo", nominal: 13.9, cdi: 109, vol: 1.4, caixa: 74, cor: "#5d8c54" },
-  { nome: "Visão", nominal: 14.9, cdi: 118, vol: 3.1, caixa: 50, cor: "#5687af" },
-  { nome: "Oceano", nominal: 17.4, cdi: 140, vol: 5.3, caixa: 28, cor: "#3d96ab" }
+  { nome: "Abrigo", nominal: 13.1, cdi: 101, vol: 0.5, caixa: 90, cor: "#BFA075" },
+  { nome: "Ritmo", nominal: 13.9, cdi: 109, vol: 1.4, caixa: 74, cor: "#4FA080" },
+  { nome: "Visão", nominal: 14.9, cdi: 118, vol: 3.1, caixa: 50, cor: "#123044" },
+  { nome: "Oceano", nominal: 17.4, cdi: 140, vol: 5.3, caixa: 28, cor: "#2B6E76" }
 ];
 
 // Formatação oficial conforme padrão ARVO: R$ 20.000,00
@@ -536,26 +536,18 @@ export function CalculadoraAposentadoriaBase() {
   const calcSuccess = calculation.erro === null ? calculation : null;
 
   return (
-    <div className="w-full bg-[#fffdf8] text-[#123044] rounded-[24px] border border-[#e4e0d7] p-4 sm:p-7 md:p-9 shadow-sm font-sans">
+    <div className="w-full bg-[var(--arvo-surface)] text-[var(--arvo-ink)] rounded-[16px] border border-[var(--arvo-line)] p-5 sm:p-6 md:p-8 shadow-[var(--arvo-shadow)] font-sans">
       {/* Cabeçalho da Ferramenta */}
-      <div className="border-b border-[#e4e0d7] pb-6 mb-8">
-        <div className="flex items-center gap-2.5 mb-2">
-          <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e9f1ec] text-[#1f674f] font-bold text-xs tracking-wider uppercase border border-[#cfe2d8]">
-            <Shield className="w-3.5 h-3.5" />
-            Coast FIRE Brasil
-          </span>
-          <span className="text-xs text-[#6b7280] font-medium hidden sm:inline">
-            · Filosofia ARVO
-          </span>
-        </div>
+      <div className="border-b border-[var(--arvo-line)] pb-6 mb-8">
+        <p className="arvo-eyebrow mb-2">Aposentadoria Base · Filosofia ARVO</p>
 
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#123044]">
+        <h1 className="font-display text-[28px] sm:text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-[var(--arvo-ink)]">
           Aposentadoria Base
         </h1>
-        <p className="text-sm sm:text-base text-[#4a5568] mt-2 max-w-4xl leading-relaxed">
+        <p className="text-[15px] sm:text-base text-[var(--arvo-muted)] mt-2 max-w-[64ch] leading-relaxed">
           Descubra quanto investir hoje, ou por mês durante um tempo determinado, para que o
           capital acumulado cresça sozinho e sustente sua renda na aposentadoria. Cálculos
-          rigorosamente em <strong>poder de compra de hoje</strong> com as carteiras de modelo ARVO.
+          em <strong className="font-semibold text-[var(--arvo-ink)]">poder de compra de hoje</strong> com as carteiras de modelo ARVO.
         </p>
       </div>
 
@@ -564,19 +556,19 @@ export function CalculadoraAposentadoriaBase() {
         {/* ========================================================================= */}
         {/* COLUNA ESQUERDA: CONTROLES & ENTRADAS (lg:col-span-5) */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-5 space-y-6 bg-white p-5 sm:p-6 rounded-2xl border border-[#e4e0d7] shadow-xs sticky top-4">
+        <div className="lg:col-span-5 space-y-6 bg-white p-5 sm:p-6 rounded-[16px] border border-[#DDE1E3] shadow-xs sticky top-4">
           {/* PASSO 1: SEU PLANO */}
           <section>
-            <div className="flex items-center justify-between pb-3 border-b border-[#f0ece1] mb-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#F5F6F4] mb-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#f0ece1] text-[#1f674f] font-bold text-xs flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#F5F6F4] text-[#2B6E76] font-semibold text-xs flex items-center justify-center">
                   1
                 </span>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#123044]">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#123044]">
                   Seu Plano
                 </h2>
               </div>
-              <span className="text-[11px] font-semibold text-[#8d97a5] uppercase tracking-wide">
+              <span className="text-xs font-semibold text-[#5B6B75] uppercase tracking-wide">
                 Reais de hoje
               </span>
             </div>
@@ -585,7 +577,7 @@ export function CalculadoraAposentadoriaBase() {
               {/* Idade Atual e Aposentadoria */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Idade atual
                   </label>
                   <div className="relative">
@@ -595,16 +587,16 @@ export function CalculadoraAposentadoriaBase() {
                       max={90}
                       value={idadeAtual}
                       onChange={(e) => setIdadeAtual(Math.max(0, parseInt(e.target.value) || 0))}
-                      className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                      className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] px-3.5 py-2.5 text-sm font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                     />
-                    <span className="absolute right-3 top-2.5 text-xs text-[#8d97a5] pointer-events-none">
+                    <span className="absolute right-3 top-2.5 text-xs text-[#5B6B75] pointer-events-none">
                       anos
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Aposentadoria
                   </label>
                   <div className="relative">
@@ -614,9 +606,9 @@ export function CalculadoraAposentadoriaBase() {
                       max={100}
                       value={idadeApos}
                       onChange={(e) => setIdadeApos(Math.max(1, parseInt(e.target.value) || 0))}
-                      className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                      className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] px-3.5 py-2.5 text-sm font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                     />
-                    <span className="absolute right-3 top-2.5 text-xs text-[#8d97a5] pointer-events-none">
+                    <span className="absolute right-3 top-2.5 text-xs text-[#5B6B75] pointer-events-none">
                       anos
                     </span>
                   </div>
@@ -625,11 +617,11 @@ export function CalculadoraAposentadoriaBase() {
 
               {/* Renda Desejada na Aposentadoria */}
               <div>
-                <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                   Renda mensal na aposentadoria
                 </label>
                 <div className="relative flex items-center">
-                  <span className="absolute left-3.5 text-xs font-bold text-[#8d97a5] pointer-events-none">
+                  <span className="absolute left-3.5 text-xs font-semibold text-[#5B6B75] pointer-events-none">
                     R$
                   </span>
                   <input
@@ -637,24 +629,24 @@ export function CalculadoraAposentadoriaBase() {
                     inputMode="numeric"
                     value={formatMoneyInputValue(rendaCents)}
                     onChange={(e) => setRendaCents(parseMoneyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl pl-10 pr-16 py-2.5 text-sm font-bold text-[#123044] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] pl-10 pr-16 py-2.5 text-sm font-semibold text-[#123044] num focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                   />
-                  <span className="absolute right-3 text-xs text-[#8d97a5] pointer-events-none font-medium">
+                  <span className="absolute right-3 text-xs text-[#5B6B75] pointer-events-none font-medium">
                     /mês
                   </span>
                 </div>
-                <p className="text-[11px] text-[#6b7280] mt-1">
+                <p className="text-xs text-[#5B6B75] mt-1">
                   Poder de compra mensal a ser garantido eternamente ou pelo período escolhido.
                 </p>
               </div>
 
               {/* Patrimônio Atual Investido */}
               <div>
-                <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                   Quanto você já tem investido
                 </label>
                 <div className="relative flex items-center">
-                  <span className="absolute left-3.5 text-xs font-bold text-[#8d97a5] pointer-events-none">
+                  <span className="absolute left-3.5 text-xs font-semibold text-[#5B6B75] pointer-events-none">
                     R$
                   </span>
                   <input
@@ -662,17 +654,17 @@ export function CalculadoraAposentadoriaBase() {
                     inputMode="numeric"
                     value={formatMoneyInputValue(atualCents)}
                     onChange={(e) => setAtualCents(parseMoneyInput(e.target.value))}
-                    className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl pl-10 pr-4 py-2.5 text-sm font-bold text-[#123044] tabular-nums focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] pl-10 pr-4 py-2.5 text-sm font-semibold text-[#123044] num focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                   />
                 </div>
-                <p className="text-[11px] text-[#6b7280] mt-1">
+                <p className="text-xs text-[#5B6B75] mt-1">
                   Sem contar a reserva de emergência. Deixe 0 se está começando agora.
                 </p>
               </div>
 
               {/* Prazo de Aportes */}
               <div>
-                <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                   Por quanto tempo quer aportar?
                 </label>
                 <div className="relative">
@@ -681,13 +673,13 @@ export function CalculadoraAposentadoriaBase() {
                     min={0}
                     value={prazoMeses}
                     onChange={(e) => setPrazoMeses(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl px-3.5 py-2.5 text-sm font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                    className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] px-3.5 py-2.5 text-sm font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                   />
-                  <span className="absolute right-3 top-2.5 text-xs text-[#8d97a5] pointer-events-none">
+                  <span className="absolute right-3 top-2.5 text-xs text-[#5B6B75] pointer-events-none">
                     meses
                   </span>
                 </div>
-                <p className="text-[11px] text-[#6b7280] mt-1">
+                <p className="text-xs text-[#5B6B75] mt-1">
                   Aportes corrigidos pela inflação. Coloque <strong>0</strong> se desejar fazer um único investimento hoje (lump-sum).
                 </p>
               </div>
@@ -695,12 +687,12 @@ export function CalculadoraAposentadoriaBase() {
           </section>
 
           {/* PASSO 2: COMO RECEBER */}
-          <section className="pt-5 border-t border-[#f0ece1]">
-            <div className="flex items-center gap-2.5 pb-3 border-b border-[#f0ece1] mb-4">
-              <span className="w-6 h-6 rounded-full bg-[#f0ece1] text-[#1f674f] font-bold text-xs flex items-center justify-center">
+          <section className="pt-5 border-t border-[#F5F6F4]">
+            <div className="flex items-center gap-2.5 pb-3 border-b border-[#F5F6F4] mb-4">
+              <span className="w-6 h-6 rounded-full bg-[#F5F6F4] text-[#2B6E76] font-semibold text-xs flex items-center justify-center">
                 2
               </span>
-              <h2 className="text-sm font-bold uppercase tracking-wider text-[#123044]">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#123044]">
                 Como Receber
               </h2>
             </div>
@@ -710,56 +702,56 @@ export function CalculadoraAposentadoriaBase() {
                 <button
                   type="button"
                   onClick={() => setModo("perp")}
-                  className={`p-3.5 rounded-xl border text-left transition-all flex items-start justify-between ${
+                  className={`p-3.5 rounded-[12px] border text-left transition-all flex items-start justify-between ${
                     modo === "perp"
-                      ? "border-[#1f674f] bg-[#e9f1ec] text-[#144937]"
-                      : "border-[#e4e0d7] bg-white hover:bg-[#faf9f6]"
+                      ? "border-[#2B6E76] bg-[#E3EEEF] text-[#123044]"
+                      : "border-[#DDE1E3] bg-white hover:bg-[#F5F6F4]"
                   }`}
                 >
                   <div className="pr-2">
-                    <div className="font-bold text-sm text-[#123044]">Preservar o principal</div>
-                    <div className="text-xs text-[#6b7280] mt-0.5 leading-snug">
+                    <div className="font-semibold text-sm text-[#123044]">Preservar o principal</div>
+                    <div className="text-xs text-[#5B6B75] mt-0.5 leading-snug">
                       Renda perpétua sem prazo final, mantendo o poder de compra e gerando herança.
                     </div>
                   </div>
                   <div
                     className={`w-4 h-4 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                      modo === "perp" ? "border-[#1f674f]" : "border-[#cbd5e1]"
+                      modo === "perp" ? "border-[#2B6E76]" : "border-[#cbd5e1]"
                     }`}
                   >
-                    {modo === "perp" && <div className="w-2 h-2 rounded-full bg-[#1f674f]" />}
+                    {modo === "perp" && <div className="w-2 h-2 rounded-full bg-[#2B6E76]" />}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setModo("cons")}
-                  className={`p-3.5 rounded-xl border text-left transition-all flex items-start justify-between ${
+                  className={`p-3.5 rounded-[12px] border text-left transition-all flex items-start justify-between ${
                     modo === "cons"
-                      ? "border-[#1f674f] bg-[#e9f1ec] text-[#144937]"
-                      : "border-[#e4e0d7] bg-white hover:bg-[#faf9f6]"
+                      ? "border-[#2B6E76] bg-[#E3EEEF] text-[#123044]"
+                      : "border-[#DDE1E3] bg-white hover:bg-[#F5F6F4]"
                   }`}
                 >
                   <div className="pr-2">
-                    <div className="font-bold text-sm text-[#123044]">Usar todo o patrimônio</div>
-                    <div className="text-xs text-[#6b7280] mt-0.5 leading-snug">
+                    <div className="font-semibold text-sm text-[#123044]">Usar todo o patrimônio</div>
+                    <div className="text-xs text-[#5B6B75] mt-0.5 leading-snug">
                       Receber até uma idade limite programada e consumir todo o saldo até zerar.
                     </div>
                   </div>
                   <div
                     className={`w-4 h-4 mt-0.5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                      modo === "cons" ? "border-[#1f674f]" : "border-[#cbd5e1]"
+                      modo === "cons" ? "border-[#2B6E76]" : "border-[#cbd5e1]"
                     }`}
                   >
-                    {modo === "cons" && <div className="w-2 h-2 rounded-full bg-[#1f674f]" />}
+                    {modo === "cons" && <div className="w-2 h-2 rounded-full bg-[#2B6E76]" />}
                   </div>
                 </button>
               </div>
 
               {/* Subopções para Preservar o Principal (SWR) */}
               {modo === "perp" && (
-                <div className="mt-3 bg-[#faf9f6] p-3.5 rounded-xl border border-[#e4e0d7] space-y-2.5">
-                  <label className="block text-xs font-semibold text-[#4a5568]">
+                <div className="mt-3 bg-[#F5F6F4] p-3.5 rounded-[12px] border border-[#DDE1E3] space-y-2.5">
+                  <label className="block text-xs font-semibold text-[#3F515C]">
                     Taxa anual de retirada (SWR)
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -768,36 +760,36 @@ export function CalculadoraAposentadoriaBase() {
                       onClick={() => setSwrMode("4")}
                       className={`py-2 px-1 text-center rounded-lg border text-xs transition-all ${
                         swrMode === "4"
-                          ? "bg-[#1f674f] text-white font-bold border-[#1f674f]"
-                          : "bg-white text-[#4a5568] border-[#d8d3c5] hover:bg-[#f0ece1]"
+                          ? "bg-[#2B6E76] text-white font-semibold border-[#2B6E76]"
+                          : "bg-white text-[#3F515C] border-[#DDE1E3] hover:bg-[#F5F6F4]"
                       }`}
                     >
                       <div>4% a.a.</div>
-                      <div className="text-[10px] opacity-80">Clássica</div>
+                      <div className="text-xs opacity-80">Clássica</div>
                     </button>
                     <button
                       type="button"
                       onClick={() => setSwrMode("ret")}
                       className={`py-2 px-1 text-center rounded-lg border text-xs transition-all ${
                         swrMode === "ret"
-                          ? "bg-[#1f674f] text-white font-bold border-[#1f674f]"
-                          : "bg-white text-[#4a5568] border-[#d8d3c5] hover:bg-[#f0ece1]"
+                          ? "bg-[#2B6E76] text-white font-semibold border-[#2B6E76]"
+                          : "bg-white text-[#3F515C] border-[#DDE1E3] hover:bg-[#F5F6F4]"
                       }`}
                     >
                       <div>Da carteira</div>
-                      <div className="text-[10px] opacity-80">= Rendimento</div>
+                      <div className="text-xs opacity-80">= Rendimento</div>
                     </button>
                     <button
                       type="button"
                       onClick={() => setSwrMode("custom")}
                       className={`py-2 px-1 text-center rounded-lg border text-xs transition-all ${
                         swrMode === "custom"
-                          ? "bg-[#1f674f] text-white font-bold border-[#1f674f]"
-                          : "bg-white text-[#4a5568] border-[#d8d3c5] hover:bg-[#f0ece1]"
+                          ? "bg-[#2B6E76] text-white font-semibold border-[#2B6E76]"
+                          : "bg-white text-[#3F515C] border-[#DDE1E3] hover:bg-[#F5F6F4]"
                       }`}
                     >
                       <div>Outra</div>
-                      <div className="text-[10px] opacity-80">Personalizar</div>
+                      <div className="text-xs opacity-80">Personalizar</div>
                     </button>
                   </div>
 
@@ -810,15 +802,15 @@ export function CalculadoraAposentadoriaBase() {
                         step={0.1}
                         value={swrCustom}
                         onChange={(e) => setSwrCustom(parseFloat(e.target.value) || 3)}
-                        className="w-full bg-white border border-[#d8d3c5] rounded-lg px-3 py-1.5 text-xs font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                        className="w-full bg-white border border-[#DDE1E3] rounded-lg px-3 py-1.5 text-xs font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                       />
-                      <span className="absolute right-3 top-1.5 text-xs text-[#8d97a5]">
+                      <span className="absolute right-3 top-1.5 text-xs text-[#5B6B75]">
                         % a.a.
                       </span>
                     </div>
                   )}
 
-                  <p className="text-[11px] text-[#6b7280]">
+                  <p className="text-xs text-[#5B6B75]">
                     {swrMode === "ret"
                       ? `Você saca o rendimento real projetado (${formatarPct(
                           rReal * 100
@@ -838,8 +830,8 @@ export function CalculadoraAposentadoriaBase() {
 
               {/* Idade Limite se Consumir */}
               {modo === "cons" && (
-                <div className="mt-3 bg-[#faf9f6] p-3.5 rounded-xl border border-[#e4e0d7]">
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                <div className="mt-3 bg-[#F5F6F4] p-3.5 rounded-[12px] border border-[#DDE1E3]">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Idade limite (fim do recebimento)
                   </label>
                   <div className="relative">
@@ -849,13 +841,13 @@ export function CalculadoraAposentadoriaBase() {
                       max={120}
                       value={idadeLimite}
                       onChange={(e) => setIdadeLimite(parseInt(e.target.value) || 90)}
-                      className="w-full bg-white border border-[#d8d3c5] rounded-xl px-3 py-2 text-sm font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                      className="w-full bg-white border border-[#DDE1E3] rounded-[12px] px-3 py-2 text-sm font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                     />
-                    <span className="absolute right-3 top-2 text-xs text-[#8d97a5]">
+                    <span className="absolute right-3 top-2 text-xs text-[#5B6B75]">
                       anos
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#6b7280] mt-1">
+                  <p className="text-xs text-[#5B6B75] mt-1">
                     O capital sustentará sua renda dos {idadeApos} até os {idadeLimite} anos,
                     zerando no final.
                   </p>
@@ -865,20 +857,20 @@ export function CalculadoraAposentadoriaBase() {
           </section>
 
           {/* PASSO 3: SEU INVESTIMENTO */}
-          <section className="pt-5 border-t border-[#f0ece1]">
-            <div className="flex items-center justify-between pb-3 border-b border-[#f0ece1] mb-4">
+          <section className="pt-5 border-t border-[#F5F6F4]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#F5F6F4] mb-4">
               <div className="flex items-center gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#f0ece1] text-[#1f674f] font-bold text-xs flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[#F5F6F4] text-[#2B6E76] font-semibold text-xs flex items-center justify-center">
                   3
                 </span>
-                <h2 className="text-sm font-bold uppercase tracking-wider text-[#123044]">
+                <h2 className="text-sm font-semibold uppercase tracking-wider text-[#123044]">
                   Seu Investimento
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCustomRate(!isCustomRate)}
-                className="text-[11px] font-semibold text-[#1f674f] hover:underline"
+                className="text-xs font-semibold text-[#2B6E76] hover:underline"
               >
                 {isCustomRate ? "Usar carteira ARVO" : "Usar taxa própria"}
               </button>
@@ -888,7 +880,7 @@ export function CalculadoraAposentadoriaBase() {
               {/* Seleção de Carteira ARVO */}
               {!isCustomRate ? (
                 <div>
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1.5">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1.5">
                     Carteira ARVO recomendada
                   </label>
                   <div className="grid grid-cols-4 gap-1.5">
@@ -900,23 +892,23 @@ export function CalculadoraAposentadoriaBase() {
                           key={c.nome}
                           type="button"
                           onClick={() => setCarteiraIdx(idx)}
-                          className={`p-2 rounded-xl border text-center transition-all ${
+                          className={`p-2 rounded-[12px] border text-center transition-all ${
                             sel
-                              ? "bg-[#1f674f] text-white border-[#1f674f] shadow-xs"
-                              : "bg-white text-[#123044] border-[#e4e0d7] hover:bg-[#faf9f6]"
+                              ? "bg-[#2B6E76] text-white border-[#2B6E76] shadow-xs"
+                              : "bg-white text-[#123044] border-[#DDE1E3] hover:bg-[#F5F6F4]"
                           }`}
                         >
-                          <div className="font-bold text-xs">{c.nome}</div>
+                          <div className="font-semibold text-xs">{c.nome}</div>
                           <div
-                            className={`text-[10px] mt-0.5 font-semibold ${
-                              sel ? "text-white/90" : "text-[#1f674f]"
+                            className={`text-xs mt-0.5 font-semibold ${
+                              sel ? "text-white/90" : "text-[#2B6E76]"
                             }`}
                           >
                             IPCA+{formatarPct(proj, 1).replace("%", "")}
                           </div>
                           <div
-                            className={`text-[9px] mt-0.5 ${
-                              sel ? "text-white/70" : "text-[#8d97a5]"
+                            className={`text-xs mt-0.5 ${
+                              sel ? "text-white/70" : "text-[#5B6B75]"
                             }`}
                           >
                             hist. {formatarPct(c.nominal, 1)}
@@ -927,12 +919,12 @@ export function CalculadoraAposentadoriaBase() {
                   </div>
                 </div>
               ) : (
-                <div className="p-3 bg-[#f6f4ef] rounded-xl border border-[#d8d3c5]">
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                <div className="p-3 bg-[#F5F6F4] rounded-[12px] border border-[#DDE1E3]">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Taxa real personalizada (IPCA +)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-2 text-xs font-bold text-[#1f674f]">
+                    <span className="absolute left-3 top-2 text-xs font-semibold text-[#2B6E76]">
                       IPCA +
                     </span>
                     <input
@@ -942,9 +934,9 @@ export function CalculadoraAposentadoriaBase() {
                       max={15}
                       value={taxaCustom}
                       onChange={(e) => setTaxaCustom(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-white border border-[#d8d3c5] rounded-lg pl-16 pr-8 py-1.5 text-xs font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                      className="w-full bg-white border border-[#DDE1E3] rounded-lg pl-16 pr-8 py-1.5 text-xs font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                     />
-                    <span className="absolute right-3 top-2 text-xs text-[#8d97a5]">
+                    <span className="absolute right-3 top-2 text-xs text-[#5B6B75]">
                       %
                     </span>
                   </div>
@@ -954,10 +946,10 @@ export function CalculadoraAposentadoriaBase() {
               {/* Slider de Deságio */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-[#4a5568]">
+                  <label className="text-xs font-semibold text-[#3F515C]">
                     Deságio de projeção
                   </label>
-                  <span className="text-xs font-bold text-[#1f674f] tabular-nums">
+                  <span className="text-xs font-semibold text-[#2B6E76] num">
                     −{desagio.toLocaleString("pt-BR", { minimumFractionDigits: 1 })} pp
                   </span>
                 </div>
@@ -971,9 +963,9 @@ export function CalculadoraAposentadoriaBase() {
                     setIsCustomRate(false);
                     setDesagio(parseFloat(e.target.value));
                   }}
-                  className="w-full accent-[#1f674f] cursor-pointer"
+                  className="w-full accent-[#2B6E76] cursor-pointer"
                 />
-                <p className="text-[11px] text-[#6b7280] mt-1 leading-snug">
+                <p className="text-xs text-[#5B6B75] mt-1 leading-snug">
                   Reduz o retorno histórico dos últimos 36 meses para projetar com prudência
                   defensiva (ciclos longos de juros).
                 </p>
@@ -982,7 +974,7 @@ export function CalculadoraAposentadoriaBase() {
               {/* Inflação Média e Retorno Efetivo */}
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div>
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Inflação média
                   </label>
                   <div className="relative">
@@ -993,21 +985,21 @@ export function CalculadoraAposentadoriaBase() {
                       max={30}
                       value={inflacao}
                       onChange={(e) => setInflacao(parseFloat(e.target.value) || 0)}
-                      className="w-full bg-[#f6f4ef] border border-[#d8d3c5] rounded-xl px-3 py-2 text-xs font-bold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#1f674f]"
+                      className="w-full bg-[#F5F6F4] border border-[#DDE1E3] rounded-[12px] px-3 py-2 text-xs font-semibold text-[#123044] focus:outline-none focus:ring-2 focus:ring-[#2B6E76]"
                     />
-                    <span className="absolute right-2.5 top-2 text-[11px] text-[#8d97a5]">
+                    <span className="absolute right-2.5 top-2 text-xs text-[#5B6B75]">
                       % a.a.
                     </span>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#4a5568] mb-1">
+                  <label className="block text-xs font-semibold text-[#3F515C] mb-1">
                     Ganho real líquido
                   </label>
-                  <div className="bg-[#e9f1ec] border border-[#cfe2d8] rounded-xl px-3 py-2 text-xs font-bold text-[#1f674f] flex items-center justify-between">
+                  <div className="bg-[#E3EEEF] border border-[#DDE1E3] rounded-[12px] px-3 py-2 text-xs font-semibold text-[#2B6E76] flex items-center justify-between">
                     <span>IPCA +</span>
-                    <span className="tabular-nums">{formatarPct(rReal * 100, 1)}</span>
+                    <span className="num">{formatarPct(rReal * 100, 1)}</span>
                   </div>
                 </div>
               </div>
@@ -1021,7 +1013,7 @@ export function CalculadoraAposentadoriaBase() {
         <div className="lg:col-span-7 space-y-6">
           {/* Mensagem de Erro, se houver */}
           {calculation.erro && (
-            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-center gap-3">
+            <div className="p-4 rounded-[12px] bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-center gap-3">
               <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
               <span>{calculation.erro}</span>
             </div>
@@ -1029,26 +1021,26 @@ export function CalculadoraAposentadoriaBase() {
 
           {calcSuccess && (
             <>
-              {/* HERO CARD PRINCIPAL */}
-              <div className="bg-gradient-to-br from-[#e9f1ec] to-[#d8eade] border border-[#cfe2d8] rounded-2xl p-6 sm:p-7 shadow-xs">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#1f674f] mb-1">
+              {/* HERO CARD PRINCIPAL — variante tint em petróleo claro */}
+              <div className="bg-[var(--arvo-primary-tint)] border border-[var(--arvo-line)] rounded-[16px] p-6 sm:p-7">
+                <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--arvo-primary)] mb-1">
                   {calcSuccess.jaAtingiu
-                    ? "Você já atingiu o Coast FIRE"
+                    ? "Você já atingiu a Aposentadoria Base"
                     : calcSuccess.primaryLump
-                    ? "Valor Necessário Hoje (Aporte Único)"
-                    : "Seu Aporte Mensal Recomendado"}
+                    ? "Valor necessário hoje (aporte único)"
+                    : "Seu aporte mensal recomendado"}
                 </div>
 
-                <div className="text-2xl sm:text-4xl lg:text-[40px] font-extrabold text-[#144937] tracking-tight tabular-nums mt-2 flex items-baseline flex-wrap gap-x-1.5 break-words">
+                <div className="font-display text-3xl sm:text-[44px] font-semibold text-[var(--arvo-ink)] tracking-[-0.02em] num mt-2 flex items-baseline flex-wrap gap-x-1.5 break-words leading-[1.08]">
                   <span>
                     {calcSuccess.jaAtingiu
-                      ? "Meta Garantida"
+                      ? "Meta garantida"
                       : calcSuccess.primaryLump
                       ? formatarMoeda(calcSuccess.lump)
                       : formatarMoeda(calcSuccess.aporte)}
                   </span>
                   {!calcSuccess.jaAtingiu && !calcSuccess.primaryLump && (
-                    <span className="text-sm sm:text-lg lg:text-xl font-bold text-[#1f674f]">
+                    <span className="text-base sm:text-xl font-medium text-[var(--arvo-muted)]">
                       /mês
                     </span>
                   )}
@@ -1071,7 +1063,7 @@ export function CalculadoraAposentadoriaBase() {
                 {/* Chips de Resumo */}
                 <div className="flex flex-wrap gap-2 mt-5">
                   {calcSuccess.atual > 0 && !calcSuccess.jaAtingiu && (
-                    <span className="bg-white/90 border border-[#cfe2d8] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
+                    <span className="bg-white/90 border border-[#DDE1E3] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
                       Você já cobre{" "}
                       <strong>{formatarPct(calcSuccess.coverage * 100, 0)}</strong> da meta
                     </span>
@@ -1079,18 +1071,18 @@ export function CalculadoraAposentadoriaBase() {
                   {!calcSuccess.jaAtingiu && (
                     <>
                       {calcSuccess.primaryLump ? (
-                        <span className="bg-white/90 border border-[#cfe2d8] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
+                        <span className="bg-white/90 border border-[#DDE1E3] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
                           Capital total hoje:{" "}
                           <strong>{formatarMoeda(calcSuccess.lumpFull)}</strong>
                         </span>
                       ) : (
                         <>
-                          <span className="bg-white/90 border border-[#cfe2d8] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
+                          <span className="bg-white/90 border border-[#DDE1E3] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
                             Total a aportar:{" "}
                             <strong>{formatarMoeda(calcSuccess.totalAportado)}</strong>
                           </span>
                           {calcSuccess.lump > 0 && (
-                            <span className="bg-white/90 border border-[#cfe2d8] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
+                            <span className="bg-white/90 border border-[#DDE1E3] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
                               Ou <strong>{formatarMoeda(calcSuccess.lump)}</strong> à vista
                             </span>
                           )}
@@ -1098,7 +1090,7 @@ export function CalculadoraAposentadoriaBase() {
                       )}
                     </>
                   )}
-                  <span className="bg-white/90 border border-[#cfe2d8] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
+                  <span className="bg-white/90 border border-[#DDE1E3] text-xs text-[#123044] px-3 py-1 rounded-full font-medium shadow-2xs">
                     Retorno Real:{" "}
                     <strong>IPCA + {formatarPct(calcSuccess.rReal * 100, 1)}</strong>
                   </span>
@@ -1107,47 +1099,47 @@ export function CalculadoraAposentadoriaBase() {
 
               {/* 3 STAT CARDS */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#e4e0d7] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
+                <div className="bg-white p-3.5 sm:p-4 rounded-[12px] border border-[#DDE1E3] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8d97a5]">
+                    <div className="text-xs sm:text-xs font-semibold uppercase tracking-wider text-[#5B6B75]">
                       Patrimônio na Aposentadoria
                     </div>
-                    <div className="text-base sm:text-[17px] xl:text-lg font-extrabold text-[#123044] mt-1.5 tabular-nums tracking-tight break-words">
+                    <div className="text-base sm:text-[17px] xl:text-lg font-semibold text-[#123044] mt-1.5 num tracking-tight break-words">
                       {formatarMoeda(calcSuccess.nest)}
                     </div>
                   </div>
-                  <div className="text-[11px] text-[#6b7280] mt-2 leading-snug break-words">
+                  <div className="text-xs text-[#5B6B75] mt-2 leading-snug break-words">
                     Em valores de hoje · {formatarMoeda(calcSuccess.nestNominal)} nominais aos{" "}
                     {idadeApos} anos
                   </div>
                 </div>
 
-                <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#e4e0d7] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
+                <div className="bg-white p-3.5 sm:p-4 rounded-[12px] border border-[#DDE1E3] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8d97a5]">
+                    <div className="text-xs sm:text-xs font-semibold uppercase tracking-wider text-[#5B6B75]">
                       Retorno Real Projetado
                     </div>
-                    <div className="text-base sm:text-[17px] xl:text-lg font-extrabold text-[#1f674f] mt-1.5 tabular-nums tracking-tight break-words">
+                    <div className="text-base sm:text-[17px] xl:text-lg font-semibold text-[#2B6E76] mt-1.5 num tracking-tight break-words">
                       IPCA + {formatarPct(calcSuccess.rReal * 100, 1)}
                     </div>
                   </div>
-                  <div className="text-[11px] text-[#6b7280] mt-2 leading-snug break-words">
+                  <div className="text-xs text-[#5B6B75] mt-2 leading-snug break-words">
                     = {formatarPct(calcSuccess.nominalEf * 100, 1)} nominal ao ano com IPCA de{" "}
                     {formatarPct(inflacao, 1)}
                   </div>
                 </div>
 
-                <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-[#e4e0d7] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
+                <div className="bg-white p-3.5 sm:p-4 rounded-[12px] border border-[#DDE1E3] shadow-xs min-w-0 flex flex-col justify-between overflow-hidden">
                   <div>
-                    <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#8d97a5]">
+                    <div className="text-xs sm:text-xs font-semibold uppercase tracking-wider text-[#5B6B75]">
                       {modo === "perp" ? "Renda Perpétua" : `Renda até os ${idadeLimite} anos`}
                     </div>
-                    <div className="text-base sm:text-[17px] xl:text-lg font-extrabold text-[#123044] mt-1.5 tabular-nums tracking-tight flex items-baseline flex-wrap gap-x-1">
+                    <div className="text-base sm:text-[17px] xl:text-lg font-semibold text-[#123044] mt-1.5 num tracking-tight flex items-baseline flex-wrap gap-x-1">
                       <span>{formatarMoeda(calcSuccess.renda)}</span>
-                      <span className="text-xs font-semibold text-[#8d97a5]">/mês</span>
+                      <span className="text-xs font-semibold text-[#5B6B75]">/mês</span>
                     </div>
                   </div>
-                  <div className="text-[11px] text-[#6b7280] mt-2 leading-snug break-words">
+                  <div className="text-xs text-[#5B6B75] mt-2 leading-snug break-words">
                     {modo === "perp"
                       ? `Taxa de retirada de ${formatarPct(calcSuccess.swrW * 100, 1)} a.a.`
                       : "Consome o principal até zerar"}
@@ -1157,7 +1149,7 @@ export function CalculadoraAposentadoriaBase() {
 
               {/* Alerta de Retorno Otimista */}
               {calcSuccess.rReal > 0.06 && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
+                <div className="p-4 rounded-[12px] bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div className="leading-relaxed">
                     <strong>Retorno real elevado (IPCA + {formatarPct(calcSuccess.rReal * 100, 1)}).</strong>{" "}
@@ -1169,13 +1161,13 @@ export function CalculadoraAposentadoriaBase() {
               )}
 
               {/* GRÁFICO INTERATIVO DE EVOLUÇÃO */}
-              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#e4e0d7] shadow-xs">
+              <div className="bg-white p-5 sm:p-6 rounded-[16px] border border-[#DDE1E3] shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div>
-                    <h3 className="text-base font-bold text-[#123044]">
+                    <h3 className="text-base font-semibold text-[#123044]">
                       O tempo trabalhando a seu favor
                     </h3>
-                    <p className="text-xs text-[#6b7280] mt-0.5">
+                    <p className="text-xs text-[#5B6B75] mt-0.5">
                       {modo === "perp"
                         ? "Fase de acumulação e fase de usufruto mantendo o capital."
                         : `Fase de acumulação e usufruto até os ${idadeLimite} anos.`}{" "}
@@ -1186,14 +1178,14 @@ export function CalculadoraAposentadoriaBase() {
                   </div>
 
                   {/* Toggle Real / Nominal */}
-                  <div className="inline-flex bg-[#f6f4ef] p-1 rounded-full border border-[#e4e0d7] self-start">
+                  <div className="inline-flex bg-[#F5F6F4] p-1 rounded-full border border-[#DDE1E3] self-start">
                     <button
                       type="button"
                       onClick={() => setViewMode("real")}
-                      className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                         viewMode === "real"
-                          ? "bg-white text-[#1f674f] shadow-xs"
-                          : "text-[#6b7280] hover:text-[#123044]"
+                          ? "bg-white text-[#2B6E76] shadow-xs"
+                          : "text-[#5B6B75] hover:text-[#123044]"
                       }`}
                     >
                       Real
@@ -1201,10 +1193,10 @@ export function CalculadoraAposentadoriaBase() {
                     <button
                       type="button"
                       onClick={() => setViewMode("nom")}
-                      className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-all ${
                         viewMode === "nom"
-                          ? "bg-white text-[#1f674f] shadow-xs"
-                          : "text-[#6b7280] hover:text-[#123044]"
+                          ? "bg-white text-[#2B6E76] shadow-xs"
+                          : "text-[#5B6B75] hover:text-[#123044]"
                       }`}
                     >
                       Nominal
@@ -1213,13 +1205,13 @@ export function CalculadoraAposentadoriaBase() {
                 </div>
 
                 {/* Legenda do Gráfico */}
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#6b7280] mb-3">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-[#5B6B75] mb-3">
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3.5 h-1 bg-[#1f674f] rounded-full" />
+                    <span className="w-3.5 h-1 bg-[#2B6E76] rounded-full" />
                     <span>Saldo acumulando</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <span className="w-3.5 h-1 bg-[#5687af] rounded-full" />
+                    <span className="w-3.5 h-1 bg-[#123044] rounded-full" />
                     <span>Fase de recebimento</span>
                   </div>
                   <div className="flex items-center gap-1.5">
@@ -1242,8 +1234,8 @@ export function CalculadoraAposentadoriaBase() {
                     >
                       <defs>
                         <linearGradient id="arvoAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#1f674f" stopOpacity="0.2" />
-                          <stop offset="100%" stopColor="#1f674f" stopOpacity="0.01" />
+                          <stop offset="0%" stopColor="#2B6E76" stopOpacity="0.2" />
+                          <stop offset="100%" stopColor="#2B6E76" stopOpacity="0.01" />
                         </linearGradient>
                       </defs>
 
@@ -1264,8 +1256,8 @@ export function CalculadoraAposentadoriaBase() {
                               x={chartSVGData.pad.l - 8}
                               y={y + 4}
                               textAnchor="end"
-                              fontSize={11}
-                              fill="#8d97a5"
+                              fontSize={12}
+                              fill="#5B6B75"
                               fontFamily="inherit"
                             >
                               {formatarMoedaCurta(tick)}
@@ -1281,8 +1273,8 @@ export function CalculadoraAposentadoriaBase() {
                           x={chartSVGData.X(xVal)}
                           y={300 - chartSVGData.pad.b + 18}
                           textAnchor="middle"
-                          fontSize={11}
-                          fill="#8d97a5"
+                          fontSize={12}
+                          fill="#5B6B75"
                           fontFamily="inherit"
                         >
                           {Math.round(xVal)}
@@ -1294,10 +1286,10 @@ export function CalculadoraAposentadoriaBase() {
                         x={(chartSVGData.pad.l + 760 - chartSVGData.pad.r) / 2}
                         y={298}
                         textAnchor="middle"
-                        fontSize={10}
+                        fontSize={12}
                         fontWeight="600"
                         letterSpacing={1}
-                        fill="#8d97a5"
+                        fill="#5B6B75"
                         fontFamily="inherit"
                       >
                         IDADE (ANOS)
@@ -1317,7 +1309,7 @@ export function CalculadoraAposentadoriaBase() {
                         x={chartSVGData.apX}
                         y={chartSVGData.pad.t - 5}
                         textAnchor="middle"
-                        fontSize={10.5}
+                        fontSize={12}
                         fontWeight="600"
                         fill="#64748b"
                         fontFamily="inherit"
@@ -1335,7 +1327,7 @@ export function CalculadoraAposentadoriaBase() {
                         <path
                           d={chartSVGData.accD}
                           fill="none"
-                          stroke="#1f674f"
+                          stroke="#2B6E76"
                           strokeWidth={2.5}
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -1347,7 +1339,7 @@ export function CalculadoraAposentadoriaBase() {
                         <path
                           d={chartSVGData.decD}
                           fill="none"
-                          stroke="#5687af"
+                          stroke="#123044"
                           strokeWidth={2.5}
                           strokeLinecap="round"
                           strokeLinejoin="round"
@@ -1360,7 +1352,7 @@ export function CalculadoraAposentadoriaBase() {
                           cx={chartSVGData.X(chartSVGData.peakPt.age)}
                           cy={chartSVGData.Yn(chartSVGData.peakPt.saldo)}
                           r={4.5}
-                          fill="#5687af"
+                          fill="#123044"
                           stroke="#ffffff"
                           strokeWidth={2}
                         />
@@ -1368,21 +1360,19 @@ export function CalculadoraAposentadoriaBase() {
                     </svg>
                   )}
 
-                  {/* Tooltip Flutuante */}
+                  {/* Tooltip Flutuante claro no padrão ARVO */}
                   {hoverData && (
                     <div
-                      className="absolute pointer-events-none bg-[#123044] text-white text-xs px-3.5 py-2.5 rounded-xl shadow-2xl border border-white/25 transform -translate-x-1/2 -translate-y-full mb-2 z-20 whitespace-nowrap"
+                      className="absolute pointer-events-none bg-[var(--arvo-surface)] text-[var(--arvo-ink)] text-xs px-3.5 py-2.5 rounded-[12px] shadow-[var(--arvo-shadow)] border border-[var(--arvo-line)] transform -translate-x-1/2 -translate-y-full mb-2 z-20 whitespace-nowrap"
                       style={{
                         left: `${hoverData.x}px`,
                         top: `${hoverData.y}px`,
-                        backgroundColor: "#123044",
-                        color: "#ffffff"
                       }}
                     >
-                      <div className="font-semibold text-white text-[11px]" style={{ color: "#ffffff" }}>
+                      <div className="font-medium text-[var(--arvo-muted)] text-xs">
                         {hoverData.age} anos · {hoverData.fase}
                       </div>
-                      <div className="font-black text-sm tabular-nums mt-0.5" style={{ color: "#34d399" }}>
+                      <div className="font-semibold text-sm num mt-0.5 text-[var(--arvo-ink)]">
                         {formatarMoeda(hoverData.saldo)}
                       </div>
                     </div>
@@ -1391,11 +1381,11 @@ export function CalculadoraAposentadoriaBase() {
               </div>
 
               {/* TABELA DE SENSIBILIDADE ENTRE AS CARTEIRAS ARVO */}
-              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#e4e0d7] shadow-xs">
-                <h3 className="text-base font-bold text-[#123044]">
+              <div className="bg-white p-5 sm:p-6 rounded-[16px] border border-[#DDE1E3] shadow-xs">
+                <h3 className="text-base font-semibold text-[#123044]">
                   Sensibilidade por Carteira ARVO
                 </h3>
-                <p className="text-xs text-[#6b7280] mt-1 mb-4 leading-relaxed">
+                <p className="text-xs text-[#5B6B75] mt-1 mb-4 leading-relaxed">
                   O valor necessário varia de acordo com o perfil de risco e alocação de cada
                   carteira. Veja o impacto com o deságio de prudência aplicado.
                 </p>
@@ -1403,16 +1393,16 @@ export function CalculadoraAposentadoriaBase() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-[#e4e0d7] text-[#8d97a5] uppercase text-[10px] tracking-wider">
-                        <th className="pb-2.5 font-bold">Carteira</th>
-                        <th className="pb-2.5 font-bold text-right">Retorno Real</th>
-                        <th className="pb-2.5 font-bold text-right">
+                      <tr className="border-b border-[#DDE1E3] text-[#5B6B75] uppercase text-xs tracking-wider">
+                        <th className="pb-2.5 font-semibold">Carteira</th>
+                        <th className="pb-2.5 font-semibold text-right">Retorno Real</th>
+                        <th className="pb-2.5 font-semibold text-right">
                           {calcSuccess?.primaryLump ? "Valor Hoje" : "Aporte Mensal"}
                         </th>
-                        <th className="pb-2.5 font-bold w-1/3"></th>
+                        <th className="pb-2.5 font-semibold w-1/3"></th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#f0ece1]">
+                    <tbody className="divide-y divide-[#F5F6F4]">
                       {sensibilidade.map((item, idx) => {
                         const isCurrent = !isCustomRate && idx === carteiraIdx;
                         return (
@@ -1424,8 +1414,8 @@ export function CalculadoraAposentadoriaBase() {
                             }}
                             className={`cursor-pointer transition-colors ${
                               isCurrent
-                                ? "bg-[#e9f1ec]/60 font-bold"
-                                : "hover:bg-[#faf9f6]"
+                                ? "bg-[#E3EEEF]/60 font-semibold"
+                                : "hover:bg-[#F5F6F4]"
                             }`}
                           >
                             <td className="py-3 pr-2">
@@ -1436,22 +1426,22 @@ export function CalculadoraAposentadoriaBase() {
                                 />
                                 <span className="text-[#123044]">{item.carteira.nome}</span>
                                 {isCurrent && (
-                                  <span className="text-[10px] text-[#1f674f] bg-[#e9f1ec] px-1.5 py-0.5 rounded font-bold">
+                                  <span className="text-xs text-[#2B6E76] bg-[#E3EEEF] px-1.5 py-0.5 rounded font-semibold">
                                     Selecionada
                                   </span>
                                 )}
                               </div>
                             </td>
-                            <td className="py-3 text-right text-[#4a5568] tabular-nums font-semibold">
+                            <td className="py-3 text-right text-[#3F515C] num font-semibold">
                               IPCA + {formatarPct(item.rr * 100, 1)}
                             </td>
-                            <td className="py-3 text-right text-[#123044] tabular-nums font-bold">
+                            <td className="py-3 text-right text-[#123044] num font-semibold">
                               {isFinite(item.val) && item.rr > 0
                                 ? formatarMoeda(item.val)
                                 : "—"}
                             </td>
                             <td className="py-3 pl-4">
-                              <div className="w-full bg-[#f0ece1] h-2 rounded-full overflow-hidden">
+                              <div className="w-full bg-[#F5F6F4] h-2 rounded-full overflow-hidden">
                                 <div
                                   className="h-full rounded-full transition-all duration-300"
                                   style={{
@@ -1470,12 +1460,12 @@ export function CalculadoraAposentadoriaBase() {
               </div>
 
               {/* ACCORDION DE PREMISSAS E LIMITES */}
-              <details className="group bg-white border border-[#e4e0d7] rounded-2xl overflow-hidden transition-all">
-                <summary className="p-4 sm:p-5 flex items-center justify-between cursor-pointer font-bold text-sm text-[#123044] select-none hover:bg-[#faf9f6]">
+              <details className="group bg-white border border-[#DDE1E3] rounded-[16px] overflow-hidden transition-all">
+                <summary className="p-4 sm:p-5 flex items-center justify-between cursor-pointer font-semibold text-sm text-[#123044] select-none hover:bg-[#F5F6F4]">
                   <span>Premissas e limites desta simulação</span>
-                  <ChevronDown className="w-4 h-4 text-[#8d97a5] transition-transform duration-200 group-open:rotate-180" />
+                  <ChevronDown className="w-4 h-4 text-[#5B6B75] transition-transform duration-200 group-open:rotate-180" />
                 </summary>
-                <div className="p-4 sm:p-5 pt-0 border-t border-[#f0ece1] text-xs text-[#4a5568] space-y-3 leading-relaxed">
+                <div className="p-4 sm:p-5 pt-0 border-t border-[#F5F6F4] text-xs text-[#3F515C] space-y-3 leading-relaxed">
                   <p>
                     <strong>Cálculos em termos reais:</strong> Todo o planejamento é formulado em
                     poder de compra de hoje. Na prática, os aportes mensais devem ser reajustados
@@ -1501,8 +1491,8 @@ export function CalculadoraAposentadoriaBase() {
           )}
 
           {/* Rodapé e Disclaimer */}
-          <footer className="text-[11px] text-[#8d97a5] leading-relaxed pt-3 border-t border-[#e4e0d7]">
-            Ferramenta educacional da ARVO, Orientação Financeira Fee-Only e Independente. Não
+          <footer className="text-xs text-[var(--arvo-muted)] leading-relaxed pt-4 border-t border-[var(--arvo-line)]">
+            Ferramenta educacional da ARVO, orientação financeira fee-only e independente. Não
             constitui oferta de valores mobiliários nem recomendação individualizada de investimento.
             Todos os cálculos são expressos em termos reais (poder de compra atual).
           </footer>
