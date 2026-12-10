@@ -11,6 +11,23 @@ import { Compass, Sparkles, AlertTriangle, CheckCircle, Info, ArrowRight } from 
 import Link from "next/link"
 
 const MIN_WEIGHT_THRESHOLD = 3
+const PT_SHORT_MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+type TimeHorizon = 12 | 24 | 36 | "max"
+
+function formatYearMonthLabel(year: number, month1Based: number): string {
+    let y = year
+    let m = month1Based
+    while (m <= 0) {
+        m += 12
+        y -= 1
+    }
+    while (m > 12) {
+        m -= 12
+        y += 1
+    }
+    return `${PT_SHORT_MONTHS[m - 1]} de ${String(y).slice(-2)}`
+}
 
 const ASSET_CATALOG: Record<string, { gestora: string; classe: string }> = {
     // 1. Renda Fixa / Caixa & Pós-Fixado (Zaga)
@@ -169,7 +186,9 @@ export default function BussolaPage() {
     const [riskPosition, setRiskPosition] = useState(50) // 0 to 100 (50 is Ritmo, exact center)
     const [clientProfile, setClientProfile] = useState<string>("RITMO")
     const [hasDiagnosedProfile, setHasDiagnosedProfile] = useState<boolean>(false)
-    const [timeHorizon, setTimeHorizon] = useState<12 | 24 | 36>(36)
+    const maxHistoryMonths = HISTORICAL_DATA.months?.length || HISTORICAL_DATA.cdi?.length || 47
+    const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>("max")
+    const effectiveMonths = timeHorizon === "max" ? maxHistoryMonths : Math.min(timeHorizon, maxHistoryMonths)
 
     useEffect(() => {
         async function fetchProfile() {
@@ -548,24 +567,37 @@ export default function BussolaPage() {
         let portfolioValue = 10000
         let cdiValue = 10000
 
-        const historyLength = HISTORICAL_DATA.cdi ? HISTORICAL_DATA.cdi.length : 36;
-        const months = Math.min(timeHorizon, historyLength);
+        const historyLength = HISTORICAL_DATA.months?.length || (HISTORICAL_DATA.cdi ? HISTORICAL_DATA.cdi.length : 47);
+        const months = timeHorizon === "max" ? historyLength : Math.min(timeHorizon, historyLength);
+        const startIdx = historyLength - months;
 
         const today = new Date()
-        
-        // Push the baseline month (0)
-        const startDate = new Date(today.getFullYear(), today.getMonth() - months, 1)
+
+        // Push the baseline month (0) using real HISTORICAL_DATA.months dates
+        let baselineLabel = new Date(today.getFullYear(), today.getMonth() - months, 1)
+            .toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' })
+            .replace('.', '')
+        if (HISTORICAL_DATA.months && HISTORICAL_DATA.months[startIdx]) {
+            const [yStr, mStr] = HISTORICAL_DATA.months[startIdx].split("-")
+            baselineLabel = formatYearMonthLabel(parseInt(yStr, 10), parseInt(mStr, 10) - 1)
+        }
         data.push({ 
-            month: startDate.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('.', ''), 
+            month: baselineLabel, 
             portfolio: portfolioValue, 
             cdi: cdiValue 
         })
 
         const monthlyReturns: number[] = []
 
-        for (let i = historyLength - months; i < historyLength; i++) {
-            const date = new Date(today.getFullYear(), today.getMonth() - (historyLength - 1 - i), 1)
-            const monthStr = date.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('.', '')
+        for (let i = startIdx; i < historyLength; i++) {
+            let monthStr: string
+            if (HISTORICAL_DATA.months && HISTORICAL_DATA.months[i]) {
+                const [yStr, mStr] = HISTORICAL_DATA.months[i].split("-")
+                monthStr = formatYearMonthLabel(parseInt(yStr, 10), parseInt(mStr, 10))
+            } else {
+                const date = new Date(today.getFullYear(), today.getMonth() - (historyLength - 1 - i), 1)
+                monthStr = date.toLocaleDateString('pt-BR', { month: 'short', year: '2-digit' }).replace('.', '')
+            }
 
             let actualMonthReturn = 0;
             let totalWeightWithData = 0;
@@ -819,22 +851,27 @@ export default function BussolaPage() {
                     <section className="bg-[#fffdf8]/90 border border-[#e4e0d7] rounded-[24px] p-6 shadow-[0_20px_50px_rgba(23,33,43,0.05)] overflow-hidden flex flex-col">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
                             <div>
-                                <h2 className="text-lg font-bold text-[#123044]">Histórico Real de Desempenho ({timeHorizon} meses)</h2>
+                                <h2 className="text-lg font-bold text-[#123044]">Histórico Real de Desempenho ({effectiveMonths} meses)</h2>
                                 <p className="text-xs text-[#667085] mt-0.5">Evolução real de <strong>R$ 10.000</strong> com base no histórico dos fundos que compõem a carteira atual versus CDI.</p>
                             </div>
                             <div className="inline-flex items-center gap-1 bg-[#f0ece1] p-1 rounded-xl border border-[#e4e0d7] self-start sm:self-auto shrink-0">
-                                {([12, 24, 36] as const).map((m) => (
+                                {([
+                                    { value: 12 as const, label: "12m" },
+                                    { value: 24 as const, label: "24m" },
+                                    { value: 36 as const, label: "36m" },
+                                    { value: "max" as const, label: `Máx (${maxHistoryMonths}m)` },
+                                ]).map((opt) => (
                                     <button
-                                        key={m}
+                                        key={String(opt.value)}
                                         type="button"
-                                        onClick={() => setTimeHorizon(m)}
-                                        className={`px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer ${
-                                            timeHorizon === m
+                                        onClick={() => setTimeHorizon(opt.value)}
+                                        className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                                            timeHorizon === opt.value
                                                 ? "bg-white text-[#123044] shadow-xs"
                                                 : "text-[#667085] hover:text-[#123044]"
                                         }`}
                                     >
-                                        {m} meses
+                                        {opt.label}
                                     </button>
                                 ))}
                             </div>
@@ -861,7 +898,7 @@ export default function BussolaPage() {
                             <ResponsiveContainer width="100%" height={260}>
                                 <LineChart data={chartData} margin={{ top: 5, right: 10, bottom: 5, left: 10 }}>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e4e0d7" />
-                                    <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#8d97a5' }} tickLine={false} axisLine={false} minTickGap={timeHorizon === 12 ? 15 : 30} />
+                                    <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#8d97a5' }} tickLine={false} axisLine={false} minTickGap={effectiveMonths <= 12 ? 15 : 30} />
                                     <YAxis tickFormatter={(val) => `R$ ${(val/1000).toFixed(1)}k`} tick={{ fontSize: 10, fill: '#8d97a5' }} tickLine={false} axisLine={false} domain={['dataMin - 500', 'auto']} />
                                     <Tooltip 
                                         formatter={(value) => [`R$ ${Number(value).toLocaleString('pt-BR')}`, '']}
@@ -892,7 +929,7 @@ export default function BussolaPage() {
                     <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
                         <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Retorno Anual (a.a.)</div>
                         <div className="text-2xl font-extrabold text-[#123044] mt-1">{formatDecimalPct(realAnual)}</div>
-                        <div className="text-[11px] text-[#667085] mt-0.5">histórico {timeHorizon} meses</div>
+                        <div className="text-[11px] text-[#667085] mt-0.5">histórico {effectiveMonths} meses</div>
                     </div>
                     <div className="border border-[#e4e0d7] rounded-2xl p-4 bg-white shadow-sm">
                         <div className="text-[10px] font-bold text-[#667085] uppercase tracking-wider">Volatilidade (Risco)</div>
