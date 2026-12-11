@@ -119,8 +119,7 @@ export function DashboardSidebar() {
                 <nav className="flex-1 overflow-y-auto p-4 flex flex-col gap-0.5">
                     <span className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em] px-3 py-2 mt-1">Principal</span>
                     <NavLink href="/dashboard/jornada" icon={<Map className="w-4 h-4" />} label="Jornada" onClick={closeMobileMenu} />
-                    <NavLink href="/dashboard/aposentadoria-base" icon={<Target className="w-4 h-4" />} label="Aposentadoria Base" onClick={closeMobileMenu} />
-                    <NavLink href="/dashboard/planejamento" icon={<TrendingUp className="w-4 h-4" />} label="Plano Patrimonial" onClick={closeMobileMenu} />
+                    <NavLink href="/dashboard/aposentadoria" icon={<TrendingUp className="w-4 h-4" />} label="Aposentadoria" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/bussola" icon={<Compass className="w-4 h-4" />} label="Bússola" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/carteira" icon={<Wallet className="w-4 h-4" />} label="Minha Carteira" exact onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/analise-carteiras" icon={<BarChart3 className="w-4 h-4" />} label="Análise de Carteiras" onClick={closeMobileMenu} />

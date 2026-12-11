@@ -36,9 +36,9 @@ export function MobileBottomNav({ onOpenMenu }: MobileBottomNavProps) {
             icon: Calculator,
             isActive:
                 pathname.startsWith("/dashboard/calculadoras") ||
+                pathname.startsWith("/dashboard/aposentadoria") ||
                 pathname.startsWith("/dashboard/planejamento") ||
-                pathname.startsWith("/dashboard/inflacao") ||
-                pathname.startsWith("/dashboard/aposentadoria-base"),
+                pathname.startsWith("/dashboard/inflacao"),
         },
     ];
 
