@@ -16,12 +16,14 @@ import {
   Clock, 
   RefreshCw,
   Filter,
-  Flame
+  Flame,
+  FileCheck2
 } from "lucide-react"
 import { PageHeader } from "@/components/ui/arvo-primitives"
+import { AdminPlanosTab } from "@/components/admin/AdminPlanosTab"
 
 export default function AdminDashboard() {
-  const [activeTab, setActiveTab] = useState<'clients' | 'leads'>('leads')
+  const [activeTab, setActiveTab] = useState<'clients' | 'leads' | 'planos'>('leads')
   
   // Clients state
   const [users, setUsers] = useState<any[]>([])
@@ -198,6 +200,18 @@ export default function AdminDashboard() {
                   <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--arvo-paper)] text-[var(--arvo-ink-2)] num">
                     {totalUsers}
                   </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('planos')}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-[12px] text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'planos'
+                      ? 'bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[0_1px_2px_rgba(18,48,68,0.08)]'
+                      : 'text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)]'
+                  }`}
+                >
+                  <FileCheck2 size={15} className={activeTab === 'planos' ? 'text-[var(--arvo-primary)]' : 'text-[var(--arvo-muted)]'} />
+                  <span>Planos Financeiros</span>
                 </button>
               </div>
             }
@@ -652,6 +666,19 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* ========================================================================= */}
+        {/* ABA 3: PLANOS FINANCEIROS COMPLETOS (REVISÃO E PUBLICAÇÃO §8.2)          */}
+        {/* ========================================================================= */}
+        {activeTab === 'planos' && (
+          <AdminPlanosTab
+            clients={users.map((u: any) => ({
+              id: u.id,
+              name: u.name,
+              email: u.email,
+            }))}
+          />
         )}
 
       </div>

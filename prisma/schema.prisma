@@ -30,11 +30,12 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   
-  accounts      Account[]
-  sessions      Session[]
-  profile       Profile?
-  assets        Asset[]
-  financialPlan FinancialPlan?
+  accounts          Account[]
+  sessions          Session[]
+  profile           Profile?
+  assets            Asset[]
+  financialPlan     FinancialPlan?
+  planosFinanceiros PlanoFinanceiro[]
 }
 
 model Account {
@@ -118,4 +119,25 @@ model UsedToken {
   id        String   @id @default(cuid())
   token     String   @unique
   createdAt DateTime @default(now())
+}
+
+model PlanoFinanceiro {
+  id               String    @id @default(cuid())
+  userId           String
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versao           Int
+  dataBase         DateTime  @default(now())
+  status           String    @default("rascunho") // rascunho | em_revisao | publicado
+  payload          Json
+  pdfPath          String?
+  revisadoPor      String?
+  publicadoEm      DateTime?
+  downloadCount    Int       @default(0)
+  lastDownloadedAt DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([userId, versao])
+  @@index([userId, status])
+  @@map("planos_financeiros")
 }

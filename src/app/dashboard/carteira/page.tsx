@@ -411,9 +411,9 @@ export default function MinhaCarteiraPage() {
         return (Math.round(n * 100) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       }
 
-      function makePortfolio(name: any, holdings: any, totalValue: any = null){
+      function makePortfolio(name: any, holdings: any, totalValue: any = null, instituicao: string = ''){
         const tv = (totalValue !== null && totalValue !== undefined && !isNaN(totalValue) && totalValue > 0) ? totalValue : DEFAULT_PORTFOLIO_VALUE;
-        const p: any = { id: nextId++, name, color: PALETTE[nextColorIdx % PALETTE.length], holdings: holdings || [], totalValue: tv, tag: '', pairWithId: null as any, monthlyHistory: [], portfolioReturn12m: null };
+        const p: any = { id: nextId++, name, instituicao: instituicao || '', color: PALETTE[nextColorIdx % PALETTE.length], holdings: holdings || [], totalValue: tv, tag: '', pairWithId: null as any, monthlyHistory: [], portfolioReturn12m: null };
         nextColorIdx++;
         return p;
       }
@@ -1329,7 +1329,7 @@ export default function MinhaCarteiraPage() {
         const dupBtn = document.createElement('button');
         dupBtn.className = 'iconbtn'; dupBtn.title = 'Duplicar'; dupBtn.textContent = '⧉';
         dupBtn.onclick = () => {
-          const copy = makePortfolio(p.name + ' (cópia)', p.holdings.map((h:any) => ({...h})), p.totalValue);
+          const copy = makePortfolio(p.name + ' (cópia)', p.holdings.map((h:any) => ({...h})), p.totalValue, p.instituicao || '');
           portfolios.push(copy); renderAll();
         };
         const delBtn = document.createElement('button');
@@ -1364,6 +1364,55 @@ export default function MinhaCarteiraPage() {
         totalInputWrap.appendChild(totalPrefix); totalInputWrap.appendChild(totalInput);
         totalRow.appendChild(totalLabel); totalRow.appendChild(totalInputWrap);
         card.appendChild(totalRow);
+
+        const instRow = document.createElement('div');
+        instRow.className = 'pt-total-row';
+        instRow.style.marginTop = '6px';
+        const instLabel = document.createElement('span');
+        instLabel.className = 'pt-total-label';
+        instLabel.textContent = 'Instituição';
+        const instSelect = document.createElement('select');
+        instSelect.className = 'pt-total-input';
+        instSelect.style.textAlign = 'right';
+        instSelect.style.background = 'transparent';
+        instSelect.style.cursor = 'pointer';
+        instSelect.style.maxWidth = '175px';
+        instSelect.title = 'Banco ou corretora onde esta carteira está custodiada (usado no Planejamento Completo)';
+        const instOptions = [
+          '',
+          'XP Investimentos',
+          'BTG Pactual',
+          'Itaú',
+          'Bradesco',
+          'Santander',
+          'Nubank / NuInvest',
+          'Banco Inter',
+          'Safra',
+          'Genial',
+          'Ágora',
+          'Warren',
+          'Avenue',
+          'Banco do Brasil',
+          'Caixa',
+          'Outro'
+        ];
+        if (p.instituicao && !instOptions.includes(p.instituicao)) {
+          instOptions.splice(1, 0, p.instituicao);
+        }
+        instOptions.forEach((optVal) => {
+          const opt = document.createElement('option');
+          opt.value = optVal;
+          opt.textContent = optVal || 'Selecionar banco/corretora';
+          instSelect.appendChild(opt);
+        });
+        instSelect.value = p.instituicao || '';
+        instSelect.onchange = (e: any) => {
+          p.instituicao = e.target.value;
+          saveState();
+        };
+        instRow.appendChild(instLabel);
+        instRow.appendChild(instSelect);
+        card.appendChild(instRow);
 
         const allocWrap = document.createElement('div');
         const allocLabel = document.createElement('div');
@@ -2101,13 +2150,18 @@ export default function MinhaCarteiraPage() {
         const amtInput = document.getElementById('manualAssetAmount') as HTMLInputElement;
         const wInput = document.getElementById('manualAssetWeight') as HTMLInputElement;
         const warnEl = document.getElementById('manualAssetNameWarn');
+        const classWarnEl = document.getElementById('manualAssetClassWarn');
 
         if (warnEl) warnEl.style.display = 'none';
+        if (classWarnEl) classWarnEl.style.display = 'none';
         if (nameInput) {
           nameInput.value = '';
           nameInput.style.borderColor = '#cbd5e1';
         }
-        if (idxSelect) idxSelect.value = 'Pós-fixado (CDI)';
+        if (idxSelect) {
+          idxSelect.value = '';
+          idxSelect.style.borderColor = '#cbd5e1';
+        }
         if (taxaInput) {
           taxaInput.value = '';
           taxaInput.placeholder = getTaxaPlaceholder('Pós-fixado (CDI)');
@@ -2139,6 +2193,10 @@ export default function MinhaCarteiraPage() {
         const hintEl = document.getElementById('manualAssetYieldHint');
         if (!idxSelect || !hintEl) return;
         const idx = idxSelect.value;
+        if (!idx) {
+          hintEl.textContent = 'Selecione a classe do ativo para estimar a rentabilidade.';
+          return;
+        }
         const taxa = taxaInput ? taxaInput.value : '';
         const monthlyYield = calculateYieldFromIndexadorAndTaxa(idx, taxa);
         const annualYield = (Math.pow(1 + monthlyYield / 100, 12) - 1) * 100;
@@ -2156,6 +2214,7 @@ export default function MinhaCarteiraPage() {
         const wInput = document.getElementById('manualAssetWeight') as HTMLInputElement;
         const nameInput = document.getElementById('manualAssetName') as HTMLInputElement;
         const warnEl = document.getElementById('manualAssetNameWarn');
+        const classWarnEl = document.getElementById('manualAssetClassWarn');
 
         if (closeBtn) closeBtn.onclick = closeManualAssetModal;
         if (cancelBtn) cancelBtn.onclick = closeManualAssetModal;
@@ -2167,7 +2226,9 @@ export default function MinhaCarteiraPage() {
 
         if (idxSelect) {
           idxSelect.onchange = () => {
-            if (taxaInput) taxaInput.placeholder = getTaxaPlaceholder(idxSelect.value);
+            if (classWarnEl) classWarnEl.style.display = 'none';
+            idxSelect.style.borderColor = '#cbd5e1';
+            if (taxaInput) taxaInput.placeholder = getTaxaPlaceholder(idxSelect.value || 'Pós-fixado (CDI)');
             updateManualYieldHint();
           };
         }
@@ -2214,7 +2275,15 @@ export default function MinhaCarteiraPage() {
               return;
             }
 
-            const idx = idxSelect ? idxSelect.value : 'Pós-fixado (CDI)';
+            const idx = idxSelect ? idxSelect.value.trim() : '';
+            if (!idx) {
+              if (classWarnEl) classWarnEl.style.display = 'block';
+              if (idxSelect) {
+                idxSelect.style.borderColor = '#ef4444';
+                idxSelect.focus();
+              }
+              return;
+            }
             const taxa = taxaInput ? taxaInput.value : '';
             const yieldPct = calculateYieldFromIndexadorAndTaxa(idx, taxa);
 
@@ -3483,9 +3552,10 @@ export default function MinhaCarteiraPage() {
 
               <div>
                 <label style="display:block; font-size:12.5px; font-weight:600; color:#334155; margin-bottom:6px;">
-                  Classe / Indexador
+                  Classe / Indexador *
                 </label>
-                <select id="manualAssetIndexador" style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; background:#fff; box-sizing:border-box;">
+                <select id="manualAssetIndexador" required style="width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; font-size:13.5px; background:#fff; box-sizing:border-box;">
+                  <option value="">Selecione a classe do ativo...</option>
                   <option value="Pós-fixado (CDI)">Pós-fixado (CDI) — ex: CDB, LCI, LCA a % do CDI</option>
                   <option value="IPCA+">IPCA+ (Inflação) — ex: Tesouro IPCA+, CDB IPCA + taxa</option>
                   <option value="Prefixado">Prefixado — taxa fixa anual (ex: 12% a.a.)</option>
@@ -3495,6 +3565,7 @@ export default function MinhaCarteiraPage() {
                   <option value="Multimercado">Multimercado</option>
                   <option value="Dólar">Internacional / Dólar</option>
                 </select>
+                <span id="manualAssetClassWarn" style="display:none; color:#ef4444; font-size:12px; margin-top:4px;">Selecione a classe do ativo (obrigatório).</span>
               </div>
 
               <div>

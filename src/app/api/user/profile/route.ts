@@ -103,6 +103,7 @@ const profileSchema = z.object({
   emergencyFund: z.number().min(0).optional(),
   totalCarteira: z.number().min(0).optional(),
   carteira2Data: z.any().optional(),
+  bussolaConfig: z.any().optional(),
   inflacaoRealData: z.any().optional(),
   inflacaoRealDataV2: z.any().optional(),
 });
@@ -123,7 +124,7 @@ export async function PUT(req: Request) {
             return new NextResponse("Bad Request: Payload inválido", { status: 400 })
         }
         
-        const { portfolioType, saldo, emergencyFund, totalCarteira, carteira2Data, inflacaoRealData, inflacaoRealDataV2 } = validationResult.data
+        const { portfolioType, saldo, emergencyFund, totalCarteira, carteira2Data, bussolaConfig, inflacaoRealData, inflacaoRealDataV2 } = validationResult.data
 
         const url = new URL(req.url)
         const adminViewUser = url.searchParams.get("adminViewUser")
@@ -154,6 +155,13 @@ export async function PUT(req: Request) {
                 delete newJornadaData.carteira2Data;
             } else {
                 newJornadaData = { ...newJornadaData, carteira2Data };
+            }
+        }
+        if (bussolaConfig !== undefined) {
+            if (bussolaConfig === null) {
+                delete newJornadaData.bussolaConfig;
+            } else {
+                newJornadaData = { ...newJornadaData, bussolaConfig };
             }
         }
         if (inflacaoRealData !== undefined) {

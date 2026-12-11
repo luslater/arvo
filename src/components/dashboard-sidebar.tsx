@@ -4,7 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import {
     Wallet, BookOpen, HelpCircle,
-    Target, CreditCard, BarChart3, LogOut, ChevronDown, Calculator, TrendingUp, Lock, Check, X, Compass, Map, ShieldCheck, Calendar, FileText, Presentation
+    Target, CreditCard, BarChart3, LogOut, ChevronDown, Calculator, TrendingUp, Lock, Check, X, Compass, Map, ShieldCheck, Calendar, FileText, FileCheck2, Presentation
 } from "lucide-react"
 import { useSession, signOut } from "next-auth/react"
 import { useState } from "react"
@@ -119,6 +119,7 @@ export function DashboardSidebar() {
                 <nav className="flex-1 overflow-y-auto p-4 flex flex-col gap-0.5">
                     <span className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em] px-3 py-2 mt-1">Principal</span>
                     <NavLink href="/dashboard/jornada" icon={<Map className="w-4 h-4" />} label="Jornada" onClick={closeMobileMenu} />
+                    <NavLink href="/dashboard/plano" icon={<FileCheck2 className="w-4 h-4" />} label="Meu plano" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/aposentadoria" icon={<TrendingUp className="w-4 h-4" />} label="Aposentadoria" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/bussola" icon={<Compass className="w-4 h-4" />} label="Bússola" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/carteira" icon={<Wallet className="w-4 h-4" />} label="Minha Carteira" exact onClick={closeMobileMenu} />

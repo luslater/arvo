@@ -190,6 +190,8 @@ export default function BussolaPage() {
     const [riskPosition, setRiskPosition] = useState(50) // 0 to 100 (50 is Ritmo, exact center)
     const [clientProfile, setClientProfile] = useState<string>("RITMO")
     const [hasDiagnosedProfile, setHasDiagnosedProfile] = useState<boolean>(false)
+    const [savingStrategy, setSavingStrategy] = useState(false)
+    const [strategySavedAt, setStrategySavedAt] = useState<string | null>(null)
     const maxHistoryMonths = HISTORICAL_DATA.months?.length || HISTORICAL_DATA.cdi?.length || 47
     const [timeHorizon, setTimeHorizon] = useState<TimeHorizon>("max")
     const effectiveMonths = timeHorizon === "max" ? maxHistoryMonths : Math.min(timeHorizon, maxHistoryMonths)
@@ -200,17 +202,30 @@ export default function BussolaPage() {
                 const res = await fetch("/api/user/profile")
                 if (res.ok) {
                     const data = await res.json()
+                    const jData = typeof data.jornadaData === "string"
+                        ? (() => { try { return JSON.parse(data.jornadaData) } catch { return {} } })()
+                        : (data.jornadaData || {})
+                    const savedBussola = jData?.bussolaConfig
+                    if (savedBussola) {
+                        if (savedBussola.tier) setTier(savedBussola.tier)
+                        if (savedBussola.itype) setItype(savedBussola.itype)
+                        if (typeof savedBussola.riskPosition === "number") {
+                            setRiskPosition(savedBussola.riskPosition)
+                        }
+                    }
                     if (data.portfolioType) {
                         const normalized = data.portfolioType.toUpperCase().replace("VISAO", "VISÃO")
                         setClientProfile(normalized)
                         setHasDiagnosedProfile(true)
                         
-                        // Default position aligned to profile if first load
-                        if (normalized === "RESERVA") setRiskPosition(0)
-                        else if (normalized === "ABRIGO") setRiskPosition(25)
-                        else if (normalized === "RITMO") setRiskPosition(50)
-                        else if (normalized === "VISÃO" || normalized === "VISAO") setRiskPosition(75)
-                        else if (normalized === "OCEANO") setRiskPosition(100)
+                        // Default position aligned to profile if no custom bussolaConfig saved yet
+                        if (typeof savedBussola?.riskPosition !== "number") {
+                            if (normalized === "RESERVA") setRiskPosition(0)
+                            else if (normalized === "ABRIGO") setRiskPosition(25)
+                            else if (normalized === "RITMO") setRiskPosition(50)
+                            else if (normalized === "VISÃO" || normalized === "VISAO") setRiskPosition(75)
+                            else if (normalized === "OCEANO") setRiskPosition(100)
+                        }
                     }
                 }
             } catch (err) {
@@ -689,10 +704,61 @@ export default function BussolaPage() {
                     title="Bússola ARVO de Carteiras"
                     description="A carteira parte de preservação (Abrigo), passa por equilíbrio (Ritmo), diversificação (Visão) e chega a crescimento global (Oceano). A Bússola está calibrada com o seu perfil diagnosticado na Jornada."
                     actions={
-                        <div className="flex flex-col items-start md:items-end gap-1.5">
-                            <div className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--arvo-line)] rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-ink)] text-xs font-semibold">
-                                <Compass size={16} className="text-[var(--arvo-primary)]" />
-                                <span>Seu perfil: <strong>{clientProfile}</strong></span>
+                        <div className="flex flex-col items-start md:items-end gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <div className="inline-flex items-center gap-2 px-3.5 py-2 border border-[var(--arvo-line)] rounded-[12px] bg-[var(--arvo-primary-tint)] text-[var(--arvo-ink)] text-xs font-semibold">
+                                    <Compass size={16} className="text-[var(--arvo-primary)]" />
+                                    <span>Seu perfil: <strong>{clientProfile}</strong></span>
+                                </div>
+                                <button
+                                    type="button"
+                                    disabled={savingStrategy}
+                                    onClick={async () => {
+                                        setSavingStrategy(true)
+                                        try {
+                                            const track = CARTEIRA_TRACKS.find(t => t.tier === tier && t.itype === itype)
+                                            const familia = track?.label || (itype === "IQ" ? "Investidor Qualificado" : tier === "Light" ? "Investidor Geral Light" : "Investidor Geral")
+                                            const canonicalProfile = riskPosition <= 37.5
+                                                ? "ABRIGO"
+                                                : riskPosition <= 62.5
+                                                ? "RITMO"
+                                                : riskPosition <= 87.5
+                                                ? "VISÃO"
+                                                : "OCEANO"
+                                            const res = await fetch("/api/user/profile", {
+                                                method: "PUT",
+                                                headers: { "Content-Type": "application/json" },
+                                                body: JSON.stringify({
+                                                    portfolioType: canonicalProfile,
+                                                    bussolaConfig: {
+                                                        familia,
+                                                        perfil: currentName,
+                                                        tier,
+                                                        itype,
+                                                        riskPosition,
+                                                        updatedAt: new Date().toISOString(),
+                                                    },
+                                                }),
+                                            })
+                                            if (res.ok) {
+                                                const now = new Date()
+                                                setStrategySavedAt(
+                                                    `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`
+                                                )
+                                            }
+                                        } finally {
+                                            setSavingStrategy(false)
+                                        }
+                                    }}
+                                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-[var(--arvo-primary)] hover:bg-[var(--arvo-primary-hover)] text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60"
+                                >
+                                    <CheckCircle size={14} />
+                                    {savingStrategy
+                                        ? "Salvando..."
+                                        : strategySavedAt
+                                        ? `Salvo às ${strategySavedAt}`
+                                        : "Definir no meu plano"}
+                                </button>
                             </div>
                             <Link href="/dashboard/jornada" className="text-xs font-semibold text-[var(--arvo-primary)] hover:underline flex items-center gap-1">
                                 Refazer Suitability na Jornada <ArrowRight size={12} />

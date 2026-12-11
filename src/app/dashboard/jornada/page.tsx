@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useMemo, useRef, useCallback, Fragment } from "react"
+import { useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { 
     Check, ArrowRight, ArrowLeft, ArrowRightCircle, Target, 
@@ -179,14 +180,18 @@ const PLAN_DATA: Array<{
         icon: <HeartPulse className="text-[#2B6E76] shrink-0" size={24} />,
         fields: [
             { name: "idade", label: "Sua Idade Atual", type: "number", placeholder: "Ex: 35", required: true, min: 18, max: 100 },
+            { name: "profissao", label: "Profissão / Ocupação Principal", type: "text", placeholder: "Ex: Médico, Engenheiro, Empresário", required: false, helpText: "Utilizada para contextualizar o plano financeiro e a análise de proteção de renda." },
+            { name: "uf", label: "Estado (UF) de Residência", type: "select", options: ["AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO", "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR", "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"], required: false, helpText: "Referência para alíquota estadual de ITCMD na análise sucessória." },
             { name: "estadoCivil", label: "Estado Civil", type: "select", options: ["Solteiro", "Casado / União Estável", "Divorciado", "Viúvo"], required: true },
             { name: "dependentes", label: "Número de Dependentes Financeiros", type: "number", placeholder: "Ex: 2", required: true, min: 0, max: 20, helpText: "Filhos, cônjuge sem renda, pais ou familiares dependentes." },
+            { name: "dependentesDetalhe", label: "Detalhamento dos Dependentes (Opcional)", type: "text", placeholder: "Ex: Sofia (filha, 6 anos), Pedro (filho, 3 anos)", required: false, conditional: (d) => Number(d.dependentes || 0) > 0, helpText: "Informe nome, parentesco e idade separados por vírgula para constar no relatório." },
             { name: "principalProvedor", label: "Qual seu papel no sustento familiar?", type: "select", options: ["Principal provedor da casa", "Divido o sustento igualmente", "Não sou o principal provedor"], required: true },
             { name: "tipoMoradia", label: "Tipo de Moradia", type: "select", options: ["Própria quitada", "Própria financiada", "Alugada", "Cedida / Familiar"], required: true },
             { name: "profissaoRisco", label: "Nível de Risco Ocupacional", type: "select", options: ["Baixo (Escritório / Administrativo)", "Médio (Operacional / Engenharia / Trânsito)", "Alto (Atividade de risco / Insalubre)"], required: true },
             { name: "planoSaude", label: "Possui Plano de Saúde?", type: "select", options: ["Sim - Cobertura Empresarial", "Sim - Individual / Familiar", "Não (Uso exclusivo do SUS)"], required: true },
             { name: "possuiSeguroVida", label: "Possui Seguro de Vida ativo?", type: "radio", options: ["Não possuo", "Sim, possuo"], required: true },
-            { name: "seguroVidaAtual", label: "Capital Segurado de Vida contratado", type: "currency", placeholder: "R$ 0,00", required: true, conditional: (d) => d.possuiSeguroVida === "Sim, possuo", helpText: "Indenização prevista em caso de morte ou invalidez." },
+            { name: "seguroVidaAtual", label: "Capital Segurado de Vida contratado", type: "currency", placeholder: "R$ 0,00", required: true, conditional: (d) => d.possuiSeguroVida === "Sim, possuo", helpText: "Indenização prevista em caso de morte." },
+            { name: "seguroInvalidezAtual", label: "Capital Segurado para Invalidez / Doenças Graves (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, conditional: (d) => d.possuiSeguroVida === "Sim, possuo", helpText: "Cobertura contratada para invalidez permanente ou doenças graves." },
             { name: "seguroResidencial", label: "Possui Seguro Residencial?", type: "radio", options: ["Sim", "Não"], required: false }
         ],
         analysis: [
@@ -249,7 +254,8 @@ const PLAN_DATA: Array<{
             },
             { name: "prazoPrincipalObjetivo", label: "Em quanto tempo pretende alcançar esse objetivo?", type: "select", options: ["Curto prazo (até 2 anos)", "Médio prazo (2 a 5 anos)", "Longo prazo (5 a 10 anos)", "Mais de 10 anos"], required: true },
             { name: "acumuladoObjetivoPrincipal", label: "Quanto você já tem reservado para esse objetivo? (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false },
-            { name: "prioridadeAportes", label: "Prioridade Imediata dos seus Próximos Aportes", type: "select", options: ["Completar Reserva de Emergência", "Acelerar esse Objetivo de Médio Prazo", "Acelerar Aposentadoria / Liberdade Financeira", "Diversificação Internacional"], required: true }
+            { name: "prioridadeAportes", label: "Prioridade Imediata dos seus Próximos Aportes", type: "select", options: ["Completar Reserva de Emergência", "Acelerar esse Objetivo de Médio Prazo", "Acelerar Aposentadoria / Liberdade Financeira", "Diversificação Internacional"], required: true },
+            { name: "distribuicaoAportes", label: "Distribuição mensal sugerida dos aportes (Opcional)", type: "text", placeholder: "Ex: Reserva R$ 1.500; Meta principal R$ 2.000; Aposentadoria R$ 4.000", required: false, helpText: "Informe como pretende dividir o aporte mensal entre reserva, metas e aposentadoria (separado por ponto e vírgula)." }
         ],
         analysis: [
             "Viabilidade Matemática da Meta Principal vs. Aporte",
@@ -296,7 +302,10 @@ const PLAN_DATA: Array<{
             { name: "faixaRenda", label: "Faixa de Renda Tributável Anual", type: "select", options: ["Isento de IRPF", "Faixa Intermediária (7,5% a 22,5%)", "Alíquota Máxima (27,5%)"], required: true },
             { name: "tipoRendimento", label: "Origem Principal dos seus Rendimentos", type: "select", options: ["Salário CLT", "Pró-labore", "Distribuição de Lucros / Dividendos", "Autônomo (Carnê-Leão)", "Misto (CLT + PJ/Outros)"], required: true },
             { name: "possuiPj", label: "Possui Empresa ou CNPJ Ativo?", type: "select", options: ["Não possuo empresa", "MEI", "Simples Nacional", "Lucro Presumido", "Lucro Real"], required: true },
-            { name: "gastosDedutiveis", label: "Possui despesas dedutíveis relevantes?", type: "select", options: ["Sim - Despesas expressivas com saúde/educação/dependentes", "Sim - Volume moderado", "Não / Despesas baixas"], required: true, helpText: "Despesas médicas, instrução própria/dependentes e previdência PGBL." }
+            { name: "gastosDedutiveis", label: "Possui despesas dedutíveis relevantes?", type: "select", options: ["Sim - Despesas expressivas com saúde/educação/dependentes", "Sim - Volume moderado", "Não / Despesas baixas"], required: true, helpText: "Despesas médicas, instrução própria/dependentes e previdência PGBL." },
+            { name: "rendaTributavelAnual", label: "Renda Tributável Anual Estimada (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, helpText: "Usada para calcular o teto exato de 12% de dedução em PGBL na declaração completa." },
+            { name: "pgblAtual", label: "Aporte Anual Atual em PGBL (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, helpText: "Valor já contribuído em PGBL ao longo do ano." },
+            { name: "ativosIsentos", label: "Ativos Isentos de IR Utilizados (Opcional)", type: "text", placeholder: "Ex: LCI, LCA, CRI, CRA, Debêntures Incentivadas", required: false, helpText: "Liste os títulos ou classes isentas de IR que compõem sua estratégia." }
         ],
         analysis: [
             "Elegibilidade e Oportunidade de Diferimento Fiscal via PGBL (até 12%)",
@@ -319,7 +328,13 @@ const PLAN_DATA: Array<{
             { name: "pactoAntenupcial", label: "Possui Pacto Antenupcial ou Escritura de União Estável?", type: "radio", options: ["Sim", "Não", "Não se aplica"], required: false },
             { name: "filhosMenores", label: "Possui Filhos ou Dependentes Menores de Idade?", type: "radio", options: ["Sim, possuo", "Não possuo"], required: true, helpText: "A presença de herdeiros menores exige inventário judicial e tutela patrimonial." },
             { name: "empresaFamiliar", label: "Possui Participação em Empresa Familiar ou Sociedade Fechada?", type: "radio", options: ["Sim, possuo", "Não possuo"], required: true, helpText: "Exige alinhamento com contrato social e acordo de sócios." },
-            { name: "possuiTestamento", label: "Possui Testamento Formal ou Diretivas de Vontade?", type: "radio", options: ["Sim", "Não"], required: true, helpText: "Permite dispor livremente de até 50% da parte disponível da herança." }
+            { name: "possuiAcordoSocios", label: "Possui Acordo de Sócios ou Cláusula Sucessória na Empresa?", type: "radio", options: ["Sim", "Não", "Não se aplica"], required: false, conditional: (d) => d.empresaFamiliar === "Sim, possuo" },
+            { name: "possuiTestamento", label: "Possui Testamento Formal ou Diretivas de Vontade?", type: "radio", options: ["Sim", "Não"], required: true, helpText: "Permite dispor livremente de até 50% da parte disponível da herança." },
+            { name: "possuiDossieFamiliar", label: "Possui Dossiê Financeiro Familiar organizado?", type: "radio", options: ["Sim", "Não"], required: false, helpText: "Documento reunindo instituições, apólices, contatos e orientações para a família." },
+            { name: "imoveisValorTotal", label: "Valor Estimado dos Imóveis (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, helpText: "Valor de mercado somado dos imóveis para estimativa de patrimônio inventariável." },
+            { name: "imoveisDividaTotal", label: "Saldo Devedor de Financiamento dos Imóveis (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, helpText: "Abatido para apuração do patrimônio líquido imobiliário." },
+            { name: "vgblForaInventario", label: "Saldo em VGBL (fora do inventário) (Opcional)", type: "currency", placeholder: "R$ 0,00", required: false, helpText: "Recursos em VGBL são transmitidos diretamente aos beneficiários sem passar por inventário." },
+            { name: "aliquotaItcmd", label: "Alíquota de ITCMD Estimada (%) (Opcional)", type: "number", placeholder: "8", required: false, min: 0, max: 16, helpText: "Padrão de 8% (teto constitucional atual). O planejador pode ajustar conforme a UF." }
         ],
         analysis: [
             "Mapeamento de Meação vs. Herança por Classe de Ativo",
@@ -581,6 +596,7 @@ function computeStepStatus(
 
 // ─── MAIN COMPONENT ────────────────────────────────────────────────────────────
 export default function PlanejamentoJornadaPage() {
+    const router = useRouter()
     const [current, setCurrent] = useState(0)
     const [formData, setFormData] = useState<Record<string, string>>({})
     const [customExpenses, setCustomExpenses] = useState<CustomExpense[]>([])
@@ -923,10 +939,9 @@ export default function PlanejamentoJornadaPage() {
             window.scrollTo({ top: 0, behavior: "smooth" })
             await saveJornadaProgress(formData, false)
         } else {
-            // Final completion
-            setShowDashboard(true)
-            window.scrollTo({ top: 0, behavior: "smooth" })
+            // Final completion — salva e leva para /dashboard/plano (§8.1)
             await saveJornadaProgress(formData, true)
+            router.push("/dashboard/plano")
         }
     }
 
@@ -1430,7 +1445,10 @@ export default function PlanejamentoJornadaPage() {
                                                 ) : (
                                                     <button
                                                         type="button"
-                                                        onClick={() => setShowDashboard(true)}
+                                                        onClick={async () => {
+                                                            await saveJornadaProgress(formData, true)
+                                                            router.push("/dashboard/plano")
+                                                        }}
                                                         className="px-3 py-2 text-xs font-bold text-[#2B6E76] hover:text-[#123044] transition-colors cursor-pointer"
                                                     >
                                                         Ver Meu Plano ARVO →
@@ -1723,7 +1741,10 @@ export default function PlanejamentoJornadaPage() {
                                                     </button>
                                                     <button
                                                         type="button"
-                                                        onClick={() => setShowDashboard(true)}
+                                                        onClick={async () => {
+                                                            await saveJornadaProgress(formData, false)
+                                                            router.push("/dashboard/plano")
+                                                        }}
                                                         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#123044] hover:bg-[#1e4866] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
                                                     >
                                                         Ver Meu Plano ARVO
@@ -1957,7 +1978,10 @@ export default function PlanejamentoJornadaPage() {
 
                             <button
                                 type="button"
-                                onClick={() => setShowDashboard(true)}
+                                onClick={async () => {
+                                    await saveJornadaProgress(formData, false)
+                                    router.push("/dashboard/plano")
+                                }}
                                 className="inline-flex items-center gap-2 px-7 py-3 bg-[#123044] hover:bg-[#1e4866] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition-all cursor-pointer"
                             >
                                 Ver Meu Plano ARVO
