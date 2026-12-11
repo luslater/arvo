@@ -162,7 +162,7 @@ export default function TermosPage() {
                         <p>A ARVO é uma plataforma voltada à organização da vida financeira, planejamento patrimonial e apoio à tomada de decisões financeiras.</p>
                         <p>Dependendo do plano e das funcionalidades disponíveis, poderão fazer parte da experiência:</p>
                         <ul className="grid sm:grid-cols-2 gap-1.5 list-disc pl-5 text-sm text-[#475467]">
-                            <li>Jornada dos 7 Pilares;</li>
+                            <li>Jornada dos 6 Marcos;</li>
                             <li>organização financeira;</li>
                             <li>diagnóstico da situação atual;</li>
                             <li>planejamento de objetivos;</li>
@@ -242,7 +242,7 @@ export default function TermosPage() {
                     {/* 9 */}
                     <section className="space-y-3 border-t border-[#e4e0d7] pt-6">
                         <h2 className="text-xl font-bold text-[#123044] border-b border-[#e4e0d7] pb-2">
-                            9. Independência e modelo Fee-Only
+                            9. Independência e modelo fee-only
                         </h2>
                         <p>Nos serviços abrangidos por esta política comercial, a ARVO busca manter seu modelo de orientação alinhado aos interesses do cliente.</p>
                         <p>A ARVO não recebe comissão, rebate ou remuneração de bancos, corretoras ou gestoras pela simples inclusão ou recomendação de determinado produto financeiro nas carteiras apresentadas aos usuários, salvo se condição diferente for expressamente informada e permitida pela regulamentação aplicável.</p>

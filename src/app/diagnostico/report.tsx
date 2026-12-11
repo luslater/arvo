@@ -913,7 +913,7 @@ export default function Diagnostic() {
                   </span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Lock size={13} className="text-[#4FA080]" /> 100% Fee-Only sem conflito
+                    <Lock size={13} className="text-[#4FA080]" /> 100% fee-only sem conflito
                   </span>
                   <span>·</span>
                   <span>Sem spam</span>
@@ -1217,7 +1217,7 @@ export default function Diagnostic() {
                         {/* Chamada sutil de metodologia */}
                         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-stone-200/80 text-xs">
                           <span className="text-stone-600">
-                            <strong className="text-[#123044]">Metodologia Fee-Only:</strong> consultoria independente, sem taxas abusivas e com foco na rentabilidade real da sua carteira.
+                            <strong className="text-[#123044]">Metodologia fee-only:</strong> consultoria independente, sem taxas abusivas e com foco na rentabilidade real da sua carteira.
                           </span>
                           <a
                             href="/register"
@@ -1867,7 +1867,7 @@ export default function Diagnostic() {
                     <p 
                       className="text-xs flex items-center gap-1.5 text-stone-600"
                     >
-                      <span>🔒 100% Fee-Only: seu patrimônio permanece no seu banco ou corretora. A ARVO não recebe comissões de produtos financeiros.</span>
+                      <span>🔒 100% fee-only: seu patrimônio permanece no seu banco ou corretora. A ARVO não recebe comissões de produtos financeiros.</span>
                     </p>
                   </div>
                 </div>

@@ -856,7 +856,7 @@ export default function BussolaPage() {
                                     { value: 12 as const, label: "12 meses" },
                                     { value: 24 as const, label: "24 meses" },
                                     { value: 36 as const, label: "36 meses" },
-                                    { value: "max" as const, label: `Máx. (${maxHistoryMonths}m)` },
+                                    { value: "max" as const, label: `Máx. (${maxHistoryMonths} meses)` },
                                 ]).map((opt) => (
                                     <button
                                         key={String(opt.value)}

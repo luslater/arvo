@@ -14,6 +14,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { ArvoLogo } from "@/components/brand/ArvoLogo"
 import { projectFinancialPlan } from "@/lib/financial-planning"
+import { anos } from "@/lib/format"
 
 // ─── Formatação ────────────────────────────────────────────────────────────────
 const formatNumber = (val: number) => val.toLocaleString("pt-BR")
@@ -116,7 +117,7 @@ export default function DemoPage() {
                             <div className="space-y-4">
                                 <div className="flex justify-between">
                                     <Label className="uppercase text-xs font-bold tracking-widest text-slate-400">Prazo (Anos)</Label>
-                                    <span className="text-xl font-normal">{investmentPeriod} anos</span>
+                                    <span className="text-xl font-normal">{anos(investmentPeriod)}</span>
                                 </div>
                                 <Slider
                                     value={[investmentPeriod]}

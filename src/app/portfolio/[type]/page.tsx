@@ -18,6 +18,7 @@ import { OFFICIAL_DATA_40M, HISTORICAL_LABELS_40M } from "@/config/chart-history
 import { MONTHLY_RETURNS } from "@/config/funds-monthly"
 import { OCEANO_INFO } from "@/lib/oceano-info"
 import { getProfileDescription } from "@/lib/questionnaire"
+import { pct as fmtPct, signedPct } from "@/lib/format"
 
 type PortfolioType = "ABRIGO" | "RITMO" | "VISÃO" | "OCEANO"
 
@@ -184,13 +185,13 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                                         <div className="flex items-center gap-3 mt-1">
                                             <span className="text-xs text-gray-500">{item.fund.type}</span>
                                             <span className={`text-xs font-medium tracking-wide ${item.hist.m12 >= 0 ? "text-emerald-600" : "text-amber-600"}`}>
-                                                12M: {item.hist.m12 > 0 ? "+" : ""}{item.hist.m12.toFixed(2)}%
+                                                12 meses: {signedPct(item.hist.m12, 2)}
                                             </span>
                                         </div>
                                     </div>
                                     <div className="text-right shrink-0">
                                         <div className="flex items-center justify-end gap-1.5">
-                                            <span className="font-bold text-[14px] text-gray-900">{item.absolutePct.toFixed(1)}%</span>
+                                            <span className="font-bold text-[14px] text-gray-900">{fmtPct(item.absolutePct, 1)}</span>
                                         </div>
                                         <p className="text-xs text-gray-400 mt-0.5">da carteira</p>
                                     </div>
@@ -201,7 +202,7 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
 
                     {/* Chart */}
                     <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm flex flex-col">
-                        <h3 className="font-serif text-xl mb-1 text-gray-900">Performance Oficial Histórica</h3>
+                        <h3 className="font-serif text-xl mb-1 text-gray-900">Desempenho Oficial Histórico</h3>
                         <p className="text-[13px] text-gray-500 mb-6">Rentabilidade calculada a partir dos dados reais dos constituintes, considerando os exatos pesos da carteira modelo {isIQ ? "qualificada" : "geral"} rebalanceada.</p>
 
                         <div className="flex-1 min-h-[300px]">
@@ -220,12 +221,12 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                                     <YAxis
                                         stroke="#9CA3AF"
                                         style={{ fontSize: '10px' }}
-                                        tickFormatter={(value) => `${value.toFixed(0)}%`}
+                                        tickFormatter={(value) => fmtPct(Number(value), 0)}
                                         axisLine={false}
                                         tickLine={false}
                                     />
                                     <Tooltip
-                                        formatter={(value: number) => [`${value.toFixed(2)}%`, undefined]}
+                                        formatter={(value: number) => [fmtPct(Number(value), 2), undefined]}
                                         contentStyle={{
                                             backgroundColor: '#fff',
                                             border: '1px solid #E5E7EB',

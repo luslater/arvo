@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useMemo, useCallback, useEffect } from "react";
+import { anos } from "@/lib/format";
 import {
   AreaChart,
   Area,
@@ -350,7 +351,7 @@ export function CalculadoraJurosCompostos() {
                   <div className="flex justify-between text-sm text-dash-text-light">
                     <span>1 ano</span>
                     <span className="text-dash-accent font-bold text-lg">
-                      {periodoAnos} anos
+                      {anos(periodoAnos)}
                     </span>
                     <span>100 anos</span>
                   </div>
@@ -422,7 +423,7 @@ export function CalculadoraJurosCompostos() {
                     </p>
                     <p className="text-2xl font-bold text-amber-600 mt-1">
                       {resultados.anosParaObj > 0 &&
-                        `${resultados.anosParaObj} anos`}
+                        anos(resultados.anosParaObj)}
                       {resultados.anosParaObj > 0 &&
                         resultados.mesesRestoObj > 0 &&
                         " e "}

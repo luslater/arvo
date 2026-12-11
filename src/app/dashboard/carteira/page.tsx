@@ -2142,7 +2142,7 @@ export default function MinhaCarteiraPage() {
         const taxa = taxaInput ? taxaInput.value : '';
         const monthlyYield = calculateYieldFromIndexadorAndTaxa(idx, taxa);
         const annualYield = (Math.pow(1 + monthlyYield / 100, 12) - 1) * 100;
-        hintEl.textContent = `Rentabilidade estimada: ~${monthlyYield.toFixed(2)}% ao mês (~${annualYield.toFixed(2)}% ao ano)`;
+        hintEl.textContent = `Rentabilidade estimada: ~${monthlyYield.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ao mês (~${annualYield.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ao ano)`;
       }
 
       function setupManualAssetModal(){
@@ -2462,12 +2462,12 @@ export default function MinhaCarteiraPage() {
                       <span style="background:#15803d; color:#fff; font-size:9.5px; font-weight:600; padding:2px 7px; border-radius:12px;">Validado ✓</span>
                     </div>
                     <div style="font-size:18px; font-weight:600; color:#14532d; margin-top:3px;">
-                      ${annualWeighted.toFixed(2)}% <span style="font-size:13px; font-weight:600; color:#166534;">ao ano</span>
-                      <span style="font-size:13.5px; color:#15803d; font-weight:600; margin-left:8px;">(${monthlyWeighted.toFixed(2)}% ao mês · ~${cdiPct.toFixed(0)}% do CDI)</span>
+                      ${annualWeighted.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% <span style="font-size:13px; font-weight:600; color:#166534;">ao ano</span>
+                      <span style="font-size:13.5px; color:#15803d; font-weight:600; margin-left:8px;">(${monthlyWeighted.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% ao mês · ~${cdiPct.toLocaleString('pt-BR', { maximumFractionDigits: 0 })}% do CDI)</span>
                     </div>
                   </div>
                   <div style="font-size:12px; color:#166534; font-weight:600; background:#fff; padding:6px 10px; border-radius:12px; border:1px solid #bbf7d0;">
-                    ${doc12m ? `Rentabilidade do relatório: <b>${doc12m.toFixed(2)}% a.a.</b> (12M)` : 'Média ponderada individual conferida'}
+                    ${doc12m ? `Rentabilidade do relatório: <b>${doc12m.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.a.</b> (12 meses)` : 'Média ponderada individual conferida'}
                   </div>
                 </div>
             `;
@@ -2482,7 +2482,7 @@ export default function MinhaCarteiraPage() {
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
                     ${preview.map((m: any) => `
                       <span style="background:#fff; border:1px solid #bbf7d0; padding:2px 7px; border-radius:12px; font-size:12px; font-weight:600; color:#14532d;">
-                        ${m.date}: <b style="color:${m.returnPct >= 0 ? '#15803d' : '#b91c1c'};">${m.returnPct >= 0 ? '+' : ''}${m.returnPct.toFixed(2)}%</b>
+                        ${m.date}: <b style="color:${m.returnPct >= 0 ? '#15803d' : '#b91c1c'};">${m.returnPct >= 0 ? '+' : ''}${Number(m.returnPct).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</b>
                       </span>
                     `).join('')}
                   </div>
@@ -2498,7 +2498,7 @@ export default function MinhaCarteiraPage() {
               html += `<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; align-items:center;">`;
               html += `<span style="font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase;">Composição por Indexador:</span>`;
               entries.forEach(([name, val]) => {
-                const pct = curAmount > 0 ? ((val / curAmount) * 100).toFixed(1) : '0.0';
+                const pct = curAmount > 0 ? ((val / curAmount) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '0,0';
                 html += `<span style="background:#fff; border:1px solid var(--border); padding:3px 8px; border-radius:12px; font-size:12px; font-weight:600; color:var(--text);">`;
                 html += `<b>${name}</b>: R$ ${Math.round(val).toLocaleString('pt-BR')} (${pct}%)`;
                 html += `</span>`;

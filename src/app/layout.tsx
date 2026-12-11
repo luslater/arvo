@@ -20,8 +20,8 @@ export const metadata: Metadata = {
         title: "ARVO",
     },
     title: {
-        default: "ARVO | Orientação Financeira Independente",
-        template: "%s | ARVO",
+        default: "ARVO · Orientação Financeira Independente",
+        template: "%s · ARVO",
     },
     description: "Plataforma independente de planejamento financeiro, Bússola de risco e alocação de carteiras fee-only. Construa patrimônio com método, sem conflito de interesse.",
     keywords: [
@@ -94,7 +94,7 @@ const jsonLd = {
     },
     serviceType: [
         "Planejamento Financeiro",
-        "Orientação Patrimonial Fee-Only",
+        "Orientação Patrimonial fee-only",
         "Alocação de Carteiras",
         "Diagnóstico de Investimentos",
     ],

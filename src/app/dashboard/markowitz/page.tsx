@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { TrendingUp, Info } from "lucide-react";
 import { MARKOWITZ_DATA } from "@/config/markowitz-data";
+import { num as fmtNum, pct as fmtPct } from "@/lib/format";
 
 // ARVO's color mapping for categories
 const CATEGORY_COLORS: Record<string, string> = {
@@ -284,7 +285,7 @@ export default function MarkowitzDashboardPage() {
                                                             {cleanName}
                                                         </text>
                                                         <text x={toX(p.vol)} y={toY(p.ret) - 21} textAnchor="middle" fill="#64748B" fontSize={10} fontWeight={500}>
-                                                            Vol: {p.vol.toFixed(2)}% | Ret: {p.ret.toFixed(2)}%
+                                                            Vol: {fmtPct(p.vol, 2)} | Ret: {fmtPct(p.ret, 2)}
                                                         </text>
                                                     </g>
                                                 )}
@@ -348,7 +349,7 @@ export default function MarkowitzDashboardPage() {
                                         const val = activeCorr[i][j];
                                         return (
                                             <div key={j} className={`w-[38px] h-[34px] flex items-center justify-center text-xs font-bold border-l border-t shrink-0 ${getCorrelationColor(val)}`}>
-                                                {val.toFixed(2)}
+                                                {fmtNum(val, 2)}
                                             </div>
                                         );
                                     })}
@@ -358,13 +359,13 @@ export default function MarkowitzDashboardPage() {
                             <div className="flex w-full mt-0 border-t border-dash-border/60" />
 
                             <div className="flex items-center mt-6 gap-3 justify-center">
-                                <span className="text-xs font-bold text-dash-text-light">-0.3</span>
+                                <span className="text-xs font-bold text-dash-text-light">-0,3</span>
                                 <div className="flex rounded-md overflow-hidden ring-1 ring-dash-border">
                                     {["bg-blue-500", "bg-blue-100", "bg-gray-100", "bg-red-100", "bg-red-300", "bg-red-500", "bg-red-700"].map((c, i) => (
                                         <div key={i} className={`w-8 h-3.5 ${c}`} />
                                     ))}
                                 </div>
-                                <span className="text-xs font-bold text-dash-text-light">+1.0</span>
+                                <span className="text-xs font-bold text-dash-text-light">+1,0</span>
                             </div>
                         </div>
                     </div>
@@ -385,7 +386,7 @@ export default function MarkowitzDashboardPage() {
                                 </thead>
                                 <tbody className="divide-y divide-dash-border/60">
                                     {activeFunds.sort((a, b) => a.vol - b.vol).map((f, i) => {
-                                        const sharpe = f.vol > 0 ? ((f.ret - 13.25) / f.vol).toFixed(2) : "—";
+                                        const sharpe = f.vol > 0 ? fmtNum((f.ret - 13.25) / f.vol, 2) : "—";
                                         return (
                                             <tr key={i} className="hover:bg-dash-surface-active transition-colors">
                                                 <td className="px-5 py-3 flex items-center gap-2.5 font-semibold">
@@ -393,9 +394,9 @@ export default function MarkowitzDashboardPage() {
                                                     {f.name}
                                                 </td>
                                                 <td className="px-5 py-3 text-dash-text-muted text-xs font-medium">{f.cat}</td>
-                                                <td className="px-5 py-3 text-emerald-600 font-bold">{f.ret.toFixed(1)}%</td>
+                                                <td className="px-5 py-3 text-emerald-600 font-bold">{fmtPct(f.ret, 1)}</td>
                                                 <td className="px-5 py-3 font-semibold" style={{ color: f.vol > 10 ? '#EF4444' : f.vol > 3 ? '#F59E0B' : '#64748B' }}>
-                                                    {f.vol.toFixed(2)}%
+                                                    {fmtPct(f.vol, 2)}
                                                 </td>
                                                 <td className="px-5 py-3 font-semibold text-dash-text-light">{sharpe}</td>
                                             </tr>
@@ -426,10 +427,10 @@ export default function MarkowitzDashboardPage() {
                                                 {p.name}
                                             </td>
                                             <td className="px-5 py-3 text-dash-text-muted text-xs font-semibold">{p.type}</td>
-                                            <td className="px-5 py-3 text-amber-600 font-bold">{p.vol.toFixed(2)}%</td>
-                                            <td className="px-5 py-3 text-emerald-600 font-bold">{p.ret.toFixed(2)}%</td>
+                                            <td className="px-5 py-3 text-amber-600 font-bold">{fmtPct(p.vol, 2)}</td>
+                                            <td className="px-5 py-3 text-emerald-600 font-bold">{fmtPct(p.ret, 2)}</td>
                                             <td className="px-5 py-3 font-semibold text-dash-text-light">
-                                                {p.vol > 0 ? ((p.ret - 13.25) / p.vol).toFixed(2) : "—"}
+                                                {p.vol > 0 ? fmtNum((p.ret - 13.25) / p.vol, 2) : "—"}
                                             </td>
                                         </tr>
                                     ))}

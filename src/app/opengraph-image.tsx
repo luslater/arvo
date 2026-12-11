@@ -84,7 +84,7 @@ export default async function Image() {
                         </span>
                     </div>
                     <p style={{ fontSize: "22px", color: "rgba(255, 255, 255, 0.7)", margin: 0, maxWidth: "850px" }}>
-                        Jornada de 7 Pilares · Bússola de Alocação · Calculadora de Aposentadoria
+                        Jornada de 6 Marcos · Bússola de Alocação · Calculadora de Aposentadoria
                     </p>
                 </div>
 

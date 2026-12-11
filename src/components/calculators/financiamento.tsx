@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useMemo, useEffect } from "react";
+import { anos } from "@/lib/format";
 import {
   LineChart,
   Line,
@@ -469,7 +470,7 @@ export function CalculadoraFinanciamento() {
                   <div className="flex justify-between text-xs text-dash-text-light">
                     <span>5</span>
                     <span className="text-cyan-400 font-bold text-sm">
-                      {prazoAnos} anos
+                      {anos(prazoAnos)}
                     </span>
                     <span>35</span>
                   </div>
@@ -592,7 +593,7 @@ export function CalculadoraFinanciamento() {
                       : "Alugar e investir"}
                   </p>
                   <p className="text-dash-text-light text-sm mt-1">
-                    Diferença de patrimônio ao final de {prazoAnos} anos:{" "}
+                    Diferença de patrimônio ao final de {anos(prazoAnos)}:{" "}
                     <span className="text-dash-text font-semibold">
                       {formatBRL(resultados.diferencaPatrimonio)}
                     </span>

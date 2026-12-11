@@ -237,7 +237,7 @@ export const STEP_LABELS: Record<StepKey, { title: string; subtitle: string; col
   reserva: { title: "Reserva", subtitle: "Proteção e liquidez", color: "blue" },
   abrigo: { title: "Abrigo", subtitle: "Base conservadora", color: "indigo" },
   ritmo: { title: "Ritmo", subtitle: "Crescimento com equilíbrio", color: "emerald" },
-  visao: { title: "Visão", subtitle: "Expansão e performance", color: "amber" },
+  visao: { title: "Visão", subtitle: "Expansão e desempenho", color: "amber" },
   oceano: { title: "Oceano", subtitle: "Diversificação global", color: "cyan" },
 };
 

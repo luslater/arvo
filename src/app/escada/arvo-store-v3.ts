@@ -203,7 +203,7 @@ export const BUCKET_META: Record<StepKey, { title: string; subtitle: string }> =
     reserva: { title: "Reserva", subtitle: "Proteção e liquidez" },
     abrigo: { title: "Abrigo", subtitle: "Base conservadora" },
     ritmo: { title: "Ritmo", subtitle: "Crescimento equilibrado" },
-    visao: { title: "Visão", subtitle: "Expansão e performance" },
+    visao: { title: "Visão", subtitle: "Expansão e desempenho" },
     oceano: { title: "Oceano", subtitle: "Estratégia arrojada" },
 };
 

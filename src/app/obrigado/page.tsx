@@ -17,7 +17,7 @@ export default function ObrigadoPage() {
                 </Link>
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2B6E76] bg-[#e8f1ed] px-3 py-1 rounded-full border border-[#d6e5de]">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    Atendimento Fee-Only
+                    Atendimento fee-only
                 </div>
             </header>
 
@@ -67,7 +67,7 @@ export default function ObrigadoPage() {
                                 <div className="w-8 h-8 rounded-xl bg-[#f0ece1] flex items-center justify-center text-[#2B6E76]">
                                     <Map className="w-4 h-4" />
                                 </div>
-                                <h3 className="font-bold text-sm text-[#123044]">Jornada de 7 Pilares</h3>
+                                <h3 className="font-bold text-sm text-[#123044]">Jornada de 6 Marcos</h3>
                                 <p className="text-xs text-[#667085] line-clamp-2">Diagnóstico completo do seu patrimônio e suitability.</p>
                             </div>
                             <span className="inline-flex items-center gap-1 text-xs font-bold text-[#2B6E76] mt-3 group-hover:translate-x-1 transition-transform">

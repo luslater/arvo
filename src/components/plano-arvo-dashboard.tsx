@@ -14,6 +14,7 @@ import {
   Calendar, FileText, CheckCircle, ExternalLink, RefreshCw
 } from "lucide-react"
 import { calculateInvestorProfile, PROFILE_ALLOCATIONS, getSuitabilityDiagnostic, InvestorProfileType } from "@/lib/profile-calculator"
+import { anos } from "@/lib/format"
 
 // ============================================================
 // HELPER: CURRENCY PARSING & FORMATTING
@@ -456,7 +457,7 @@ export default function PlanoArvoDashboard({
       inputs: [
         { label: "Renda Mensal Pretendida", value: `${formatBRL(financialData.rendaDesejada)}/mês` },
         { label: "Idade Atual", value: `${financialData.idadeAtual} anos` },
-        { label: "Idade de Aposentadoria", value: `${financialData.idadeAposentadoria} anos (${financialData.anosRestantes} anos de acúmulo)` }
+        { label: "Idade de Aposentadoria", value: `${financialData.idadeAposentadoria} anos (${anos(financialData.anosRestantes)} de acúmulo)` }
       ],
       formula: `Meta = (Renda Mensal Desejada × 12) ÷ 0,04 = ${formatBRL(financialData.rendaDesejada)} × 300 = ${formatBRL(financialData.metaAposentadoria4Pct)}`,
       assumptions: [
@@ -476,7 +477,7 @@ export default function PlanoArvoDashboard({
         { label: "Patrimônio Atual Investido", value: formatBRL(financialData.patrimonioInvestido) },
         { label: "Aporte Mensal Aplicado", value: `${formatBRL(financialData.capacidadeAporteReal)}/mês` },
         { label: "Carteira da Bússola", value: `${financialData.investorProfile} (${financialData.taxaNominal}% nominal / ${financialData.taxaReal}% real)` },
-        { label: "Prazo de Acumulação", value: `${financialData.anosRestantes} anos (${financialData.anosRestantes * 12} meses)` }
+        { label: "Prazo de Acumulação", value: `${anos(financialData.anosRestantes)} (${financialData.anosRestantes * 12} meses)` }
       ],
       formula: `FV = PV × (1 + r)^n + PMT × [((1 + r)^n - 1) ÷ r], onde r = ${(financialData.taxaReal / 12).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}% a.m. real`,
       assumptions: [
@@ -1264,7 +1265,7 @@ export default function PlanoArvoDashboard({
         <footer className="pt-6 border-t border-[#DDE1E3] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B6B75]">
           <div className="flex items-center gap-2">
             <Lock size={14} className="text-[#2B6E76]" />
-            <span>Dados protegidos por criptografia e conformidade LGPD. Planejamento 100% Fee-Only sem comissões ocultas.</span>
+            <span>Dados protegidos por criptografia e conformidade LGPD. Planejamento 100% fee-only sem comissões ocultas.</span>
           </div>
 
           <div className="flex items-center gap-4 font-semibold text-[#123044]">

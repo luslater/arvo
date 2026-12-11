@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { num as fmtNum } from "@/lib/format"
 
 export default async function FundsPage() {
     // Mock para contornar a remoção do modelo Fund
@@ -27,7 +28,7 @@ export default async function FundsPage() {
                                     </div>
                                     <div className="text-right">
                                         <div className="text-sm text-muted-foreground">Sharpe</div>
-                                        <div className="font-bold text-green-500">{fund.sharpeRatio?.toFixed(2) ?? '-'}</div>
+                                        <div className="font-bold text-green-500">{typeof fund.sharpeRatio === "number" ? fmtNum(fund.sharpeRatio, 2) : "-"}</div>
                                     </div>
                                 </CardContent>
                             </Card>
