@@ -127,7 +127,7 @@ export function DashboardSidebar() {
 
                     <span className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em] px-3 py-2 mt-4">Aprendizado</span>
                     <NavLink href="/dashboard/educacao" icon={<BookOpen className="w-4 h-4" />} label="Educação" onClick={closeMobileMenu} />
-                    <NavLink href="/carta/novembro-2026" icon={<FileText className="w-4 h-4" />} label="Carta Mensal (Nov/26)" onClick={closeMobileMenu} />
+                    <NavLink href="/carta/dezembro-2026" icon={<FileText className="w-4 h-4" />} label="Carta Mensal (Dez/26)" onClick={closeMobileMenu} />
                     <NavLink href="/dashboard/calculadoras" icon={<Calculator className="w-4 h-4" />} label="Outras Calculadoras" onClick={closeMobileMenu} />
 
                     <span className="text-xs font-semibold text-[var(--arvo-muted)] uppercase tracking-[0.08em] px-3 py-2 mt-4">Apresentação</span>

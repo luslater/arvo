@@ -482,7 +482,7 @@ function blocoImpacto() {
   update();
 }
 
-const BLOCOS = [navegacao, bloco1, bloco2, bloco3, bloco4, bloco5, bloco6, bloco7, blocoImpacto];
+const BLOCOS = [navegacao, bloco1, bloco2, bloco4, bloco5];
 
 export function initCarta(): () => void {
   let vivo = true;
