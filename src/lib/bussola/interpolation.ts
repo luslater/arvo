@@ -108,17 +108,18 @@ export function applyMinimumThreshold(
     threshold: number = 3,
     isOfficial: boolean = false
 ): InterpolatedAsset[] {
-    const applicableAssets = assets.filter(asset => asset.rawWeight >= threshold);
+    const effectiveThreshold = isOfficial ? 0.0001 : threshold;
+    const applicableAssets = assets.filter(asset => asset.rawWeight >= effectiveThreshold);
     const totalApplicableWeight = applicableAssets.reduce((sum, asset) => sum + asset.rawWeight, 0);
 
     return assets.map(asset => {
         let newStatus: AssetStatus = "Fora da carteira";
         let applicableWeight = 0;
 
-        if (asset.rawWeight >= threshold) {
+        if (asset.rawWeight >= effectiveThreshold) {
             applicableWeight = (asset.rawWeight / totalApplicableWeight) * 100;
             newStatus = isOfficial ? "Ativo oficial da carteira" : "Ativo na carteira";
-        } else if (asset.rawWeight > 0 && asset.rawWeight < threshold) {
+        } else if (asset.rawWeight > 0 && asset.rawWeight < effectiveThreshold) {
             applicableWeight = 0;
             newStatus = "Próximo ativo a entrar";
         } else {

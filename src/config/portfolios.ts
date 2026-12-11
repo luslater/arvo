@@ -367,6 +367,39 @@ export const FUNDS_LIBRARY: FundCard[] = [
         "yield12m": "CDI + α",
         "risk": 4,
         "description": "Multimercado Macro"
+    },
+    {
+        "id": "bahia_am_di",
+        "name": "Bahia AM DI",
+        "shortName": "Bahia AM DI",
+        "type": "Renda Fixa",
+        "category": "abrigo",
+        "color": "blue",
+        "yield12m": "~100% CDI",
+        "risk": 1,
+        "description": "Renda Fixa Referenciado DI"
+    },
+    {
+        "id": "mapfre_rf_fif",
+        "name": "MAPFRE RF FIF",
+        "shortName": "MAPFRE RF",
+        "type": "Renda Fixa",
+        "category": "abrigo",
+        "color": "blue",
+        "yield12m": "CDI + α",
+        "risk": 2,
+        "description": "Renda Fixa Crédito Privado"
+    },
+    {
+        "id": "capitania_yield_120",
+        "name": "Capitania Yield 120",
+        "shortName": "Capitânia Yield 120",
+        "type": "Renda Fixa",
+        "category": "abrigo",
+        "color": "blue",
+        "yield12m": "CDI + α",
+        "risk": 2,
+        "description": "Crédito Privado High Grade (IQ)"
     }
 ];
 
@@ -384,19 +417,27 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
         },
         {
             "fundId": "arx_fuji",
-            "weight": 5
-        },
-        {
-            "fundId": "bnp_paribas_rubi",
-            "weight": 5
-        },
-        {
-            "fundId": "ibiuna_credit",
-            "weight": 5
+            "weight": 8
         },
         {
             "fundId": "jgp_corporate",
             "weight": 5
+        },
+        {
+            "fundId": "mapfre_rf_fif",
+            "weight": 3
+        },
+        {
+            "fundId": "bnp_paribas_rubi",
+            "weight": 2
+        },
+        {
+            "fundId": "augme_30_cic",
+            "weight": 1
+        },
+        {
+            "fundId": "bahia_am_di",
+            "weight": 1
         }
     ],
     "ritmo": [
@@ -406,7 +447,7 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
         },
         {
             "fundId": "arx_fuji",
-            "weight": 4
+            "weight": 9
         },
         {
             "fundId": "bnp_paribas_rubi",
@@ -417,32 +458,28 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
             "weight": 4
         },
         {
-            "fundId": "arx_hedge_infra",
-            "weight": 6
+            "fundId": "sparta_deb_inc_fic_incentivados",
+            "weight": 3
         },
         {
-            "fundId": "sparta_deb_inc_fic_incentivados",
-            "weight": 4
+            "fundId": "jgp_corporate",
+            "weight": 2
         },
         {
             "fundId": "verde_am_x60",
-            "weight": 5
-        },
-        {
-            "fundId": "divo11",
-            "weight": 3
+            "weight": 2
         },
         {
             "fundId": "spx_patriot_fif_cic_a_es_rl",
-            "weight": 3
+            "weight": 8
+        },
+        {
+            "fundId": "divo11",
+            "weight": 2
         },
         {
             "fundId": "ivvb11",
-            "weight": 4
-        },
-        {
-            "fundId": "wellington_ventura_advisory",
-            "weight": 3
+            "weight": 6
         }
     ],
     "visao": [
@@ -452,35 +489,35 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
         },
         {
             "fundId": "arx_fuji",
-            "weight": 6
+            "weight": 10
         },
         {
-            "fundId": "ibiuna_credit",
-            "weight": 6
+            "fundId": "jgp_corporate",
+            "weight": 7
         },
         {
             "fundId": "bnp_paribas_rubi",
             "weight": 5
         },
         {
-            "fundId": "arx_hedge_infra",
-            "weight": 6
-        },
-        {
             "fundId": "sparta_deb_inc_fic_incentivados",
             "weight": 5
         },
         {
-            "fundId": "verde_am_x60",
-            "weight": 5
+            "fundId": "ibiuna_credit",
+            "weight": 4
         },
         {
-            "fundId": "divo11",
-            "weight": 5
+            "fundId": "genoa_capital_radar",
+            "weight": 2
         },
         {
             "fundId": "spx_patriot_fif_cic_a_es_rl",
-            "weight": 5
+            "weight": 10
+        },
+        {
+            "fundId": "divo11",
+            "weight": 4
         },
         {
             "fundId": "ivvb11",
@@ -492,10 +529,6 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
         },
         {
             "fundId": "wellington_ventura_advisory",
-            "weight": 4
-        },
-        {
-            "fundId": "wrld11",
             "weight": 3
         }
     ],
@@ -505,32 +538,28 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
             "weight": 20
         },
         {
-            "fundId": "bnp_paribas_rubi",
-            "weight": 5
+            "fundId": "arx_fuji",
+            "weight": 10
         },
         {
-            "fundId": "arx_fuji",
-            "weight": 4
+            "fundId": "bnp_paribas_rubi",
+            "weight": 6
         },
         {
             "fundId": "ibiuna_credit",
-            "weight": 4
-        },
-        {
-            "fundId": "arx_hedge_infra",
-            "weight": 6
+            "weight": 5
         },
         {
             "fundId": "sparta_deb_inc_fic_incentivados",
             "weight": 4
         },
         {
-            "fundId": "kapitalo_kappa",
-            "weight": 4
+            "fundId": "mapfre_rf_fif",
+            "weight": 2
         },
         {
-            "fundId": "kinea_atlas",
-            "weight": 4
+            "fundId": "genoa_capital_radar",
+            "weight": 8
         },
         {
             "fundId": "divo11",
@@ -545,16 +574,12 @@ export const SUGGESTED_ALLOCATIONS_GERAL: Record<StepKey, { fundId: string; weig
             "weight": 10
         },
         {
-            "fundId": "wrld11",
-            "weight": 10
-        },
-        {
             "fundId": "nasd11",
-            "weight": 5
+            "weight": 9
         },
         {
-            "fundId": "wellington_ventura_advisory",
-            "weight": 4
+            "fundId": "wrld11",
+            "weight": 6
         }
     ]
 };
@@ -572,20 +597,28 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 80
         },
         {
-            "fundId": "arx_fuji",
-            "weight": 5
-        },
-        {
-            "fundId": "ibiuna_credit",
-            "weight": 5
-        },
-        {
-            "fundId": "kinea_oportunidade_fim",
-            "weight": 5
+            "fundId": "capitania_yield_120",
+            "weight": 8
         },
         {
             "fundId": "valora_guardian_advisory_fidc_rl",
-            "weight": 5
+            "weight": 4
+        },
+        {
+            "fundId": "arx_fuji",
+            "weight": 2
+        },
+        {
+            "fundId": "augme_30_cic",
+            "weight": 2
+        },
+        {
+            "fundId": "jgp_corporate",
+            "weight": 2
+        },
+        {
+            "fundId": "kinea_oportunidade_fim",
+            "weight": 2
         }
     ],
     "ritmo": [
@@ -598,6 +631,10 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 5
         },
         {
+            "fundId": "arx_hedge_infra",
+            "weight": 4
+        },
+        {
             "fundId": "kinea_oportunidade_fif",
             "weight": 4
         },
@@ -610,8 +647,8 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 3
         },
         {
-            "fundId": "arx_hedge_infra",
-            "weight": 4
+            "fundId": "truxt_long_bias",
+            "weight": 3
         },
         {
             "fundId": "verde_am_x60",
@@ -623,7 +660,7 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
         },
         {
             "fundId": "divo11",
-            "weight": 3
+            "weight": 2
         },
         {
             "fundId": "ivvb11",
@@ -631,7 +668,7 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
         },
         {
             "fundId": "wellington_ventura_advisory",
-            "weight": 4
+            "weight": 2
         }
     ],
     "visao": [
@@ -640,7 +677,15 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 40
         },
         {
+            "fundId": "arx_hedge_infra",
+            "weight": 6
+        },
+        {
             "fundId": "kinea_oportunidade_fif",
+            "weight": 5
+        },
+        {
+            "fundId": "valora_guardian_advisory_fidc_rl",
             "weight": 5
         },
         {
@@ -652,24 +697,16 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 4
         },
         {
-            "fundId": "valora_guardian_advisory_fidc_rl",
-            "weight": 4
-        },
-        {
-            "fundId": "arx_hedge_infra",
-            "weight": 6
-        },
-        {
             "fundId": "sparta_deb_inc_fic_incentivados",
             "weight": 4
         },
         {
-            "fundId": "verde_am_x60",
-            "weight": 6
+            "fundId": "truxt_long_bias",
+            "weight": 7
         },
         {
-            "fundId": "truxt_long_bias",
-            "weight": 4
+            "fundId": "verde_am_x60",
+            "weight": 6
         },
         {
             "fundId": "spx_patriot_fif_cic_a_es_rl",
@@ -677,7 +714,7 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
         },
         {
             "fundId": "divo11",
-            "weight": 4
+            "weight": 3
         },
         {
             "fundId": "ivvb11",
@@ -689,11 +726,7 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
         },
         {
             "fundId": "wellington_ventura_advisory",
-            "weight": 4
-        },
-        {
-            "fundId": "wrld11",
-            "weight": 1
+            "weight": 2
         }
     ],
     "oceano": [
@@ -706,6 +739,10 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 5
         },
         {
+            "fundId": "arx_hedge_infra",
+            "weight": 4
+        },
+        {
             "fundId": "valora_guardian_advisory_fidc_rl",
             "weight": 3
         },
@@ -714,20 +751,12 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 2
         },
         {
-            "fundId": "arx_hedge_infra",
-            "weight": 4
+            "fundId": "verde_am_x60",
+            "weight": 8
         },
         {
             "fundId": "truxt_long_bias",
-            "weight": 6
-        },
-        {
-            "fundId": "verde_am_x60",
-            "weight": 6
-        },
-        {
-            "fundId": "genoa_capital_radar",
-            "weight": 1
+            "weight": 5
         },
         {
             "fundId": "divo11",
@@ -738,20 +767,20 @@ export const SUGGESTED_ALLOCATIONS_IQ: Record<StepKey, { fundId: string; weight:
             "weight": 10
         },
         {
-            "fundId": "wrld11",
-            "weight": 14
-        },
-        {
             "fundId": "ivvb11",
             "weight": 10
         },
         {
-            "fundId": "nasd11",
-            "weight": 5
+            "fundId": "wellington_ventura_advisory",
+            "weight": 10
         },
         {
-            "fundId": "wellington_ventura_advisory",
-            "weight": 4
+            "fundId": "nasd11",
+            "weight": 8
+        },
+        {
+            "fundId": "wrld11",
+            "weight": 5
         }
     ]
 };

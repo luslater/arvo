@@ -132,8 +132,8 @@ const updatedFunds = fundsMeta.map(meta => {
                     const gaveaCol = headers.indexOf('Gavea Macro');
                     v = dados[r][gaveaCol];
                 } else if (meta.name === 'JGP Ecossistema') {
-                    // Cota de nov/2026 ainda não preenchida na planilha: usa CDI do mês como provisório
-                    v = cdi[r - startRow];
+                    // Meses pré-início do fundo (jan/23–fev/24) permanecem 0; nov/26 preenchido via CVM
+                    v = 0;
                 } else {
                     v = 0;
                 }

@@ -25,10 +25,10 @@ interface CarteiraARVO {
 }
 
 const CARTEIRAS_ARVO: CarteiraARVO[] = [
-  { nome: "Abrigo", nominal: 13.1, cdi: 101, vol: 0.5, caixa: 90, cor: "#BFA075" },
-  { nome: "Ritmo", nominal: 13.9, cdi: 109, vol: 1.4, caixa: 74, cor: "#4FA080" },
-  { nome: "Visão", nominal: 14.9, cdi: 118, vol: 3.1, caixa: 50, cor: "#123044" },
-  { nome: "Oceano", nominal: 17.4, cdi: 140, vol: 5.3, caixa: 28, cor: "#2B6E76" }
+  { nome: "Abrigo", nominal: 13.1, cdi: 101, vol: 0.5, caixa: 100, cor: "#BFA075" },
+  { nome: "Ritmo", nominal: 14.6, cdi: 115, vol: 1.8, caixa: 82, cor: "#4FA080" },
+  { nome: "Visão", nominal: 15.9, cdi: 127, vol: 2.8, caixa: 71, cor: "#123044" },
+  { nome: "Oceano", nominal: 17.2, cdi: 140, vol: 4.2, caixa: 47, cor: "#2B6E76" }
 ];
 
 // Formatação oficial conforme padrão ARVO: R$ 20.000,00

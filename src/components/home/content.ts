@@ -95,7 +95,7 @@ export const strategies = {
       text: "Segurança e liquidez. O dinheiro que você pode precisar a qualquer momento.",
       focus: "Liquidez imediata",
       assets: ["Selic", "Renda fixa"],
-      cdi: 101.37,
+      cdi: 102.72,
     },
     {
       id: "ritmo",
@@ -104,8 +104,8 @@ export const strategies = {
       risk: 2,
       text: "O primeiro passo além do básico. Diversificação estruturada em renda fixa e inflação.",
       focus: "Diversificação em renda fixa",
-      assets: ["Renda fixa", "IPCA", "Pré"],
-      cdi: 114.41,
+      assets: ["Renda fixa", "Multimercado", "Ações"],
+      cdi: 115.85,
     },
     {
       id: "visao",
@@ -115,7 +115,7 @@ export const strategies = {
       text: "Mais diversificação para buscar crescimento. Renda fixa com renda variável controlada.",
       focus: "Crescimento com controle",
       assets: ["Inflação", "Ações", "Multimercado"],
-      cdi: 123.82,
+      cdi: 124.59,
     },
     {
       id: "oceano",
@@ -125,7 +125,7 @@ export const strategies = {
       text: "Mais exposição ao longo prazo, para quem aceita oscilações maiores em busca de retorno.",
       focus: "Longo prazo",
       assets: ["Ações", "Multimercados"],
-      cdi: 146.8,
+      cdi: 148.93,
     },
   ],
 };

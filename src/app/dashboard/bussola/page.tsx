@@ -66,7 +66,7 @@ const ASSET_CATALOG: Record<string, { gestora: string; classe: string }> = {
     "Kapitalo Kappa": { gestora: "Kapitalo Investimentos", classe: "Multimercado / Macro" },
     "Kapitalo Zeta": { gestora: "Kapitalo Investimentos", classe: "Multimercado / Macro" },
     "Kinea Atlas": { gestora: "Kinea Investimentos", classe: "Multimercado / Macro" },
-    "Kinea Oportunidade FIF": { gestora: "Kinea Investimentos", classe: "Multimercado / Macro" },
+    "Kinea Oportunidade FIF": { gestora: "Kinea Investimentos", classe: "Renda Fixa / Crédito Privado" },
     "Genoa Capital Radar": { gestora: "Genoa Capital", classe: "Multimercado / Macro" },
     "Legacy Compound": { gestora: "Legacy Capital", classe: "Multimercado / Macro" },
     "Legacy V10": { gestora: "Legacy Capital", classe: "Multimercado / Macro" },
@@ -253,18 +253,23 @@ export default function BussolaPage() {
         { ...getMockLevel("Visão-Oceano"), position: 87.5 },
         { ...getMockLevel("Oceano"), position: 100 }
     ]
-    const { from, to, factorFrom, factorTo } = getRiskInterval(riskPosition, basePortfolios)
-    
     // Detecção de pontos oficiais da planilha com margem de tolerância
-    const isOfficial = riskPosition <= 4 
-        || (riskPosition >= 11 && riskPosition <= 14) 
-        || (riskPosition >= 23 && riskPosition <= 27) 
-        || (riskPosition >= 36 && riskPosition <= 39) 
-        || (riskPosition >= 48 && riskPosition <= 52) 
-        || (riskPosition >= 61 && riskPosition <= 64) 
-        || (riskPosition >= 73 && riskPosition <= 77) 
-        || (riskPosition >= 86 && riskPosition <= 89) 
-        || riskPosition >= 98
+    const officialSnappedPosition = riskPosition <= 4 ? 0
+        : (riskPosition >= 11 && riskPosition <= 14) ? 12.5
+        : (riskPosition >= 23 && riskPosition <= 27) ? 25
+        : (riskPosition >= 36 && riskPosition <= 39) ? 37.5
+        : (riskPosition >= 48 && riskPosition <= 52) ? 50
+        : (riskPosition >= 61 && riskPosition <= 64) ? 62.5
+        : (riskPosition >= 73 && riskPosition <= 77) ? 75
+        : (riskPosition >= 86 && riskPosition <= 89) ? 87.5
+        : riskPosition >= 98 ? 100
+        : null
+
+    const isOfficial = officialSnappedPosition !== null
+    const { from, to, factorFrom, factorTo } = getRiskInterval(
+        officialSnappedPosition ?? riskPosition,
+        basePortfolios
+    )
 
     // Nomenclatura baseada nas 9 carteiras oficiais e interpolações:
     const currentName = riskPosition <= 4

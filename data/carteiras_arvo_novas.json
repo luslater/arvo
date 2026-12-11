@@ -1,7 +1,7 @@
 {
-  "versao": "2026-12-09",
-  "base": "Planilha Oficial, aba Dados (jan/23–nov/26)",
-  "observacao": "Pesos somam 1. Inflação (B5P211) ainda não incluída.",
+  "versao": "2026-12-09 (Caderno Revisão 2)",
+  "base": "Planilha Oficial, aba Dados (jan/23–nov/26) + Correções CVM/BC 09dez",
+  "observacao": "27 carteiras do Caderno de Alocação / Revisão 2 (Carteiras_Arvo_Alocacao_por_Classe.pdf). Pesos somam 1.",
   "carteiras": [
     {
       "familia": "Geral Light",
@@ -13,11 +13,11 @@
         {
           "ativo": "Tesouro Selic / Fundo Simples",
           "classe": "Pós-fixado (Selic)",
-          "peso": 1.0
+          "peso": 1
         }
       ],
       "asset_allocation": {
-        "Pós-fixado (Selic)": 1.0,
+        "Pós-fixado (Selic)": 1,
         "Crédito CDI (baixa vol.)": 0,
         "Crédito de maior risco": 0,
         "Inflação": 0,
@@ -61,7 +61,7 @@
       "nivel": 3,
       "perfil": "Abrigo",
       "nome_planilha": "Geral | Máximo Histórico | Abrigo | R$30 mil",
-      "alterada": false,
+      "alterada": true,
       "ativos": [
         {
           "ativo": "Tesouro Selic / Fundo Simples",
@@ -71,22 +71,32 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "BNP Paribas Rubi",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Ibiuna Credit",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.1
         },
         {
           "ativo": "JGP Corporate",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.05
+        },
+        {
+          "ativo": "Bahia AM DI",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
+        },
+        {
+          "ativo": "BNP Paribas Rubi",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.01
+        },
+        {
+          "ativo": "Ibiuna Credit",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.01
+        },
+        {
+          "ativo": "MAPFRE RF FIF",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.01
         }
       ],
       "asset_allocation": {
@@ -115,22 +125,17 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.08
+          "peso": 0.1
         },
         {
           "ativo": "BNP Paribas Rubi",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.08
-        },
-        {
-          "ativo": "Ibiuna Credit",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.07
+          "peso": 0.1
         },
         {
           "ativo": "JGP Corporate",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.07
+          "peso": 0.1
         }
       ],
       "asset_allocation": {
@@ -157,9 +162,9 @@
           "peso": 0.6
         },
         {
-          "ativo": "BNP Paribas Rubi",
+          "ativo": "JGP Corporate",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
+          "peso": 0.1
         },
         {
           "ativo": "ARX Fuji",
@@ -167,55 +172,50 @@
           "peso": 0.04
         },
         {
-          "ativo": "Sparta Deb Inc FIC Incentivados",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Augme 30 CIC",
           "classe": "Crédito de maior risco",
           "peso": 0.03
         },
         {
-          "ativo": "Trend Pre Fixado",
-          "classe": "Prefixado",
+          "ativo": "BNP Paribas Rubi",
+          "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.03
         },
         {
-          "ativo": "Kapitalo Kappa",
+          "ativo": "Sparta Deb Inc FIC Incentivados",
+          "classe": "Crédito de maior risco",
+          "peso": 0.03
+        },
+        {
+          "ativo": "Genoa Capital Radar",
           "classe": "Multimercado",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Kinea Atlas",
-          "classe": "Multimercado",
-          "peso": 0.03
-        },
-        {
-          "ativo": "DIVO11",
-          "classe": "Ações Brasil",
-          "peso": 0.03
-        },
-        {
-          "ativo": "Wellington Ventura Advisory",
-          "classe": "Ações internacionais",
           "peso": 0.04
+        },
+        {
+          "ativo": "SPX Patriot FIF CIC Ações RL",
+          "classe": "Ações Brasil",
+          "peso": 0.07
         },
         {
           "ativo": "IVVB11",
           "classe": "Ações internacionais",
-          "peso": 0.03
+          "peso": 0.04
+        },
+        {
+          "ativo": "Wellington Ventura Advisory",
+          "classe": "Ações internacionais",
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.6,
-        "Crédito CDI (baixa vol.)": 0.1,
-        "Crédito de maior risco": 0.09,
+        "Crédito CDI (baixa vol.)": 0.17,
+        "Crédito de maior risco": 0.06,
         "Inflação": 0,
-        "Prefixado": 0.03,
-        "Multimercado": 0.08,
-        "Ações Brasil": 0.03,
-        "Ações internacionais": 0.07
+        "Prefixado": 0,
+        "Multimercado": 0.04,
+        "Ações Brasil": 0.07,
+        "Ações internacionais": 0.06
       }
     },
     {
@@ -233,7 +233,7 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.08
+          "peso": 0.1
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -243,7 +243,7 @@
         {
           "ativo": "ARX Hedge Infra",
           "classe": "Crédito de maior risco",
-          "peso": 0.06
+          "peso": 0.02
         },
         {
           "ativo": "Kinea Atlas",
@@ -251,30 +251,35 @@
           "peso": 0.06
         },
         {
-          "ativo": "Genoa Capital Radar",
-          "classe": "Multimercado",
-          "peso": 0.04
-        },
-        {
           "ativo": "Hix Capital HS FIA",
           "classe": "Ações Brasil",
-          "peso": 0.1
+          "peso": 0.08
+        },
+        {
+          "ativo": "SPX Patriot FIF CIC Ações RL",
+          "classe": "Ações Brasil",
+          "peso": 0.06
         },
         {
           "ativo": "IVVB11",
           "classe": "Ações internacionais",
           "peso": 0.1
+        },
+        {
+          "ativo": "WRLD11",
+          "classe": "Ações internacionais",
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.5,
-        "Crédito CDI (baixa vol.)": 0.14,
-        "Crédito de maior risco": 0.06,
+        "Crédito CDI (baixa vol.)": 0.16,
+        "Crédito de maior risco": 0.02,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.1,
-        "Ações Brasil": 0.1,
-        "Ações internacionais": 0.1
+        "Multimercado": 0.06,
+        "Ações Brasil": 0.14,
+        "Ações internacionais": 0.12
       }
     },
     {
@@ -290,6 +295,16 @@
           "peso": 0.4
         },
         {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.08
+        },
+        {
+          "ativo": "Sparta Deb Inc FIC Incentivados",
+          "classe": "Crédito de maior risco",
+          "peso": 0.08
+        },
+        {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.07
@@ -297,47 +312,22 @@
         {
           "ativo": "BNP Paribas Rubi",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Sparta Deb Inc FIC Incentivados",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Kinea Deb Incentivadas",
-          "classe": "Crédito de maior risco",
           "peso": 0.03
-        },
-        {
-          "ativo": "Trend Pre Fixado",
-          "classe": "Prefixado",
-          "peso": 0.03
-        },
-        {
-          "ativo": "Kapitalo Kappa",
-          "classe": "Multimercado",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Kinea Atlas",
-          "classe": "Multimercado",
-          "peso": 0.06
         },
         {
           "ativo": "Genoa Capital Radar",
           "classe": "Multimercado",
-          "peso": 0.02
+          "peso": 0.1
+        },
+        {
+          "ativo": "SPX Patriot FIF CIC Ações RL",
+          "classe": "Ações Brasil",
+          "peso": 0.07
         },
         {
           "ativo": "Hix Capital HS FIA",
           "classe": "Ações Brasil",
           "peso": 0.05
-        },
-        {
-          "ativo": "DIVO11",
-          "classe": "Ações Brasil",
-          "peso": 0.03
         },
         {
           "ativo": "IVVB11",
@@ -352,30 +342,25 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.01
+          "peso": 0.03
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.4,
-        "Crédito CDI (baixa vol.)": 0.12,
-        "Crédito de maior risco": 0.09,
+        "Crédito CDI (baixa vol.)": 0.18,
+        "Crédito de maior risco": 0.08,
         "Inflação": 0,
-        "Prefixado": 0.03,
-        "Multimercado": 0.14,
-        "Ações Brasil": 0.08,
-        "Ações internacionais": 0.14
+        "Prefixado": 0,
+        "Multimercado": 0.1,
+        "Ações Brasil": 0.12,
+        "Ações internacionais": 0.12
       }
     },
     {
       "familia": "Geral Light",
       "nivel": 8,
       "perfil": "Visão–Oceano",
-      "nome_planilha": "Geral | Robustez 360 | Visão-Oceano | R$30 mil",
+      "nome_planilha": "Geral | Máximo Histórico | Visão-Oceano | R$30 mil",
       "alterada": true,
       "ativos": [
         {
@@ -384,24 +369,24 @@
           "peso": 0.3
         },
         {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.09
+        },
+        {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.08
+          "peso": 0.07
         },
         {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Kapitalo Kappa",
-          "classe": "Multimercado",
-          "peso": 0.06
+          "peso": 0.02
         },
         {
           "ativo": "Genoa Capital Radar",
           "classe": "Multimercado",
-          "peso": 0.04
+          "peso": 0.1
         },
         {
           "ativo": "DIVO11",
@@ -419,30 +404,25 @@
           "peso": 0.1
         },
         {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.07
-        },
-        {
           "ativo": "NASD11",
           "classe": "Ações internacionais",
-          "peso": 0.05
+          "peso": 0.06
         },
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.06
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.3,
-        "Crédito CDI (baixa vol.)": 0.08,
-        "Crédito de maior risco": 0.06,
+        "Crédito CDI (baixa vol.)": 0.16,
+        "Crédito de maior risco": 0.02,
         "Inflação": 0,
         "Prefixado": 0,
         "Multimercado": 0.1,
         "Ações Brasil": 0.2,
-        "Ações internacionais": 0.26
+        "Ações internacionais": 0.22
       }
     },
     {
@@ -458,9 +438,14 @@
           "peso": 0.2
         },
         {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.1
+        },
+        {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
+          "peso": 0.06
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -470,32 +455,22 @@
         {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
-          "peso": 0.04
+          "peso": 0.02
         },
         {
-          "ativo": "Kinea Deb Incentivadas",
-          "classe": "Crédito de maior risco",
-          "peso": 0.03
+          "ativo": "Genoa Capital Radar",
+          "classe": "Multimercado",
+          "peso": 0.1
         },
         {
-          "ativo": "Trend Pre Fixado",
-          "classe": "Prefixado",
+          "ativo": "Kinea Atlas",
+          "classe": "Multimercado",
           "peso": 0.03
         },
         {
           "ativo": "Kapitalo Kappa",
           "classe": "Multimercado",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Kinea Atlas",
-          "classe": "Multimercado",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Dahlia Total Return",
-          "classe": "Multimercado",
-          "peso": 0.03
+          "peso": 0.02
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
@@ -513,30 +488,30 @@
           "peso": 0.1
         },
         {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.09
-        },
-        {
           "ativo": "NASD11",
           "classe": "Ações internacionais",
-          "peso": 0.05
+          "peso": 0.08
         },
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.03
+        },
+        {
+          "ativo": "WRLD11",
+          "classe": "Ações internacionais",
+          "peso": 0.03
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.2,
-        "Crédito CDI (baixa vol.)": 0.08,
-        "Crédito de maior risco": 0.07,
+        "Crédito CDI (baixa vol.)": 0.2,
+        "Crédito de maior risco": 0.02,
         "Inflação": 0,
-        "Prefixado": 0.03,
+        "Prefixado": 0,
         "Multimercado": 0.15,
         "Ações Brasil": 0.19,
-        "Ações internacionais": 0.28
+        "Ações internacionais": 0.24
       }
     },
     {
@@ -549,11 +524,11 @@
         {
           "ativo": "Tesouro Selic / Fundo Simples",
           "classe": "Pós-fixado (Selic)",
-          "peso": 1.0
+          "peso": 1
         }
       ],
       "asset_allocation": {
-        "Pós-fixado (Selic)": 1.0,
+        "Pós-fixado (Selic)": 1,
         "Crédito CDI (baixa vol.)": 0,
         "Crédito de maior risco": 0,
         "Inflação": 0,
@@ -607,28 +582,38 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "BNP Paribas Rubi",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Ibiuna Credit",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.08
         },
         {
           "ativo": "JGP Corporate",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.05
+        },
+        {
+          "ativo": "MAPFRE RF FIF",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.03
+        },
+        {
+          "ativo": "BNP Paribas Rubi",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
+        },
+        {
+          "ativo": "Augme 30 CIC",
+          "classe": "Crédito de maior risco",
+          "peso": 0.01
+        },
+        {
+          "ativo": "Bahia AM DI",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.01
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.8,
-        "Crédito CDI (baixa vol.)": 0.2,
-        "Crédito de maior risco": 0,
+        "Crédito CDI (baixa vol.)": 0.19,
+        "Crédito de maior risco": 0.01,
         "Inflação": 0,
         "Prefixado": 0,
         "Multimercado": 0,
@@ -651,7 +636,12 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.08
+          "peso": 0.1
+        },
+        {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.1
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -659,14 +649,9 @@
           "peso": 0.08
         },
         {
-          "ativo": "Ibiuna Credit",
+          "ativo": "MAPFRE RF FIF",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.07
-        },
-        {
-          "ativo": "JGP Corporate",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.07
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
@@ -695,7 +680,7 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
+          "peso": 0.09
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -708,50 +693,45 @@
           "peso": 0.04
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
-          "peso": 0.04
+          "peso": 0.03
+        },
+        {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
         },
         {
           "ativo": "Verde AM X60",
           "classe": "Multimercado",
-          "peso": 0.05
-        },
-        {
-          "ativo": "DIVO11",
-          "classe": "Ações Brasil",
-          "peso": 0.03
+          "peso": 0.02
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
           "classe": "Ações Brasil",
-          "peso": 0.03
+          "peso": 0.08
+        },
+        {
+          "ativo": "DIVO11",
+          "classe": "Ações Brasil",
+          "peso": 0.02
         },
         {
           "ativo": "IVVB11",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "Wellington Ventura Advisory",
-          "classe": "Ações internacionais",
-          "peso": 0.03
+          "peso": 0.06
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.6,
-        "Crédito CDI (baixa vol.)": 0.12,
-        "Crédito de maior risco": 0.1,
+        "Crédito CDI (baixa vol.)": 0.19,
+        "Crédito de maior risco": 0.03,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.05,
-        "Ações Brasil": 0.06,
-        "Ações internacionais": 0.07
+        "Multimercado": 0.02,
+        "Ações Brasil": 0.1,
+        "Ações internacionais": 0.06
       }
     },
     {
@@ -769,12 +749,17 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.08
+        },
+        {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.08
         },
         {
           "ativo": "BNP Paribas Rubi",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.04
         },
         {
           "ativo": "Ibiuna Credit",
@@ -782,24 +767,19 @@
           "peso": 0.04
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
-          "peso": 0.04
+          "peso": 0.02
         },
         {
           "ativo": "Verde AM X60",
           "classe": "Multimercado",
-          "peso": 0.06
+          "peso": 0.03
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
           "classe": "Ações Brasil",
-          "peso": 0.05
+          "peso": 0.09
         },
         {
           "ativo": "DIVO11",
@@ -814,23 +794,18 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.01
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.5,
-        "Crédito CDI (baixa vol.)": 0.14,
-        "Crédito de maior risco": 0.1,
+        "Crédito CDI (baixa vol.)": 0.24,
+        "Crédito de maior risco": 0.02,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.06,
-        "Ações Brasil": 0.09,
-        "Ações internacionais": 0.11
+        "Multimercado": 0.03,
+        "Ações Brasil": 0.13,
+        "Ações internacionais": 0.08
       }
     },
     {
@@ -848,12 +823,12 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
+          "peso": 0.1
         },
         {
-          "ativo": "Ibiuna Credit",
+          "ativo": "JGP Corporate",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
+          "peso": 0.07
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -861,29 +836,29 @@
           "peso": 0.05
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
           "peso": 0.05
         },
         {
-          "ativo": "Verde AM X60",
-          "classe": "Multimercado",
-          "peso": 0.05
+          "ativo": "Ibiuna Credit",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.04
         },
         {
-          "ativo": "DIVO11",
-          "classe": "Ações Brasil",
-          "peso": 0.05
+          "ativo": "Genoa Capital Radar",
+          "classe": "Multimercado",
+          "peso": 0.02
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
           "classe": "Ações Brasil",
-          "peso": 0.05
+          "peso": 0.1
+        },
+        {
+          "ativo": "DIVO11",
+          "classe": "Ações Brasil",
+          "peso": 0.04
         },
         {
           "ativo": "IVVB11",
@@ -898,23 +873,18 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
           "peso": 0.03
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.4,
-        "Crédito CDI (baixa vol.)": 0.17,
-        "Crédito de maior risco": 0.11,
+        "Crédito CDI (baixa vol.)": 0.26,
+        "Crédito de maior risco": 0.05,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.05,
-        "Ações Brasil": 0.1,
-        "Ações internacionais": 0.17
+        "Multimercado": 0.02,
+        "Ações Brasil": 0.14,
+        "Ações internacionais": 0.13
       }
     },
     {
@@ -930,14 +900,14 @@
           "peso": 0.3
         },
         {
-          "ativo": "BNP Paribas Rubi",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
-        },
-        {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.1
+        },
+        {
+          "ativo": "BNP Paribas Rubi",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.1
         },
         {
           "ativo": "Ibiuna Credit",
@@ -945,32 +915,27 @@
           "peso": 0.04
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
-          "peso": 0.05
+          "peso": 0.04
         },
         {
-          "ativo": "Kinea Atlas",
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
+        },
+        {
+          "ativo": "Genoa Capital Radar",
           "classe": "Multimercado",
           "peso": 0.04
         },
         {
-          "ativo": "Kapitalo Kappa",
-          "classe": "Multimercado",
-          "peso": 0.02
+          "ativo": "SPX Patriot FIF CIC Ações RL",
+          "classe": "Ações Brasil",
+          "peso": 0.1
         },
         {
           "ativo": "DIVO11",
-          "classe": "Ações Brasil",
-          "peso": 0.08
-        },
-        {
-          "ativo": "SPX Patriot FIF CIC Ações RL",
           "classe": "Ações Brasil",
           "peso": 0.08
         },
@@ -980,30 +945,30 @@
           "peso": 0.07
         },
         {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.06
-        },
-        {
           "ativo": "NASD11",
           "classe": "Ações internacionais",
-          "peso": 0.05
+          "peso": 0.07
         },
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.02
+        },
+        {
+          "ativo": "WRLD11",
+          "classe": "Ações internacionais",
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.3,
-        "Crédito CDI (baixa vol.)": 0.15,
-        "Crédito de maior risco": 0.11,
+        "Crédito CDI (baixa vol.)": 0.26,
+        "Crédito de maior risco": 0.04,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.06,
-        "Ações Brasil": 0.16,
-        "Ações internacionais": 0.22
+        "Multimercado": 0.04,
+        "Ações Brasil": 0.18,
+        "Ações internacionais": 0.18
       }
     },
     {
@@ -1019,24 +984,19 @@
           "peso": 0.2
         },
         {
-          "ativo": "BNP Paribas Rubi",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
+          "peso": 0.1
+        },
+        {
+          "ativo": "BNP Paribas Rubi",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.06
         },
         {
           "ativo": "Ibiuna Credit",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
-        },
-        {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
+          "peso": 0.05
         },
         {
           "ativo": "Sparta Deb Inc FIC Incentivados",
@@ -1044,14 +1004,14 @@
           "peso": 0.04
         },
         {
-          "ativo": "Kapitalo Kappa",
-          "classe": "Multimercado",
-          "peso": 0.04
+          "ativo": "MAPFRE RF FIF",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
         },
         {
-          "ativo": "Kinea Atlas",
+          "ativo": "Genoa Capital Radar",
           "classe": "Multimercado",
-          "peso": 0.04
+          "peso": 0.08
         },
         {
           "ativo": "DIVO11",
@@ -1069,30 +1029,25 @@
           "peso": 0.1
         },
         {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.1
-        },
-        {
           "ativo": "NASD11",
           "classe": "Ações internacionais",
-          "peso": 0.05
+          "peso": 0.09
         },
         {
-          "ativo": "Wellington Ventura Advisory",
+          "ativo": "WRLD11",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.06
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.2,
-        "Crédito CDI (baixa vol.)": 0.13,
-        "Crédito de maior risco": 0.1,
+        "Crédito CDI (baixa vol.)": 0.23,
+        "Crédito de maior risco": 0.04,
         "Inflação": 0,
         "Prefixado": 0,
         "Multimercado": 0.08,
         "Ações Brasil": 0.2,
-        "Ações internacionais": 0.29
+        "Ações internacionais": 0.25
       }
     },
     {
@@ -1105,11 +1060,11 @@
         {
           "ativo": "Tesouro Selic / Fundo Simples",
           "classe": "Pós-fixado (Selic)",
-          "peso": 1.0
+          "peso": 1
         }
       ],
       "asset_allocation": {
-        "Pós-fixado (Selic)": 1.0,
+        "Pós-fixado (Selic)": 1,
         "Crédito CDI (baixa vol.)": 0,
         "Crédito de maior risco": 0,
         "Inflação": 0,
@@ -1166,30 +1121,40 @@
           "peso": 0.8
         },
         {
-          "ativo": "ARX Fuji",
+          "ativo": "Capitania Yield 120",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Ibiuna Credit",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
-        },
-        {
-          "ativo": "Kinea Oportunidade FIM",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.08
         },
         {
           "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.05
+          "peso": 0.04
+        },
+        {
+          "ativo": "ARX Fuji",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
+        },
+        {
+          "ativo": "Augme 30 CIC",
+          "classe": "Crédito de maior risco",
+          "peso": 0.02
+        },
+        {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
+        },
+        {
+          "ativo": "Kinea Oportunidade FIM",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.8,
-        "Crédito CDI (baixa vol.)": 0.2,
-        "Crédito de maior risco": 0,
+        "Crédito CDI (baixa vol.)": 0.18,
+        "Crédito de maior risco": 0.02,
         "Inflação": 0,
         "Prefixado": 0,
         "Multimercado": 0,
@@ -1210,29 +1175,29 @@
           "peso": 0.7
         },
         {
-          "ativo": "ARX Fuji",
+          "ativo": "Capitania Yield 120",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Ibiuna Credit",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
-        },
-        {
-          "ativo": "JGP Corporate",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Kinea Oportunidade FIM",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
+          "peso": 0.1
         },
         {
           "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.06
+          "peso": 0.09
+        },
+        {
+          "ativo": "ARX Fuji",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.05
+        },
+        {
+          "ativo": "Kinea Oportunidade FIM",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.04
+        },
+        {
+          "ativo": "JGP Corporate",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
@@ -1251,7 +1216,7 @@
       "nivel": 5,
       "perfil": "Ritmo",
       "nome_planilha": "IQ | Robustez 360 | Ritmo | R$100 mil",
-      "alterada": false,
+      "alterada": true,
       "ativos": [
         {
           "ativo": "Tesouro Selic / Fundo Simples",
@@ -1264,6 +1229,11 @@
           "peso": 0.05
         },
         {
+          "ativo": "ARX Hedge Infra",
+          "classe": "Crédito de maior risco",
+          "peso": 0.04
+        },
+        {
           "ativo": "Kinea Oportunidade FIF",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.04
@@ -1279,9 +1249,9 @@
           "peso": 0.03
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.04
+          "ativo": "Truxt Long Bias",
+          "classe": "Multimercado",
+          "peso": 0.03
         },
         {
           "ativo": "Verde AM X60",
@@ -1296,7 +1266,7 @@
         {
           "ativo": "DIVO11",
           "classe": "Ações Brasil",
-          "peso": 0.03
+          "peso": 0.02
         },
         {
           "ativo": "IVVB11",
@@ -1306,7 +1276,7 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
@@ -1315,9 +1285,9 @@
         "Crédito de maior risco": 0.04,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.03,
-        "Ações Brasil": 0.09,
-        "Ações internacionais": 0.09
+        "Multimercado": 0.06,
+        "Ações Brasil": 0.08,
+        "Ações internacionais": 0.07
       }
     },
     {
@@ -1325,7 +1295,7 @@
       "nivel": 6,
       "perfil": "Ritmo–Visão",
       "nome_planilha": "IQ | Robustez 360 | Ritmo-Visão | R$100 mil",
-      "alterada": false,
+      "alterada": true,
       "ativos": [
         {
           "ativo": "Tesouro Selic / Fundo Simples",
@@ -1335,6 +1305,11 @@
         {
           "ativo": "ARX Fuji",
           "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.05
+        },
+        {
+          "ativo": "ARX Hedge Infra",
+          "classe": "Crédito de maior risco",
           "peso": 0.05
         },
         {
@@ -1353,24 +1328,24 @@
           "peso": 0.04
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.05
-        },
-        {
           "ativo": "Verde AM X60",
           "classe": "Multimercado",
           "peso": 0.06
         },
         {
-          "ativo": "DIVO11",
-          "classe": "Ações Brasil",
+          "ativo": "Truxt Long Bias",
+          "classe": "Multimercado",
           "peso": 0.04
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
           "classe": "Ações Brasil",
-          "peso": 0.04
+          "peso": 0.06
+        },
+        {
+          "ativo": "DIVO11",
+          "classe": "Ações Brasil",
+          "peso": 0.02
         },
         {
           "ativo": "IVVB11",
@@ -1381,11 +1356,6 @@
           "ativo": "NASD11",
           "classe": "Ações internacionais",
           "peso": 0.04
-        },
-        {
-          "ativo": "Wellington Ventura Advisory",
-          "classe": "Ações internacionais",
-          "peso": 0.04
         }
       ],
       "asset_allocation": {
@@ -1394,9 +1364,9 @@
         "Crédito de maior risco": 0.05,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.06,
+        "Multimercado": 0.1,
         "Ações Brasil": 0.08,
-        "Ações internacionais": 0.12
+        "Ações internacionais": 0.08
       }
     },
     {
@@ -1412,7 +1382,17 @@
           "peso": 0.4
         },
         {
+          "ativo": "ARX Hedge Infra",
+          "classe": "Crédito de maior risco",
+          "peso": 0.06
+        },
+        {
           "ativo": "Kinea Oportunidade FIF",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.05
+        },
+        {
+          "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.05
         },
@@ -1427,29 +1407,19 @@
           "peso": 0.04
         },
         {
-          "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
-          "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
-        },
-        {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
           "ativo": "Sparta Deb Inc FIC Incentivados",
           "classe": "Crédito de maior risco",
           "peso": 0.04
         },
         {
+          "ativo": "Truxt Long Bias",
+          "classe": "Multimercado",
+          "peso": 0.07
+        },
+        {
           "ativo": "Verde AM X60",
           "classe": "Multimercado",
           "peso": 0.06
-        },
-        {
-          "ativo": "Truxt Long Bias",
-          "classe": "Multimercado",
-          "peso": 0.04
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
@@ -1459,7 +1429,7 @@
         {
           "ativo": "DIVO11",
           "classe": "Ações Brasil",
-          "peso": 0.04
+          "peso": 0.03
         },
         {
           "ativo": "IVVB11",
@@ -1474,23 +1444,18 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.01
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.4,
-        "Crédito CDI (baixa vol.)": 0.17,
+        "Crédito CDI (baixa vol.)": 0.18,
         "Crédito de maior risco": 0.1,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.1,
-        "Ações Brasil": 0.1,
-        "Ações internacionais": 0.13
+        "Multimercado": 0.13,
+        "Ações Brasil": 0.09,
+        "Ações internacionais": 0.1
       }
     },
     {
@@ -1506,14 +1471,19 @@
           "peso": 0.3
         },
         {
-          "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
-          "classe": "Crédito CDI (baixa vol.)",
+          "ativo": "ARX Hedge Infra",
+          "classe": "Crédito de maior risco",
+          "peso": 0.07
+        },
+        {
+          "ativo": "Sparta Deb Inc FIC Incentivados",
+          "classe": "Crédito de maior risco",
           "peso": 0.05
         },
         {
-          "ativo": "ARX Fuji",
+          "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
           "classe": "Crédito CDI (baixa vol.)",
-          "peso": 0.04
+          "peso": 0.05
         },
         {
           "ativo": "BNP Paribas Rubi",
@@ -1531,24 +1501,19 @@
           "peso": 0.04
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Sparta Deb Inc FIC Incentivados",
-          "classe": "Crédito de maior risco",
-          "peso": 0.05
+          "ativo": "ARX Fuji",
+          "classe": "Crédito CDI (baixa vol.)",
+          "peso": 0.03
         },
         {
           "ativo": "Truxt Long Bias",
           "classe": "Multimercado",
-          "peso": 0.06
+          "peso": 0.08
         },
         {
           "ativo": "Verde AM X60",
           "classe": "Multimercado",
-          "peso": 0.06
+          "peso": 0.07
         },
         {
           "ativo": "SPX Patriot FIF CIC Ações RL",
@@ -1573,23 +1538,18 @@
         {
           "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
-          "peso": 0.04
-        },
-        {
-          "ativo": "WRLD11",
-          "classe": "Ações internacionais",
-          "peso": 0.01
+          "peso": 0.02
         }
       ],
       "asset_allocation": {
         "Pós-fixado (Selic)": 0.3,
-        "Crédito CDI (baixa vol.)": 0.21,
-        "Crédito de maior risco": 0.11,
+        "Crédito CDI (baixa vol.)": 0.2,
+        "Crédito de maior risco": 0.12,
         "Inflação": 0,
         "Prefixado": 0,
-        "Multimercado": 0.12,
+        "Multimercado": 0.15,
         "Ações Brasil": 0.12,
-        "Ações internacionais": 0.14
+        "Ações internacionais": 0.11
       }
     },
     {
@@ -1597,7 +1557,7 @@
       "nivel": 9,
       "perfil": "Oceano",
       "nome_planilha": "IQ | Robustez 360 | Oceano | R$100 mil",
-      "alterada": true,
+      "alterada": false,
       "ativos": [
         {
           "ativo": "Tesouro Selic / Fundo Simples",
@@ -1610,6 +1570,11 @@
           "peso": 0.05
         },
         {
+          "ativo": "ARX Hedge Infra",
+          "classe": "Crédito de maior risco",
+          "peso": 0.04
+        },
+        {
           "ativo": "VALORA GUARDIAN ADVISORY FIDC – RL",
           "classe": "Crédito CDI (baixa vol.)",
           "peso": 0.03
@@ -1620,24 +1585,14 @@
           "peso": 0.02
         },
         {
-          "ativo": "ARX Hedge Infra",
-          "classe": "Crédito de maior risco",
-          "peso": 0.04
+          "ativo": "Verde AM X60",
+          "classe": "Multimercado",
+          "peso": 0.08
         },
         {
           "ativo": "Truxt Long Bias",
           "classe": "Multimercado",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Verde AM X60",
-          "classe": "Multimercado",
-          "peso": 0.06
-        },
-        {
-          "ativo": "Genoa Capital Radar",
-          "classe": "Multimercado",
-          "peso": 0.01
+          "peso": 0.05
         },
         {
           "ativo": "DIVO11",
@@ -1650,24 +1605,24 @@
           "peso": 0.1
         },
         {
-          "ativo": "WRLD11",
+          "ativo": "IVVB11",
           "classe": "Ações internacionais",
-          "peso": 0.14
+          "peso": 0.1
         },
         {
-          "ativo": "IVVB11",
+          "ativo": "Wellington Ventura Advisory",
           "classe": "Ações internacionais",
           "peso": 0.1
         },
         {
           "ativo": "NASD11",
           "classe": "Ações internacionais",
-          "peso": 0.05
+          "peso": 0.08
         },
         {
-          "ativo": "Wellington Ventura Advisory",
+          "ativo": "WRLD11",
           "classe": "Ações internacionais",
-          "peso": 0.04
+          "peso": 0.05
         }
       ],
       "asset_allocation": {

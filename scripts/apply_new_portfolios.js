@@ -67,6 +67,18 @@ const EXTRA_FUNDS = {
     'Genoa Capital Radar': {
         shortName: 'Genoa Radar', type: 'Multimercado', category: 'visao', color: 'amber',
         yield12m: 'CDI + α', risk: 4, description: 'Multimercado Macro'
+    },
+    'Bahia AM DI': {
+        shortName: 'Bahia AM DI', type: 'Renda Fixa', category: 'abrigo', color: 'blue',
+        yield12m: '~100% CDI', risk: 1, description: 'Renda Fixa Referenciado DI'
+    },
+    'MAPFRE RF FIF': {
+        shortName: 'MAPFRE RF', type: 'Renda Fixa', category: 'abrigo', color: 'blue',
+        yield12m: 'CDI + α', risk: 2, description: 'Renda Fixa Crédito Privado'
+    },
+    'Capitania Yield 120': {
+        shortName: 'Capitânia Yield 120', type: 'Renda Fixa', category: 'abrigo', color: 'blue',
+        yield12m: 'CDI + α', risk: 2, description: 'Crédito Privado High Grade (IQ)'
     }
 };
 novas.carteiras.forEach(c => c.ativos.forEach(a => {
