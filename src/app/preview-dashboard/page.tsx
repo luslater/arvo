@@ -149,7 +149,7 @@ export default function PreviewDashboardPage() {
           padding: 16px;
           min-height: 100vh;
           color: var(--text-primary);
-          font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+          font-family: var(--arvo-font-display), ui-sans-serif, system-ui, sans-serif;
           font-size: 14.5px;
           line-height: 1.5;
           -webkit-font-smoothing: antialiased;
@@ -164,7 +164,7 @@ export default function PreviewDashboardPage() {
         }
 
         .ui-mono {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           text-transform: uppercase;
           letter-spacing: 0.06em;
         }

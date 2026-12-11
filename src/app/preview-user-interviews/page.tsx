@@ -59,7 +59,7 @@ export default function PreviewUserInterviewsPage() {
           background: #e8e4db;
           padding: 24px 36px;
           color: var(--text-primary);
-          font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+          font-family: var(--arvo-font-display), ui-sans-serif, system-ui, sans-serif;
           font-size: 16px;
           line-height: 1.5;
           min-height: 100vh;
@@ -94,7 +94,7 @@ export default function PreviewUserInterviewsPage() {
         }
         
         .ui-mono {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           text-transform: uppercase;
           letter-spacing: 0.06em;
         }
@@ -205,7 +205,7 @@ export default function PreviewUserInterviewsPage() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 11.5px;
           font-weight: 600;
           color: var(--deep-teal);
@@ -247,7 +247,7 @@ export default function PreviewUserInterviewsPage() {
           align-items: center;
           flex-wrap: wrap;
           gap: 20px;
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 12px;
           color: var(--text-secondary);
           text-transform: uppercase;
@@ -300,7 +300,7 @@ export default function PreviewUserInterviewsPage() {
           background: transparent;
           border: none;
           color: var(--text-muted);
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 11.5px;
           font-weight: 600;
           padding: 5px 12px;
@@ -352,7 +352,7 @@ export default function PreviewUserInterviewsPage() {
           border-color: var(--deep-teal);
         }
         .ui-pf-tag {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 11px;
           color: var(--deep-teal);
           font-weight: 600;

@@ -79,7 +79,7 @@ export function ContributionModal({ userAssets, userProfile, className, onTransa
                 </DialogTrigger>
                 <DialogContent className="sm:max-w-[600px] bg-white">
                     <DialogHeader>
-                        <DialogTitle className="text-2xl font-light text-center">
+                        <DialogTitle className="text-2xl font-normal text-center">
                             {type === "INVEST" ? "💰 Investir Mais" : "🏦 Sacar Dinheiro"}
                         </DialogTitle>
                     </DialogHeader>
@@ -110,7 +110,7 @@ export function ContributionModal({ userAssets, userProfile, className, onTransa
                                 value={amount}
                                 onChange={setAmount}
                                 placeholder="R$ 0,00"
-                                className="w-full px-4 py-4 text-2xl font-light text-center border border-gray-200 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent"
+                                className="w-full px-4 py-4 text-2xl font-normal text-center border border-gray-200 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent"
                             />
                         </div>
 

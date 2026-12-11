@@ -120,20 +120,20 @@ function Curve({ series, target, nominal = false }: { series: { name: string; co
       {[0, 0.25, 0.5, 0.75, 1].map(t => (
         <g key={t}>
           <line x1="82" x2="798" y1={y(max * t)} y2={y(max * t)} stroke="rgba(14, 21, 17, 0.08)" strokeDasharray="4 4" />
-          <text x="72" y={y(max * t) + 4} textAnchor="end" className="fill-stone-400 font-sans text-[11px]">
+          <text x="72" y={y(max * t) + 4} textAnchor="end" className="fill-stone-400 font-sans text-xs">
             {new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(max * t)}
           </text>
         </g>
       ))}
       {[0, 10, 20, 30, 40].map(t => (
-        <text key={t} x={82 + (t / 40) * 716} y="268" textAnchor="middle" className="fill-stone-400 font-sans text-[11px]">
+        <text key={t} x={82 + (t / 40) * 716} y="268" textAnchor="middle" className="fill-stone-400 font-sans text-xs">
           {t} anos
         </text>
       ))}
       {!nominal && (
         <>
           <line x1="82" x2="798" y1={y(target)} y2={y(target)} stroke="#C08A34" strokeDasharray="6 4" strokeWidth="1.5" />
-          <text x="794" y={y(target) - 8} textAnchor="end" className="fill-[#C08A34] font-sans text-[11px] font-medium">
+          <text x="794" y={y(target) - 8} textAnchor="end" className="fill-[#C08A34] font-sans text-xs font-medium">
             Meta em reais de hoje ({new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 }).format(target)})
           </text>
         </>
@@ -499,7 +499,7 @@ export default function Diagnostic() {
           background: #e8e4db;
           padding: 24px 36px;
           color: var(--text-primary);
-          font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+          font-family: var(--arvo-font-display), ui-sans-serif, system-ui, sans-serif;
           font-size: 16px;
           line-height: 1.5;
           min-height: 100vh;
@@ -533,7 +533,7 @@ export default function Diagnostic() {
         }
         
         .ui-mono {
-          font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+          font-family: var(--arvo-font-display), ui-sans-serif, system-ui, sans-serif;
           letter-spacing: 0.04em;
         }
 
@@ -604,7 +604,7 @@ export default function Diagnostic() {
           display: flex;
           align-items: center;
           gap: 10px;
-          font-family: var(--font-sans), 'Plus Jakarta Sans', sans-serif;
+          font-family: var(--font-sans), var(--arvo-font-display), sans-serif;
           font-weight: 700;
           font-size: 20px;
           color: #2B6E76 !important;
@@ -620,7 +620,7 @@ export default function Diagnostic() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 11px;
           font-weight: 600;
           color: var(--deep-teal);
@@ -694,17 +694,17 @@ export default function Diagnostic() {
               {/* Stepper de progresso */}
               <div className="flex items-center justify-center gap-3 text-xs text-stone-500 mb-8 font-medium">
                 <span className="flex items-center gap-1.5 text-stone-400">
-                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-[11px]">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-xs">✓</span>
                   1. Simulação Inicial
                 </span>
                 <span className="text-stone-300">→</span>
                 <span className="flex items-center gap-1.5 text-[#2B6E76] font-bold">
-                  <span className="w-5 h-5 rounded-full bg-[#2B6E76] text-white flex items-center justify-center text-[11px]">2</span>
+                  <span className="w-5 h-5 rounded-full bg-[#2B6E76] text-white flex items-center justify-center text-xs">2</span>
                   2. Preencher Dados
                 </span>
                 <span className="text-stone-300">→</span>
                 <span className="flex items-center gap-1.5 text-stone-400">
-                  <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-[11px]">3</span>
+                  <span className="w-5 h-5 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-xs">3</span>
                   3. Relatório Completo & PDF
                 </span>
               </div>
@@ -727,7 +727,7 @@ export default function Diagnostic() {
               {/* CARD DE RESUMO DO CENÁRIO CONFIGURADO NA HOME */}
               <div className="bg-[#FAF7F0] border border-stone-300/80 rounded-2xl p-5 mb-8 shadow-sm">
                 <div className="flex items-center justify-between border-b border-stone-200/80 pb-3 mb-4">
-                  <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">
                     Cenário configurado no simulador
                   </span>
                   <Link
@@ -740,7 +740,7 @@ export default function Diagnostic() {
 
                 <div className="grid grid-cols-3 gap-3 text-center mb-3">
                   <div className="bg-white/90 p-3 rounded-xl border border-stone-200/60">
-                    <span className="block text-[10px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
+                    <span className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">
                       Patrimônio Hoje
                     </span>
                     <strong className="text-sm sm:text-base font-semibold text-[#123044]">
@@ -748,7 +748,7 @@ export default function Diagnostic() {
                     </strong>
                   </div>
                   <div className="bg-white/90 p-3 rounded-xl border border-stone-200/60">
-                    <span className="block text-[10px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
+                    <span className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">
                       Aporte Mensal
                     </span>
                     <strong className="text-sm sm:text-base font-semibold text-[#123044]">
@@ -756,11 +756,11 @@ export default function Diagnostic() {
                     </strong>
                   </div>
                   <div className="bg-white/90 p-3 rounded-xl border border-stone-200/60">
-                    <span className="block text-[10px] font-semibold text-stone-500 uppercase tracking-wider mb-1">
+                    <span className="block text-xs font-semibold text-stone-500 uppercase tracking-wider mb-1">
                       Renda Alvo
                     </span>
                     <strong className="text-sm sm:text-base font-semibold text-[#2B6E76]">
-                      {money(input.income)}<span className="text-[10px] font-normal text-stone-400">/mês</span>
+                      {money(input.income)}<span className="text-xs font-normal text-stone-400">/mês</span>
                     </strong>
                   </div>
                 </div>
@@ -935,7 +935,7 @@ export default function Diagnostic() {
                     ✓
                   </div>
                   <div>
-                    <div className="text-[11px] text-stone-500 uppercase tracking-wider">Relatório Gerado para</div>
+                    <div className="text-xs text-stone-500 uppercase tracking-wider">Relatório Gerado para</div>
                     <div className="text-sm font-bold text-[#123044]">{leadForm.name || 'Titular'}</div>
                   </div>
                 </div>
@@ -987,7 +987,7 @@ export default function Diagnostic() {
                         <span className="ui-eyebrow-dot"></span>
                         <span>SIMULAÇÃO E PREMISSAS DO PLANEJAMENTO</span>
                       </div>
-                      <h2 className="ui-serif text-3xl sm:text-4xl text-[#123044] font-light leading-tight">
+                      <h2 className="ui-serif text-3xl sm:text-4xl text-[#123044] font-normal leading-tight">
                         Em quanto tempo você quer<br />
                         <i className="text-[#2B6E76] font-normal">atingir sua independência financeira?</i>
                       </h2>
@@ -997,7 +997,7 @@ export default function Diagnostic() {
                     </div>
 
                     <div className="shrink-0 flex items-center gap-2 bg-white/90 backdrop-blur-xs px-3.5 py-1.5 rounded-full border border-stone-200/90 text-xs shadow-xs">
-                      <span className="w-2 h-2 rounded-full bg-[#1F674F]" />
+                      <span className="w-2 h-2 rounded-full bg-[#2B6E76]" />
                       <span className="text-stone-600 font-medium">Sincronizado ao vivo</span>
                     </div>
                   </div>
@@ -1009,7 +1009,7 @@ export default function Diagnostic() {
                         <Target size={14} className="text-[#2B6E76]" />
                         <span>Passo 1: Compare o Prazo das Carteiras Modelo</span>
                       </span>
-                      <span className="text-[11px] text-stone-500 hidden sm:inline">
+                      <span className="text-xs text-stone-500 hidden sm:inline">
                         Selecione cada carteira para comparar o horizonte até a meta
                       </span>
                     </div>
@@ -1020,20 +1020,20 @@ export default function Diagnostic() {
                       <div className="bg-[#F4F1EA] border border-stone-200/90 rounded-2xl p-4 flex flex-col justify-between opacity-90 hover:opacity-100 transition relative">
                         <div>
                           <div className="flex items-center justify-between mb-2">
-                            <span className="text-[9.5px] font-semibold uppercase tracking-wider text-stone-500 bg-stone-200/70 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-200/70 px-2 py-0.5 rounded-full">
                               Referência de Mercado
                             </span>
                           </div>
                           <h4 className="ui-serif font-bold text-sm text-stone-700 mb-0.5">
                             Banco Tradicional
                           </h4>
-                          <span className="text-[11px] text-stone-500 block mb-2">
+                          <span className="text-xs text-stone-500 block mb-2">
                             Poupança / CDB Balcão (~2,5% real a.a.)
                           </span>
                         </div>
 
                         <div className="pt-2.5 border-t border-stone-200/80">
-                          <span className="text-[10px] uppercase text-stone-400 block font-medium">Tempo até a meta:</span>
+                          <span className="text-xs uppercase text-stone-400 block font-medium">Tempo até a meta:</span>
                           <strong className="text-base font-semibold text-stone-600 block">
                             {duration(benchmarkProj.months)}
                           </strong>
@@ -1063,12 +1063,12 @@ export default function Diagnostic() {
                           >
                             {/* Badges de destaque discretos e elegantes */}
                             {d.badge === 'MAIS ESCOLHIDA' && (
-                              <div className="absolute -top-2.5 right-3 bg-[#1F674F] text-white text-[9.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                              <div className="absolute -top-2.5 right-3 bg-[#2B6E76] text-white text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                                 <Sparkles size={10} /> Mais Escolhida
                               </div>
                             )}
                             {d.badge === 'MÁXIMA VELOCIDADE' && (
-                              <div className="absolute -top-2.5 right-3 bg-[#C08A34] text-white text-[9.5px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                              <div className="absolute -top-2.5 right-3 bg-[#C08A34] text-white text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
                                 Maior Retorno
                               </div>
                             )}
@@ -1078,17 +1078,17 @@ export default function Diagnostic() {
                                 <span className="ui-serif text-sm font-bold text-[#123044]">
                                   Carteira {d.name}
                                 </span>
-                                <span className="text-[10.5px] px-2 py-0.5 rounded bg-[#E8F1ED] text-[#1F674F] font-semibold">
+                                <span className="text-xs px-2 py-0.5 rounded bg-[#E8F1ED] text-[#2B6E76] font-semibold">
                                   {pct(d.rate)} real a.a.
                                 </span>
                               </div>
-                              <span className="text-[11px] block mb-3 text-stone-500">
+                              <span className="text-xs block mb-3 text-stone-500">
                                 {d.profileLabel}
                               </span>
                             </div>
 
                             <div className="pt-2.5 border-t border-stone-100">
-                              <span className="text-[10px] uppercase block text-stone-400 font-medium">
+                              <span className="text-xs uppercase block text-stone-400 font-medium">
                                 Meta alcançada em:
                               </span>
                               <strong className="text-lg font-semibold block text-[#123044] tracking-tight">
@@ -1100,7 +1100,7 @@ export default function Diagnostic() {
 
                               {/* Selo de anos economizados */}
                               {d.yearsSaved > 0 && (
-                                <div className="mt-2.5 py-1 px-2 rounded-lg text-[11px] font-semibold flex items-center gap-1 bg-[#E8F1ED] text-[#1F674F]">
+                                <div className="mt-2.5 py-1 px-2 rounded-lg text-xs font-semibold flex items-center gap-1 bg-[#E8F1ED] text-[#2B6E76]">
                                   <span>Economiza {d.yearsSaved} anos vs banco</span>
                                 </div>
                               )}
@@ -1113,7 +1113,7 @@ export default function Diagnostic() {
                   </div>
 
                   {/* 2. O PLACAR DA CONQUISTA (HERO IMPACT CARD EM ESTILO EDITORIAL ARVO) */}
-                  <div className="bg-[#FBFAF5] p-6 sm:p-8 rounded-3xl relative overflow-hidden border border-stone-200/90 shadow-sm">
+                  <div className="bg-[#FBFAF5] p-6 sm:p-8 rounded-[16px] relative overflow-hidden border border-stone-200/90 shadow-sm">
                     <div className="relative z-10 space-y-6">
                       
                       {/* Linha 1: Métricas de Alto Impacto */}
@@ -1121,11 +1121,11 @@ export default function Diagnostic() {
                         
                         {/* Métrica 1: Ano da Conquista */}
                         <div>
-                          <span className="text-[11px] font-semibold uppercase tracking-wider block mb-1 text-[#2B6E76]">
+                          <span className="text-xs font-semibold uppercase tracking-wider block mb-1 text-[#2B6E76]">
                             ANO DA SUA INDEPENDÊNCIA
                           </span>
                           <div className="flex items-baseline gap-2">
-                            <strong className="text-4xl sm:text-5xl font-light text-[#123044] tracking-tight">
+                            <strong className="text-4xl sm:text-5xl font-normal text-[#123044] tracking-tight">
                               {activePortfolioData.targetYear ?? '2060+'}
                             </strong>
                             <span className="text-xs sm:text-sm text-stone-500 font-normal">
@@ -1139,11 +1139,11 @@ export default function Diagnostic() {
 
                         {/* Métrica 2: Diferença no Horizonte (Estilo Editorial ARVO) */}
                         <div className="bg-[#E8F1ED] rounded-2xl p-4 sm:p-5 border border-[#C2DDD0]">
-                          <span className="text-[11px] font-semibold uppercase tracking-wider block mb-1 text-[#1F674F]">
+                          <span className="text-xs font-semibold uppercase tracking-wider block mb-1 text-[#2B6E76]">
                             DIFERENÇA ESTIMADA DE PRAZO
                           </span>
-                          <div className="flex items-baseline gap-1.5 text-[#1F674F]">
-                            <strong className="text-3xl sm:text-4xl font-light tracking-tight">
+                          <div className="flex items-baseline gap-1.5 text-[#2B6E76]">
+                            <strong className="text-3xl sm:text-4xl font-normal tracking-tight">
                               {activePortfolioData.yearsSaved > 0 ? activePortfolioData.yearsSaved : 0}
                             </strong>
                             <span className="text-sm sm:text-base font-medium">anos a menos</span>
@@ -1155,10 +1155,10 @@ export default function Diagnostic() {
 
                         {/* Métrica 3: Renda & Patrimônio */}
                         <div>
-                          <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                          <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                             PATRIMÔNIO & RENDA FUTURA
                           </span>
-                          <strong className="text-2xl sm:text-3xl font-light text-[#123044] block tracking-tight">
+                          <strong className="text-2xl sm:text-3xl font-normal text-[#123044] block tracking-tight">
                             {money(base.target)}
                           </strong>
                           <span className="text-xs text-stone-600 mt-1.5 block">
@@ -1174,7 +1174,7 @@ export default function Diagnostic() {
                           <span className="font-semibold text-stone-700">
                             Comparativo de tempo até a meta:
                           </span>
-                          <span className="font-semibold text-[#1F674F] text-xs">
+                          <span className="font-semibold text-[#2B6E76] text-xs">
                             {activePortfolioData.yearsSaved > 0 
                               ? `${activePortfolioData.yearsSaved} anos de antecipação com a ARVO`
                               : 'Meta calculada'}
@@ -1202,8 +1202,8 @@ export default function Diagnostic() {
                               <span>Hoje ({new Date().getFullYear()})</span>
                             </div>
 
-                            <div className="flex items-center gap-1.5 font-semibold text-[#1F674F]">
-                              <span className="w-2.5 h-2.5 rounded-full bg-[#1F674F]" />
+                            <div className="flex items-center gap-1.5 font-semibold text-[#2B6E76]">
+                              <span className="w-2.5 h-2.5 rounded-full bg-[#2B6E76]" />
                               <span>Meta ARVO ({activePortfolioData.targetYear})</span>
                             </div>
 
@@ -1235,14 +1235,14 @@ export default function Diagnostic() {
                   </div>
 
                   {/* 3. SLIDERS & CONTROLES FINANCEIROS (ESTILO EDITORIAL ARVO) */}
-                  <div className="bg-white border border-stone-300/80 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+                  <div className="bg-white border border-stone-300/80 rounded-[16px] p-6 sm:p-8 shadow-sm space-y-6">
                     
                     <div className="flex items-center justify-between border-b border-stone-200 pb-3">
                       <span className="text-xs font-semibold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
                         <SlidersHorizontal size={14} className="text-[#2B6E76]" />
                         <span>Passo 2: Ajuste as Premissas do Seu Planejamento</span>
                       </span>
-                      <span className="text-[11px] text-stone-500 font-medium hidden sm:inline">
+                      <span className="text-xs text-stone-500 font-medium hidden sm:inline">
                         Arraste ou use os botões rápidos
                       </span>
                     </div>
@@ -1279,7 +1279,7 @@ export default function Diagnostic() {
 
                         {/* Chips de Aporte Extra */}
                         <div className="pt-2">
-                          <span className="text-[11px] font-semibold text-stone-600 block mb-1.5">
+                          <span className="text-xs font-semibold text-stone-600 block mb-1.5">
                             Simular aporte mensal adicional:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -1288,7 +1288,7 @@ export default function Diagnostic() {
                                 key={val}
                                 type="button"
                                 onClick={() => addMonthly(val)}
-                                className="text-xs bg-white hover:bg-[#E8F1ED] text-stone-700 hover:text-[#1F674F] border border-stone-200 hover:border-[#1F674F]/40 font-medium py-1 px-2.5 rounded-lg transition active:scale-95 shadow-xs flex items-center gap-1"
+                                className="text-xs bg-white hover:bg-[#E8F1ED] text-stone-700 hover:text-[#2B6E76] border border-stone-200 hover:border-[#2B6E76]/40 font-medium py-1 px-2.5 rounded-lg transition active:scale-95 shadow-xs flex items-center gap-1"
                               >
                                 <span>+{money(val)}</span>
                               </button>
@@ -1327,7 +1327,7 @@ export default function Diagnostic() {
 
                         {/* Quick Chips para Patrimônio */}
                         <div className="pt-2">
-                          <span className="text-[11px] font-semibold text-stone-600 block mb-1.5">
+                          <span className="text-xs font-semibold text-stone-600 block mb-1.5">
                             Atalhos rápidos:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -1384,7 +1384,7 @@ export default function Diagnostic() {
 
                         {/* Quick Chips para Renda */}
                         <div className="pt-2">
-                          <span className="text-[11px] font-semibold text-stone-600 block mb-1.5">
+                          <span className="text-xs font-semibold text-stone-600 block mb-1.5">
                             Renda pretendida:
                           </span>
                           <div className="flex flex-wrap gap-1.5">
@@ -1423,7 +1423,7 @@ export default function Diagnostic() {
                               }`}
                             >
                               <span>IPCA (5,14% a.a.)</span>
-                              <span className="block text-[10px] opacity-80 font-normal">Consumo familiar</span>
+                              <span className="block text-xs opacity-80 font-normal">Consumo familiar</span>
                             </button>
 
                             <button
@@ -1436,7 +1436,7 @@ export default function Diagnostic() {
                               }`}
                             >
                               <span>IGP-M (7,02% a.a.)</span>
-                              <span className="block text-[10px] opacity-80 font-normal">Aluguel / Atacado</span>
+                              <span className="block text-xs opacity-80 font-normal">Aluguel / Atacado</span>
                             </button>
                           </div>
                         </div>
@@ -1452,7 +1452,7 @@ export default function Diagnostic() {
                             <span>Reajustar aportes pela inflação ao ano</span>
                           </label>
 
-                          <span className="text-[11px] text-stone-500">
+                          <span className="text-xs text-stone-500">
                             Regra: <strong>{withdrawalMode === 'fixed' ? '4% a.a.' : `${pct(realRate)}`}</strong>
                           </span>
                         </div>
@@ -1492,28 +1492,28 @@ export default function Diagnostic() {
                 {/* 3 Métricas do Titular */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                   <div className="bg-[#FBFAF5] border border-stone-200/80 p-5 rounded-2xl">
-                    <span className="text-[10.5px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                       SEU PATRIMÔNIO HOJE
                     </span>
-                    <strong className="text-2xl sm:text-3xl font-light text-[#123044] tracking-tight">
+                    <strong className="text-2xl sm:text-3xl font-normal text-[#123044] tracking-tight">
                       {money(input.initial)}
                     </strong>
                   </div>
 
                   <div className="bg-[#FBFAF5] border border-stone-200/80 p-5 rounded-2xl">
-                    <span className="text-[10.5px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                       SEU APORTE MENSAL
                     </span>
-                    <strong className="text-2xl sm:text-3xl font-light text-[#123044] tracking-tight">
+                    <strong className="text-2xl sm:text-3xl font-normal text-[#123044] tracking-tight">
                       {money(input.monthly)}
                     </strong>
                   </div>
 
                   <div className="bg-[#FBFAF5] border border-stone-200/80 p-5 rounded-2xl">
-                    <span className="text-[10.5px] font-semibold text-[#2B6E76] uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider block mb-1">
                       RENDA MENSAL DESEJADA
                     </span>
-                    <strong className="text-2xl sm:text-3xl font-light text-[#2B6E76] tracking-tight">
+                    <strong className="text-2xl sm:text-3xl font-normal text-[#2B6E76] tracking-tight">
                       {money(input.income)}
                     </strong>
                     <span className="block text-xs text-stone-400 mt-1">em poder de compra de hoje</span>
@@ -1524,7 +1524,7 @@ export default function Diagnostic() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Card 1: Meta de Patrimônio */}
                   <div className="bg-[#FBFAF5] border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden border-t-4 border-t-[#2B6E76]">
-                    <span className="text-[11px] font-semibold text-[#2B6E76] uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-semibold text-[#2B6E76] uppercase tracking-wider block mb-2">
                       META DE PATRIMÔNIO NECESSÁRIO
                     </span>
                     <strong className="ui-serif text-3xl sm:text-4xl font-normal text-[#123044] tracking-tight block mb-2">
@@ -1537,7 +1537,7 @@ export default function Diagnostic() {
 
                   {/* Card 2: Prazo Condicional */}
                   <div className="bg-[#FBFAF5] border border-stone-200/90 rounded-2xl p-6 sm:p-8 shadow-xs relative overflow-hidden border-t-4 border-t-[#4FA080]">
-                    <span className="text-[11px] font-semibold text-[#4FA080] uppercase tracking-wider block mb-2">
+                    <span className="text-xs font-semibold text-[#4FA080] uppercase tracking-wider block mb-2">
                       {selected ? selected.name : 'Referência'} · {pct(realRate)} REAIS A.A.
                     </span>
                     <strong className="ui-serif text-3xl sm:text-4xl font-normal text-[#123044] tracking-tight block mb-2">
@@ -1549,7 +1549,7 @@ export default function Diagnostic() {
                   </div>
                 </div>
 
-                <p className="text-[11px] text-stone-500 mt-4 leading-relaxed">
+                <p className="text-xs text-stone-500 mt-4 leading-relaxed">
                   💡 Simulação educativa de acumulação patrimonial. A regra dos 4% é uma convenção de planejamento que não garante renda vitalícia. Custos de corretagem e tributação exclusiva não deduzidos.
                 </p>
               </div>
@@ -1575,33 +1575,33 @@ export default function Diagnostic() {
                 {/* 3 Métricas para 20 anos */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 bg-white/70 p-4 sm:p-5 rounded-2xl border border-stone-200">
                   <div>
-                    <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                       PATRIMÔNIO EM 20 ANOS
                     </span>
-                    <strong className="text-xl sm:text-2xl font-light text-[#123044] block">
+                    <strong className="text-xl sm:text-2xl font-normal text-[#123044] block">
                       {money(p20.nominal)}
                     </strong>
-                    <span className="text-[11px] text-stone-400">valor nominal (moeda do futuro)</span>
+                    <span className="text-xs text-stone-400">valor nominal (moeda do futuro)</span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                       PODER DE COMPRA EQUIVALENTE
                     </span>
-                    <strong className="text-xl sm:text-2xl font-light text-[#2B6E76] block">
+                    <strong className="text-xl sm:text-2xl font-normal text-[#2B6E76] block">
                       {money(p20.real)}
                     </strong>
-                    <span className="text-[11px] text-stone-400">em reais de hoje</span>
+                    <span className="text-xs text-stone-400">em reais de hoje</span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-semibold text-stone-500 uppercase tracking-wider block mb-1">
+                    <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider block mb-1">
                       RETIRADA MENSAL ESTIMADA
                     </span>
-                    <strong className="text-xl sm:text-2xl font-light text-[#123044] block">
+                    <strong className="text-xl sm:text-2xl font-normal text-[#123044] block">
                       {money(p20.real * input.withdrawal / 12)}
                     </strong>
-                    <span className="text-[11px] text-stone-400">com regra de {pct(input.withdrawal)} a.a.</span>
+                    <span className="text-xs text-stone-400">com regra de {pct(input.withdrawal)} a.a.</span>
                   </div>
                 </div>
 
@@ -1645,7 +1645,7 @@ export default function Diagnostic() {
                   </table>
                 </div>
 
-                <p className="text-[11px] text-stone-400">
+                <p className="text-xs text-stone-400">
                   Premissas: retorno real de {pct(realRate)} a.a., aportes corrigidos mensalmente pelo IPCA de {pct(input.inflation)} a.a.
                 </p>
               </div>
@@ -1813,7 +1813,7 @@ export default function Diagnostic() {
             <section className="py-12 no-print" id="assinatura">
               <div className="ui-wrap">
                 <div 
-                  className="bg-[#FBFAF5] border-2 border-[#2B6E76] rounded-3xl p-8 sm:p-12 relative overflow-hidden shadow-sm"
+                  className="bg-[#FBFAF5] border-2 border-[#2B6E76] rounded-[16px] p-8 sm:p-12 relative overflow-hidden shadow-sm"
                 >
                   <div className="max-w-2xl relative z-10 space-y-4">
                     <span 

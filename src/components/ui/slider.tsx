@@ -24,7 +24,7 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
 
         return (
             <div className={cn("relative flex items-center w-full h-9", className)}>
-                <div className="relative w-full h-[4px] rounded-full bg-[#E3E7E9] overflow-hidden">
+                <div className="relative w-full h-[4px] rounded-full bg-[var(--arvo-slider-track)] overflow-hidden">
                     <div
                         className="absolute h-full bg-[var(--arvo-primary)] rounded-full"
                         style={{ width: `${percentage}%` }}
@@ -48,7 +48,7 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
                     aria-valuenow={value[0]}
                     aria-valuemin={min}
                     aria-valuemax={max}
-                    className="absolute w-[22px] h-[22px] rounded-full bg-[var(--arvo-surface)] border-2 border-[var(--arvo-primary)] shadow-[0_2px_6px_rgba(18,48,68,0.12)] pointer-events-none"
+                    className="absolute w-[22px] h-[22px] rounded-full bg-[var(--arvo-surface)] border-2 border-[var(--arvo-primary)] shadow-[var(--arvo-shadow-thumb)] pointer-events-none"
                     style={{ left: `calc(${percentage}% - 11px)` }}
                 />
             </div>

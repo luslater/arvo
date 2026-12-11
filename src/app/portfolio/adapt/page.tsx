@@ -154,7 +154,7 @@ export default function AdaptPortfolioPage() {
 
                 {/* Title */}
                 <div className="text-center space-y-2">
-                    <h1 className="text-3xl font-light">Adaptar Minha Carteira</h1>
+                    <h1 className="text-3xl font-normal">Adaptar Minha Carteira</h1>
                     <p className="text-gray-600  text-sm">
                         Arraste os ativos para adicionar à sua carteira atual
                     </p>

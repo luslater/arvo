@@ -36,7 +36,7 @@ function AnimatedHero() {
                         </Link>
                     </div>
                     <div className="flex gap-4 flex-col">
-                        <h1 className="text-5xl md:text-7xl max-w-4xl tracking-tighter text-center font-light leading-tight">
+                        <h1 className="text-5xl md:text-7xl max-w-4xl tracking-tighter text-center font-normal leading-tight">
                             <span className="text-gray-900">Seu patrimônio</span>
                             <span className="relative flex w-full justify-center overflow-hidden text-center md:pb-4 md:pt-1 min-h-[1.2em]">
                                 &nbsp;
@@ -64,7 +64,7 @@ function AnimatedHero() {
                             </span>
                         </h1>
 
-                        <p className="text-lg md:text-2xl leading-relaxed tracking-tight text-gray-600 max-w-2xl text-center mx-auto font-light">
+                        <p className="text-lg md:text-2xl leading-relaxed tracking-tight text-gray-600 max-w-2xl text-center mx-auto font-normal">
                             Assessoria de investimentos independente e sem conflitos de interesse.
                             Recomendações baseadas exclusivamente no que é melhor para você.
                         </p>

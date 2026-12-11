@@ -96,7 +96,7 @@ function LoginForm() {
                             <ArvoLogo height={28} color="#123044" />
                         </Link>
                     </div>
-                    <CardTitle className="text-2xl font-light">Entrar</CardTitle>
+                    <CardTitle className="text-2xl font-normal">Entrar</CardTitle>
                     <CardDescription className="text-center">
                         Acesse sua conta para continuar
                     </CardDescription>

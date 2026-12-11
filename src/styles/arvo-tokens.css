@@ -1,5 +1,5 @@
 /* ARVO — Fonte única de tokens de design (site público + área logada).
- * Referência: plano-antigravity-site-arvo.md (Fase 0) e arvo-home-v2.html.
+ * Referência: plano-mestre-antigravity-arvo.md (Fase 0) e arvo-home-v2.html.
  */
 
 :root {
@@ -11,6 +11,9 @@
   --arvo-surface: #FFFFFF;
   --arvo-line: #DDE1E3;
   --arvo-line-soft: #EEF0F1;
+  --arvo-line-hover: #B9C3C7;
+  --arvo-slider-track: #E3E7E9;
+  --arvo-chart-grid: #E6EAEC;
 
   /* Texto */
   --arvo-ink: #123044;
@@ -61,6 +64,8 @@
   --arvo-radius-pill: 999px;
   --arvo-shadow: 0 1px 2px rgba(18, 48, 68, 0.04), 0 8px 24px rgba(18, 48, 68, 0.06);
   --arvo-shadow-nav: 0 6px 24px rgba(18, 48, 68, 0.06);
+  --arvo-shadow-control: 0 1px 2px rgba(18, 48, 68, 0.08);
+  --arvo-shadow-thumb: 0 2px 6px rgba(18, 48, 68, 0.12);
 }
 
 /* Utilitários globais de tipografia e marca */
@@ -127,13 +132,13 @@ input[type="range"].arvo-range {
 input[type="range"].arvo-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--arvo-primary) var(--p, 0%), #E3E7E9 var(--p, 0%));
+  background: linear-gradient(90deg, var(--arvo-primary) var(--p, 0%), var(--arvo-slider-track) var(--p, 0%));
 }
 
 input[type="range"].arvo-range::-moz-range-track {
   height: 4px;
   border-radius: 2px;
-  background: #E3E7E9;
+  background: var(--arvo-slider-track);
 }
 
 input[type="range"].arvo-range::-moz-range-progress {
@@ -150,7 +155,7 @@ input[type="range"].arvo-range::-webkit-slider-thumb {
   background: var(--arvo-surface);
   border: 2px solid var(--arvo-primary);
   margin-top: -9px;
-  box-shadow: 0 2px 6px rgba(18, 48, 68, 0.12);
+  box-shadow: var(--arvo-shadow-thumb);
 }
 
 input[type="range"].arvo-range::-moz-range-thumb {

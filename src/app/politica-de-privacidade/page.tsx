@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function PoliticaPrivacidadePage() {
     return (
-        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] font-sans selection:bg-[#1f674f]/15">
+        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] font-sans selection:bg-[#2B6E76]/15">
             {/* Header */}
             <header className="border-b border-[#e4e0d7]/70 bg-[#fffdf8]/90 backdrop-blur-md sticky top-0 z-30">
                 <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -30,12 +30,12 @@ export default function PoliticaPrivacidadePage() {
             <main className="max-w-4xl mx-auto px-6 py-12 space-y-10">
                 {/* Title Section */}
                 <div className="space-y-4 text-left">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#1f674f] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#2B6E76] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Conformidade LGPD (Lei nº 13.709/2018)
                     </div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-[#123044] leading-tight">
-                        Política de <span className="font-serif italic font-normal text-[#1f674f]">Privacidade e Proteção de Dados</span>
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#123044] leading-tight">
+                        Política de <span className="font-serif italic font-normal text-[#2B6E76]">Privacidade e Proteção de Dados</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-[#667085]">
                         Última atualização: Agosto de 2026 · Versão 2.0
@@ -43,7 +43,7 @@ export default function PoliticaPrivacidadePage() {
                 </div>
 
                 {/* Opening Intro */}
-                <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e4e0d7] shadow-sm space-y-4 text-[#344054] text-base leading-relaxed">
+                <div className="p-6 sm:p-8 rounded-[16px] bg-white border border-[#e4e0d7] shadow-sm space-y-4 text-[#344054] text-base leading-relaxed">
                     <p className="font-medium text-[#123044] text-lg">
                         A sua vida financeira contém algumas das informações mais importantes sobre você.
                     </p>
@@ -63,28 +63,28 @@ export default function PoliticaPrivacidadePage() {
                     <h2 className="text-xs uppercase font-bold tracking-widest text-[#8d97a5]">Nossos compromissos</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="p-6 rounded-2xl bg-white border border-[#e4e0d7] space-y-2">
-                            <Eye className="w-5 h-5 text-[#1f674f]" />
+                            <Eye className="w-5 h-5 text-[#2B6E76]" />
                             <h3 className="font-bold text-sm text-[#123044]">Seus dados não são nosso produto</h3>
                             <p className="text-xs text-[#667085] leading-relaxed">
                                 O modelo de negócio da ARVO não é baseado na venda ou comercialização de dados pessoais. Não vendemos, alugamos ou comercializamos seus dados pessoais com bancos, corretoras, gestoras, anunciantes ou outras empresas.
                             </p>
                         </div>
                         <div className="p-6 rounded-2xl bg-white border border-[#e4e0d7] space-y-2">
-                            <FileText className="w-5 h-5 text-[#1f674f]" />
+                            <FileText className="w-5 h-5 text-[#2B6E76]" />
                             <h3 className="font-bold text-sm text-[#123044]">Coletamos somente o necessário</h3>
                             <p className="text-xs text-[#667085] leading-relaxed">
                                 Buscamos limitar a coleta de informações ao que é efetivamente necessário para funcionamento da plataforma, segurança, planejamento financeiro e prestação dos serviços contratados.
                             </p>
                         </div>
                         <div className="p-6 rounded-2xl bg-white border border-[#e4e0d7] space-y-2">
-                            <Lock className="w-5 h-5 text-[#1f674f]" />
+                            <Lock className="w-5 h-5 text-[#2B6E76]" />
                             <h3 className="font-bold text-sm text-[#123044]">Segurança desde a concepção</h3>
                             <p className="text-xs text-[#667085] leading-relaxed">
                                 A ARVO busca incorporar privacidade e segurança desde a criação de novas funcionalidades, adotando controles de acesso, segregação de informações, proteção das comunicações e registro de eventos relevantes.
                             </p>
                         </div>
                         <div className="p-6 rounded-2xl bg-white border border-[#e4e0d7] space-y-2">
-                            <CheckCircle2 className="w-5 h-5 text-[#1f674f]" />
+                            <CheckCircle2 className="w-5 h-5 text-[#2B6E76]" />
                             <h3 className="font-bold text-sm text-[#123044]">Você tem controle</h3>
                             <p className="text-xs text-[#667085] leading-relaxed">
                                 Você poderá solicitar acesso, correção, informações sobre compartilhamento, portabilidade, oposição ou exclusão dos seus dados, conforme aplicável e observadas as hipóteses legais de conservação.
@@ -94,7 +94,7 @@ export default function PoliticaPrivacidadePage() {
                 </div>
 
                 {/* Complete Detailed Sections */}
-                <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#e4e0d7] shadow-sm space-y-10 text-sm sm:text-base leading-relaxed text-[#344054]">
+                <div className="bg-white rounded-[16px] p-8 sm:p-12 border border-[#e4e0d7] shadow-sm space-y-10 text-sm sm:text-base leading-relaxed text-[#344054]">
                     
                     {/* 1. Quem é responsável */}
                     <section className="space-y-3">
@@ -106,8 +106,8 @@ export default function PoliticaPrivacidadePage() {
                         </p>
                         <div className="p-4 rounded-2xl bg-[#fcfaf7] border border-[#e4e0d7] space-y-1 text-sm">
                             <p><strong>Nome comercial:</strong> ARVO / Meu Arvo</p>
-                            <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#1f674f] font-semibold underline">meuarvo.com.br</a></p>
-                            <p><strong>Canal de Privacidade:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#1f674f] font-semibold underline">privacidade@meuarvo.com.br</a></p>
+                            <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">meuarvo.com.br</a></p>
+                            <p><strong>Canal de Privacidade:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">privacidade@meuarvo.com.br</a></p>
                         </div>
                         <p>
                             Nesta Política, utilizaremos simplesmente o termo “ARVO”. Quando a ARVO determina as finalidades e os meios essenciais de tratamento dos seus dados pessoais, atua como <strong>Controladora</strong>. Empresas contratadas para executar determinadas atividades em nome da ARVO poderão atuar como <strong>Operadoras</strong>, observadas as obrigações contratuais e legais aplicáveis.
@@ -121,15 +121,15 @@ export default function PoliticaPrivacidadePage() {
                         </h2>
                         <p>Esta Política se aplica às pessoas que:</p>
                         <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#475467] pt-1">
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> acessam o site da ARVO;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> criam uma conta;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> utilizam a plataforma Meu Arvo;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> preenchem questionários, jornadas ou simuladores;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> informam sua situação financeira ou carteira;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> contratam produtos ou serviços da ARVO;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> entram em contato com nosso time;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> participam de reuniões de orientação;</li>
-                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#1f674f]" /> recebem comunicações da ARVO.</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> acessam o site da ARVO;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> criam uma conta;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> utilizam a plataforma Meu Arvo;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> preenchem questionários, jornadas ou simuladores;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> informam sua situação financeira ou carteira;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> contratam produtos ou serviços da ARVO;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> entram em contato com nosso time;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> participam de reuniões de orientação;</li>
+                            <li className="flex items-center gap-2"><div className="w-1.5 h-1.5 rounded-full bg-[#2B6E76]" /> recebem comunicações da ARVO.</li>
                         </ul>
                         <p className="text-xs text-[#667085] pt-1">
                             Esta Política não substitui os Termos de Uso, contratos específicos ou avisos de privacidade apresentados em funcionalidades que exijam informações adicionais.
@@ -220,16 +220,16 @@ export default function PoliticaPrivacidadePage() {
                         </h2>
                         <p>Os dados pessoais poderão ser utilizados para:</p>
                         <ul className="grid sm:grid-cols-2 gap-2 text-sm text-[#475467]">
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Criar e administrar sua conta</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Entender sua situação financeira</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Realizar seu planejamento financeiro</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Avaliar sua relação com risco</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Apresentar estratégias compatíveis</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Operar Bússola e Plano Patrimonial</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Prestar atendimento e suporte</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Prevenção a fraudes e abusos</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Melhoria contínua de produtos</li>
-                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#1f674f] shrink-0" /> Cumprir obrigações legais e direitos</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Criar e administrar sua conta</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Entender sua situação financeira</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Realizar seu planejamento financeiro</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Avaliar sua relação com risco</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Apresentar estratégias compatíveis</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Operar Bússola e Plano Patrimonial</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Prestar atendimento e suporte</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Prevenção a fraudes e abusos</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Melhoria contínua de produtos</li>
+                            <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#2B6E76] shrink-0" /> Cumprir obrigações legais e direitos</li>
                         </ul>
                     </section>
 
@@ -332,12 +332,12 @@ export default function PoliticaPrivacidadePage() {
                         </p>
                         <div className="p-6 rounded-2xl bg-[#f0ece1]/60 border border-[#e4e0d7] space-y-2 text-sm">
                             <div className="flex items-center gap-2">
-                                <Mail className="w-4 h-4 text-[#1f674f]" />
-                                <p><strong>E-mail de Privacidade:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#1f674f] font-bold underline">privacidade@meuarvo.com.br</a></p>
+                                <Mail className="w-4 h-4 text-[#2B6E76]" />
+                                <p><strong>E-mail de Privacidade:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#2B6E76] font-bold underline">privacidade@meuarvo.com.br</a></p>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Globe className="w-4 h-4 text-[#1f674f]" />
-                                <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#1f674f] font-semibold underline">meuarvo.com.br</a></p>
+                                <Globe className="w-4 h-4 text-[#2B6E76]" />
+                                <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">meuarvo.com.br</a></p>
                             </div>
                             <p className="text-xs text-[#667085] pt-2 border-t border-[#e4e0d7]/70">
                                 O Encarregado atua como canal oficial de comunicação entre a ARVO, os titulares de dados e a Agência Nacional de Proteção de Dados (ANPD).
@@ -349,7 +349,7 @@ export default function PoliticaPrivacidadePage() {
                             <p className="font-serif italic text-lg text-[#123044]">
                                 &ldquo;Planejamento financeiro exige confiança. Seus dados devem trabalhar para você — não transformar você em produto.&rdquo;
                             </p>
-                            <p className="text-xs font-bold text-[#1f674f] uppercase tracking-widest">
+                            <p className="text-xs font-bold text-[#2B6E76] uppercase tracking-widest">
                                 ARVO Orientação Financeira Independente
                             </p>
                         </div>

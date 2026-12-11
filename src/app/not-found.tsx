@@ -4,7 +4,7 @@ import { ArvoLogo } from "@/components/brand/ArvoLogo";
 
 export default function NotFound() {
     return (
-        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#1f674f]/15">
+        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] flex flex-col justify-between p-6 sm:p-12 font-sans selection:bg-[#2B6E76]/15">
             {/* Header */}
             <header className="flex items-center justify-between max-w-6xl w-full mx-auto">
                 <Link href="/" className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity">
@@ -20,13 +20,13 @@ export default function NotFound() {
 
             {/* Main Content */}
             <main className="max-w-xl w-full mx-auto my-auto text-center space-y-8 py-12">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#1f674f] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#2B6E76] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
                     <Sparkles className="w-3.5 h-3.5" />
                     Erro 404 · Rota Fora da Bússola
                 </div>
 
                 <div className="space-y-4">
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light tracking-tight text-dash-text leading-tight">
+                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-dash-text leading-tight">
                         Parece que você <br />
                         <span className="font-semibold text-dash-accent">mudou de rumo.</span>
                     </h1>
@@ -49,7 +49,7 @@ export default function NotFound() {
                         href="/dashboard/bussola"
                         className="flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-white text-[#123044] font-semibold text-sm border border-[#e4e0d7] hover:bg-[#f4efe6] transition-all shadow-sm group"
                     >
-                        <Compass className="w-4 h-4 text-[#1f674f] group-hover:rotate-45 transition-transform" />
+                        <Compass className="w-4 h-4 text-[#2B6E76] group-hover:rotate-45 transition-transform" />
                         Bússola de Carteiras
                     </Link>
                 </div>
@@ -66,7 +66,7 @@ export default function NotFound() {
             </main>
 
             {/* Footer */}
-            <footer className="text-center text-xs text-[#8d97a5] font-light max-w-6xl w-full mx-auto">
+            <footer className="text-center text-xs text-[#8d97a5] font-normal max-w-6xl w-full mx-auto">
                 &copy; {new Date().getFullYear()} ARVO Orientação Financeira Independente. Todos os direitos reservados.
             </footer>
         </div>

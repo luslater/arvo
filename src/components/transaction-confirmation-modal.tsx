@@ -87,7 +87,7 @@ export function TransactionConfirmationModal({
         <Dialog open={isOpen} onOpenChange={onClose}>
             <DialogContent className="sm:max-w-[600px] bg-white">
                 <DialogHeader>
-                    <DialogTitle className="text-2xl font-light text-center">
+                    <DialogTitle className="text-2xl font-normal text-center">
                         ✅ Confirmar {transaction.type === "INVEST" ? "Aporte" : "Resgate"}
                     </DialogTitle>
                 </DialogHeader>

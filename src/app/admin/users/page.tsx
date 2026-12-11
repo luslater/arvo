@@ -91,7 +91,7 @@ export default function AdminUsersPage() {
                     <div className="flex items-center gap-2 mb-3">
                         <Clock className="w-4 h-4 text-[#B8860B]" />
                         <h2 className="text-[14px] font-semibold text-[#0A192F]">
-                            Aguardando aprovação{pending.length > 0 && <span className="ml-2 px-2 py-0.5 bg-[#FDF6E3] text-[#B8860B] rounded-full text-[11px] font-bold">{pending.length}</span>}
+                            Aguardando aprovação{pending.length > 0 && <span className="ml-2 px-2 py-0.5 bg-[#FDF6E3] text-[#B8860B] rounded-full text-xs font-bold">{pending.length}</span>}
                         </h2>
                     </div>
 
@@ -109,7 +109,7 @@ export default function AdminUsersPage() {
                                     <div className="flex-1 min-w-0">
                                         <div className="text-[14px] font-semibold text-[#0A192F] truncate">{u.name || "Sem nome"}</div>
                                         <div className="text-[12px] text-[#4A5568] truncate">{u.email}</div>
-                                        <div className="text-[11px] text-[#94A3B8] mt-0.5">
+                                        <div className="text-xs text-[#94A3B8] mt-0.5">
                                             Cadastrado em {new Date(u.createdAt).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
                                         </div>
                                     </div>
@@ -155,14 +155,14 @@ export default function AdminUsersPage() {
                                         </div>
                                         <span
                                             style={{ color: s.color, backgroundColor: s.bg }}
-                                            className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+                                            className="text-xs font-bold px-2.5 py-1 rounded-full"
                                         >
                                             {s.label}
                                         </span>
                                         {u.accountStatus === "REJECTED" && (
                                             <button
                                                 onClick={() => handleAction(u.id, "APPROVE")}
-                                                className="text-[11px] text-emerald-700 hover:underline ml-1"
+                                                className="text-xs text-emerald-700 hover:underline ml-1"
                                             >
                                                 Aprovar mesmo assim
                                             </button>

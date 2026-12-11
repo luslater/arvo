@@ -596,7 +596,7 @@ function AnaliseCarteirasContent() {
                                         <div className="font-semibold text-[#123044] text-xs leading-tight truncate">
                                             ARVO {selectedProfile.toUpperCase()}
                                         </div>
-                                        <div className="text-[9.5px] text-[#5B6B75] font-normal tracking-wide mt-0.5">
+                                        <div className="text-xs text-[#5B6B75] font-normal tracking-wide mt-0.5">
                                             % CDI
                                         </div>
                                     </td>
@@ -607,7 +607,7 @@ function AnaliseCarteirasContent() {
                                             return (
                                                 <td key={idx} className="py-2 px-1 text-center num">
                                                     <div className="text-slate-300 text-xs leading-tight">-</div>
-                                                    <div className="text-slate-300 text-[9.5px] leading-tight mt-0.5">-</div>
+                                                    <div className="text-slate-300 text-xs leading-tight mt-0.5">-</div>
                                                 </td>
                                             )
                                         }
@@ -620,7 +620,7 @@ function AnaliseCarteirasContent() {
                                                         ? `${cell.returnPct.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                         : "-"}
                                                 </div>
-                                                <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
+                                                <div className="text-xs text-[#5B6B75] font-normal leading-tight mt-0.5">
                                                     {cell.pctOfCdi !== null
                                                         ? `${cell.pctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                         : "-"}
@@ -634,7 +634,7 @@ function AnaliseCarteirasContent() {
                                         <div className={`font-semibold text-xs leading-tight ${row.ytdReturn < 0 ? "text-[#B42318]" : "text-[#123044]"}`}>
                                             {row.ytdReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                         </div>
-                                        <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
+                                        <div className="text-xs text-[#5B6B75] font-normal leading-tight mt-0.5">
                                             {row.ytdPctOfCdi !== null
                                                 ? `${row.ytdPctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                 : "-"}
@@ -646,7 +646,7 @@ function AnaliseCarteirasContent() {
                                         <div className={`font-semibold text-xs leading-tight ${row.accumReturn < 0 ? "text-[#B42318]" : "text-[#123044]"}`}>
                                             {row.accumReturn.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
                                         </div>
-                                        <div className="text-[9.5px] text-[#5B6B75] font-normal leading-tight mt-0.5">
+                                        <div className="text-xs text-[#5B6B75] font-normal leading-tight mt-0.5">
                                             {row.accumPctOfCdi !== null
                                                 ? `${row.accumPctOfCdi.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`
                                                 : "-"}

@@ -16,7 +16,7 @@ export default function PendingPage() {
                 </div>
 
                 {/* Card */}
-                <div className="bg-white rounded-3xl shadow-sm border border-[rgba(10,25,47,0.08)] p-10 text-center">
+                <div className="bg-white rounded-[16px] shadow-sm border border-[rgba(10,25,47,0.08)] p-10 text-center">
                     {/* Icon */}
                     <div className="w-16 h-16 bg-[#EEF2F7] rounded-full flex items-center justify-center mx-auto mb-6">
                         <Clock className="w-8 h-8 text-[#0A192F]" />

@@ -70,12 +70,12 @@ export default function DemoPage() {
                             <motion.div
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 text-[10px] font-bold uppercase tracking-widest"
+                                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 text-xs font-bold uppercase tracking-widest"
                             >
                                 <Star className="w-3 h-3 fill-emerald-600" />
                                 Simulador Aberto
                             </motion.div>
-                            <h1 className="text-6xl md:text-7xl font-light tracking-tighter leading-[0.9] text-slate-950">
+                            <h1 className="text-6xl md:text-7xl font-normal tracking-tighter leading-[0.9] text-slate-950">
                                 Descubra o poder do seu <span className="font-semibold italic text-emerald-600">dinheiro.</span>
                             </h1>
                             <p className="text-xl text-slate-600 font-normal leading-relaxed">
@@ -87,8 +87,8 @@ export default function DemoPage() {
                             {/* Patrimônio */}
                             <div className="space-y-4">
                                 <div className="flex justify-between">
-                                    <Label className="uppercase text-[10px] font-bold tracking-widest text-slate-400">Patrimônio Atual</Label>
-                                    <span className="text-xl font-light">R$ {formatNumber(currentValue)}</span>
+                                    <Label className="uppercase text-xs font-bold tracking-widest text-slate-400">Patrimônio Atual</Label>
+                                    <span className="text-xl font-normal">R$ {formatNumber(currentValue)}</span>
                                 </div>
                                 <Slider
                                     value={[currentValue]}
@@ -101,8 +101,8 @@ export default function DemoPage() {
                             {/* Aporte */}
                             <div className="space-y-4">
                                 <div className="flex justify-between">
-                                    <Label className="uppercase text-[10px] font-bold tracking-widest text-slate-400">Aporte Mensal</Label>
-                                    <span className="text-xl font-light">R$ {formatNumber(monthlyContribution)}</span>
+                                    <Label className="uppercase text-xs font-bold tracking-widest text-slate-400">Aporte Mensal</Label>
+                                    <span className="text-xl font-normal">R$ {formatNumber(monthlyContribution)}</span>
                                 </div>
                                 <Slider
                                     value={[monthlyContribution]}
@@ -115,8 +115,8 @@ export default function DemoPage() {
                             {/* Prazo */}
                             <div className="space-y-4">
                                 <div className="flex justify-between">
-                                    <Label className="uppercase text-[10px] font-bold tracking-widest text-slate-400">Prazo (Anos)</Label>
-                                    <span className="text-xl font-light">{investmentPeriod} anos</span>
+                                    <Label className="uppercase text-xs font-bold tracking-widest text-slate-400">Prazo (Anos)</Label>
+                                    <span className="text-xl font-normal">{investmentPeriod} anos</span>
                                 </div>
                                 <Slider
                                     value={[investmentPeriod]}
@@ -138,8 +138,8 @@ export default function DemoPage() {
                             <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500/20 blur-[80px] rounded-full" />
 
                             <div className="space-y-2">
-                                <p className="text-[10px] uppercase font-black tracking-[0.3em] !text-slate-200">Resultado Projetado</p>
-                                <h2 className="text-5xl md:text-7xl font-black tracking-tighter !text-white drop-shadow-sm">
+                                <p className="text-xs uppercase font-semibold tracking-[0.3em] !text-slate-200">Resultado Projetado</p>
+                                <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter !text-white drop-shadow-sm">
                                     {formatBRL(projection?.projectedValueReal || 0)}
                                 </h2>
                                 <p className="text-sm !text-slate-100 font-bold">Valor real, já descontando a inflação (IPCA)</p>
@@ -148,12 +148,12 @@ export default function DemoPage() {
                             <div className="pt-10 border-t border-slate-800 space-y-4">
                                 <div className="flex justify-between items-end">
                                     <div className="space-y-1">
-                                        <p className="text-[10px] uppercase font-black tracking-widest !text-slate-300">Renda Mensal Passiva</p>
-                                        <p className="text-4xl font-black !text-emerald-400">{formatBRL(monthlyPassiveIncome)}</p>
+                                        <p className="text-xs uppercase font-semibold tracking-widest !text-slate-300">Renda Mensal Passiva</p>
+                                        <p className="text-4xl font-semibold !text-emerald-400">{formatBRL(monthlyPassiveIncome)}</p>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-[10px] uppercase font-black !text-slate-300">Sua Meta</p>
-                                        <p className="text-2xl font-black !text-white">{formatBRL(desiredLifestyleCost)}</p>
+                                        <p className="text-xs uppercase font-semibold !text-slate-300">Sua Meta</p>
+                                        <p className="text-2xl font-semibold !text-white">{formatBRL(desiredLifestyleCost)}</p>
                                     </div>
                                 </div>
 
@@ -168,12 +168,12 @@ export default function DemoPage() {
 
                             <div className="pt-4">
                                 <Link href="/register">
-                                    <Button className="w-full h-16 bg-white text-slate-950 hover:bg-slate-200 rounded-3xl text-lg font-bold group">
+                                    <Button className="w-full h-16 bg-white text-slate-950 hover:bg-slate-200 rounded-[16px] text-lg font-bold group">
                                         SALVAR MEU PLANO
                                         <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                     </Button>
                                 </Link>
-                                <p className="text-[10px] text-center mt-4 text-slate-500 font-bold tracking-widest uppercase">
+                                <p className="text-xs text-center mt-4 text-slate-500 font-bold tracking-widest uppercase">
                                     E mais: Monitoramento de carteira real
                                 </p>
                             </div>

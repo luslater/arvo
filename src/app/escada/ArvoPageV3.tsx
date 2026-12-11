@@ -462,7 +462,7 @@ function SectionDados({
   if (!quizComplete) {
     return (
       <div ref={sectionRef} className="mx-auto max-w-2xl py-16 opacity-40 pointer-events-none">
-        <div className="rounded-3xl border border-white/5 bg-white/2 p-8 text-center text-slate-600">
+        <div className="rounded-[16px] border border-white/5 bg-white/2 p-8 text-center text-slate-600">
           Complete o questionário de perfil para desbloquear esta etapa.
         </div>
       </div>
@@ -541,7 +541,7 @@ function SectionDados({
                   }`}
               >
                 <div className="text-2xl font-bold text-white">{label}</div>
-                <div className="mt-1 text-[10px] text-slate-500">{help}</div>
+                <div className="mt-1 text-xs text-slate-500">{help}</div>
               </button>
             ))}
           </div>
@@ -554,7 +554,7 @@ function SectionDados({
                 { label: "Reserva-alvo", value: fmt(computed.metaReserva) },
               ].map(({ label, value }) => (
                 <div key={label} className="rounded-xl border border-white/8 bg-white/3 px-3 py-2.5">
-                  <div className="text-[10px] uppercase tracking-widest text-slate-600">{label}</div>
+                  <div className="text-xs uppercase tracking-widest text-slate-600">{label}</div>
                   <div className="mt-0.5 font-semibold text-white">{value}</div>
                 </div>
               ))}
@@ -603,7 +603,7 @@ function FundCardDraggable({ fund, allocated }: { fund: FundCard; allocated: boo
     >
       <div className={`mb-1 flex items-center gap-1.5`}>
         <span className={`h-2 w-2 rounded-full ${colors.dot}`} />
-        <span className="text-[10px] uppercase tracking-[0.14em] text-slate-500">
+        <span className="text-xs uppercase tracking-[0.14em] text-slate-500">
           {fund.type}
         </span>
       </div>
@@ -618,7 +618,7 @@ function FundCardDraggable({ fund, allocated }: { fund: FundCard; allocated: boo
       </div>
       {allocated && (
         <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-black/30">
-          <span className="text-[10px] text-slate-500">alocado</span>
+          <span className="text-xs text-slate-500">alocado</span>
         </div>
       )}
     </div>
@@ -693,7 +693,7 @@ function BucketDropZone({
   return (
     <div
       ref={setNodeRef}
-      className={`flex flex-col rounded-3xl border transition-all duration-200 ${borderClass} ${bgClass} ${status === "locked" || status === "not_applicable" ? "opacity-60" : ""
+      className={`flex flex-col rounded-[16px] border transition-all duration-200 ${borderClass} ${bgClass} ${status === "locked" || status === "not_applicable" ? "opacity-60" : ""
         }`}
     >
       {/* Header */}
@@ -701,13 +701,13 @@ function BucketDropZone({
         <div>
           <div className="flex items-center gap-1.5">
             <span className={`h-2.5 w-2.5 rounded-full ${colors.dot}`} />
-            <span className="text-[10px] uppercase tracking-[0.16em] text-slate-500">
+            <span className="text-xs uppercase tracking-[0.16em] text-slate-500">
               {meta.title}
             </span>
           </div>
           <div className="mt-0.5 text-sm font-medium text-white">{meta.subtitle}</div>
         </div>
-        <span className={`rounded-full border px-2 py-0.5 text-[10px] ${statusColorClass[status]}`}>
+        <span className={`rounded-full border px-2 py-0.5 text-xs ${statusColorClass[status]}`}>
           {statusLabel[status]}
         </span>
       </div>
@@ -715,11 +715,11 @@ function BucketDropZone({
       {/* Métricas */}
       <div className="grid grid-cols-2 gap-2 p-3">
         <div className="rounded-xl bg-black/20 px-3 py-2">
-          <div className="text-[10px] text-slate-600">Total</div>
+          <div className="text-xs text-slate-600">Total</div>
           <div className="text-sm font-semibold text-white">{fmt(total)}</div>
         </div>
         <div className="rounded-xl bg-black/20 px-3 py-2">
-          <div className="text-[10px] text-slate-600">
+          <div className="text-xs text-slate-600">
             {stepKey === "reserva" ? "Meta" : "Faixa ideal"}
           </div>
           <div className="text-sm font-semibold text-white">
@@ -734,7 +734,7 @@ function BucketDropZone({
 
       {/* Barra de progresso */}
       <div className="px-3 pb-2">
-        <div className="mb-1 flex items-center justify-between text-[10px] text-slate-600">
+        <div className="mb-1 flex items-center justify-between text-xs text-slate-600">
           <span>{Math.round(pct)}%</span>
           {band && (
             <span className={pct >= band.min && pct <= band.max ? "text-emerald-500" : "text-amber-500"}>
@@ -811,7 +811,7 @@ function BucketEntryRow({ entry, bucketKey, colors }: {
         <div className="truncate text-xs font-medium text-white">
           {fund ? fund.shortName : entry.customName ?? "Fundo externo"}
         </div>
-        <div className="text-[10px] text-slate-500">
+        <div className="text-xs text-slate-500">
           {fund ? fund.type : "Externo"}
         </div>
       </div>
@@ -819,13 +819,13 @@ function BucketEntryRow({ entry, bucketKey, colors }: {
         <span className="text-xs font-semibold text-white">{fmt(entry.value)}</span>
         <button
           onClick={() => openEditEntry(bucketKey, entry.entryId)}
-          className="rounded-lg border border-white/10 px-1.5 py-0.5 text-[10px] text-slate-500 hover:text-white"
+          className="rounded-lg border border-white/10 px-1.5 py-0.5 text-xs text-slate-500 hover:text-white"
         >
           editar
         </button>
         <button
           onClick={() => removeEntry(bucketKey, entry.entryId)}
-          className="rounded-lg border border-white/10 px-1.5 py-0.5 text-[10px] text-rose-600 hover:text-rose-400"
+          className="rounded-lg border border-white/10 px-1.5 py-0.5 text-xs text-rose-600 hover:text-rose-400"
         >
           ✕
         </button>
@@ -899,7 +899,7 @@ function AllocationModal({ computed }: { computed: ReturnType<typeof useComputed
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.92, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 28 }}
-          className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0d1f35] p-6 shadow-2xl"
+          className="w-full max-w-sm rounded-[16px] border border-white/10 bg-[#0d1f35] p-6 shadow-2xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="mb-5">
@@ -1026,7 +1026,7 @@ function SectionMotor({
   if (!store.dadosComplete) {
     return (
       <div ref={sectionRef} className="mx-auto max-w-5xl py-16 opacity-40 pointer-events-none">
-        <div className="rounded-3xl border border-white/5 bg-white/2 p-8 text-center text-slate-600">
+        <div className="rounded-[16px] border border-white/5 bg-white/2 p-8 text-center text-slate-600">
           Preencha os dados financeiros para ativar o Motor de Alocação.
         </div>
       </div>
@@ -1063,7 +1063,7 @@ function SectionMotor({
             <motion.div
               initial={{ opacity: 0, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-1 text-[10px] font-medium text-emerald-400"
+              className="mt-1 text-xs font-medium text-emerald-400"
             >
               ⚙️ Engrenagem completa!
             </motion.div>
@@ -1078,7 +1078,7 @@ function SectionMotor({
         onDragEnd={handleDragEnd}
       >
         {/* ── Biblioteca de Fundos ── */}
-        <div className="mb-8 rounded-3xl border border-white/8 bg-white/2 p-5">
+        <div className="mb-8 rounded-[16px] border border-white/8 bg-white/2 p-5">
           <div className="mb-4 flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-white">Fundos ARVO</span>
             <div className="flex flex-wrap gap-1.5">

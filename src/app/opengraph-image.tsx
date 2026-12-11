@@ -70,7 +70,7 @@ export default async function Image() {
                     <div
                         style={{
                             fontSize: "54px",
-                            fontWeight: 300,
+                            fontWeight: 500,
                             lineHeight: 1.15,
                             margin: 0,
                             color: "#fcfaf7",

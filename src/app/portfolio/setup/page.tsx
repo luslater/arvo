@@ -13,7 +13,7 @@ export default function PortfolioSetupPage() {
 
             <div className="w-full max-w-4xl space-y-8">
                 <div className="text-center space-y-2">
-                    <h1 className="text-3xl font-light">Como deseja criar sua carteira?</h1>
+                    <h1 className="text-3xl font-normal">Como deseja criar sua carteira?</h1>
                     <p className="text-gray-600 ">
                         Escolha a melhor opção para você
                     </p>
@@ -26,7 +26,7 @@ export default function PortfolioSetupPage() {
                             <div className="w-12 h-12 rounded-full bg-gray-100  flex items-center justify-center mb-4">
                                 <Sparkles className="h-6 w-6" />
                             </div>
-                            <CardTitle className="text-2xl font-light">Começar do Zero</CardTitle>
+                            <CardTitle className="text-2xl font-normal">Começar do Zero</CardTitle>
                             <CardDescription className="text-base">
                                 Criar uma carteira nova otimizada para seu perfil
                             </CardDescription>
@@ -54,7 +54,7 @@ export default function PortfolioSetupPage() {
                             <div className="w-12 h-12 rounded-full bg-gray-100  flex items-center justify-center mb-4">
                                 <Upload className="h-6 w-6" />
                             </div>
-                            <CardTitle className="text-2xl font-light">Adaptar Carteira Atual</CardTitle>
+                            <CardTitle className="text-2xl font-normal">Adaptar Carteira Atual</CardTitle>
                             <CardDescription className="text-base">
                                 Otimizar seus investimentos existentes
                             </CardDescription>

@@ -42,7 +42,7 @@ export function OnboardingWizard({ onComplete }: OnboardingWizardProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-dash-bg p-4 sm:p-6">
       <div className="absolute inset-0 bg-dash-border/30 backdrop-blur-sm pointer-events-none" />
       
-      <div className="relative w-full max-w-xl bg-dash-surface border border-dash-border rounded-3xl shadow-2xl overflow-hidden flex flex-col min-h-[480px]">
+      <div className="relative w-full max-w-xl bg-dash-surface border border-dash-border rounded-[16px] shadow-2xl overflow-hidden flex flex-col min-h-[480px]">
         
         {/* Progress Bar */}
         <div className="w-full h-1.5 bg-dash-surface-active">

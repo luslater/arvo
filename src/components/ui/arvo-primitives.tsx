@@ -164,7 +164,7 @@ export function Segmented<T extends string | number>({
                             "inline-flex items-center gap-1.5 rounded-[12px] font-semibold transition-all cursor-pointer whitespace-nowrap",
                             size === "sm" ? "px-3 py-1.5 text-xs" : "px-3.5 py-2 text-sm",
                             active
-                                ? "bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[0_1px_2px_rgba(18,48,68,0.08)]"
+                                ? "bg-[var(--arvo-surface)] text-[var(--arvo-ink)] shadow-[var(--arvo-shadow-control)]"
                                 : "text-[var(--arvo-muted)] hover:text-[var(--arvo-ink)]"
                         )}
                     >
@@ -318,3 +318,5 @@ export const ARVO_CHART_THEME = {
         caixa: "#C9D6D8",
     },
 } as const
+
+export const ChartTheme = ARVO_CHART_THEME

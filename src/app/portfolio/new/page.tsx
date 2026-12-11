@@ -53,7 +53,7 @@ export default function NewPortfolioPage() {
 
             <Card className="w-full max-w-lg border-gray-200 /10">
                 <CardHeader>
-                    <CardTitle className="text-2xl font-light">Configure Sua Carteira</CardTitle>
+                    <CardTitle className="text-2xl font-normal">Configure Sua Carteira</CardTitle>
                     <CardDescription>
                         Informe os valores para começarmos sua estratégia de investimento
                     </CardDescription>
@@ -69,7 +69,7 @@ export default function NewPortfolioPage() {
                                 value={capital}
                                 onChange={setCapital}
                                 placeholder="R$ 0,00"
-                                className="w-full px-4 py-3 text-2xl font-light border border-gray-300  rounded-md bg-white  focus:outline-none focus:ring-2 focus:ring-gray-900 :ring-white text-center"
+                                className="w-full px-4 py-3 text-2xl font-normal border border-gray-300  rounded-md bg-white  focus:outline-none focus:ring-2 focus:ring-gray-900 :ring-white text-center"
                             />
                             <p className="text-xs text-gray-500">
                                 Valor mínimo: R$ 100,00
@@ -85,7 +85,7 @@ export default function NewPortfolioPage() {
                                 value={emergencyFund}
                                 onChange={setEmergencyFund}
                                 placeholder="R$ 0,00"
-                                className="w-full px-4 py-3 text-2xl font-light border border-gray-300  rounded-md bg-white  focus:outline-none focus:ring-2 focus:ring-gray-900 :ring-white text-center"
+                                className="w-full px-4 py-3 text-2xl font-normal border border-gray-300  rounded-md bg-white  focus:outline-none focus:ring-2 focus:ring-gray-900 :ring-white text-center"
                             />
                             <p className="text-xs text-gray-500 italic">
                                 💡 Recomendamos ter de 6 a 12 meses do seu custo de vida como reserva de emergência

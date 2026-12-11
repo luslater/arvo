@@ -155,12 +155,12 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                     </div>
                     <div>
                         <p className="text-sm text-gray-600 ">{profileInfo.subtitle}</p>
-                        <h1 className="text-4xl font-light">Carteira {profileInfo.title}</h1>
+                        <h1 className="text-4xl font-normal">Carteira {profileInfo.title}</h1>
                         <p className="text-gray-600  mt-2 max-w-2xl mx-auto">
                             {profileInfo.description}
                         </p>
                         {isIQ && (
-                            <span className="inline-block mt-3 px-3 py-1 text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-full">
+                            <span className="inline-block mt-3 px-3 py-1 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-full">
                                 Investidor Qualificado
                             </span>
                         )}
@@ -172,7 +172,7 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                     <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
                         <div className="flex items-center justify-between mb-1">
                             <h3 className="font-serif text-xl text-gray-900">Composição Recomendada</h3>
-                            <span className="text-[11px] text-gray-400 font-medium">{allocations.length} fundos • {isIQ ? "Qualificado" : "Geral"}</span>
+                            <span className="text-xs text-gray-400 font-medium">{allocations.length} fundos • {isIQ ? "Qualificado" : "Geral"}</span>
                         </div>
                         <p className="text-[13px] text-gray-500 mb-5">Ativos selecionados pela inteligência ARVO para o seu perfil.</p>
 
@@ -182,8 +182,8 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                                     <div className="flex-1 min-w-0 pr-4">
                                         <p className="font-semibold text-[13px] text-gray-900 truncate">{item.fund.shortName || item.fund.name}</p>
                                         <div className="flex items-center gap-3 mt-1">
-                                            <span className="text-[11px] text-gray-500">{item.fund.type}</span>
-                                            <span className={`text-[10px] font-medium tracking-wide ${item.hist.m12 >= 0 ? "text-emerald-600" : "text-amber-600"}`}>
+                                            <span className="text-xs text-gray-500">{item.fund.type}</span>
+                                            <span className={`text-xs font-medium tracking-wide ${item.hist.m12 >= 0 ? "text-emerald-600" : "text-amber-600"}`}>
                                                 12M: {item.hist.m12 > 0 ? "+" : ""}{item.hist.m12.toFixed(2)}%
                                             </span>
                                         </div>
@@ -192,7 +192,7 @@ export default function PortfolioDetailPage({ params }: { params: Promise<{ type
                                         <div className="flex items-center justify-end gap-1.5">
                                             <span className="font-bold text-[14px] text-gray-900">{item.absolutePct.toFixed(1)}%</span>
                                         </div>
-                                        <p className="text-[10px] text-gray-400 mt-0.5">da carteira</p>
+                                        <p className="text-xs text-gray-400 mt-0.5">da carteira</p>
                                     </div>
                                 </div>
                             ))}

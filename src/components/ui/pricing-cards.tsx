@@ -78,7 +78,7 @@ export function PricingCards({
                                     </h3>
                                     <div className="flex items-baseline gap-2">
                                         <span className={cn(
-                                            "text-5xl font-light",
+                                            "text-5xl font-normal",
                                             tier.highlight
                                                 ? "!text-white"
                                                 : "text-neutral-900 dark:text-white"

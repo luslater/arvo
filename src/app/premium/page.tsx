@@ -35,7 +35,7 @@ export default function PremiumLandingPage() {
                     </span>
                     <h1 className="font-serif text-5xl md:text-7xl text-arvo-primary leading-[1.1] mb-8 tracking-tight">
                         Desbloqueie o potencial <br className="hidden md:block" />
-                        <span className="italic text-gray-500 font-light">máximo</span> do seu patrimônio.
+                        <span className="italic text-gray-500 font-normal">máximo</span> do seu patrimônio.
                     </h1>
                     <p className="text-xl text-gray-600 mb-12 max-w-2xl mx-auto leading-relaxed">
                         Acesso total às 4 carteiras exclusivas, relatórios trimestrais avançados, e atendimento direto com nossos especialistas financeiros.
@@ -66,7 +66,7 @@ export default function PremiumLandingPage() {
                             { icon: Rocket, col: "text-visao-accent", bg: "bg-visao-accent/10", title: "Visão", desc: "Libere recomendações agressivas para multiplicação de patrimônio." },
                             { icon: Globe, col: "text-oceano-accent", bg: "bg-oceano-accent/10", title: "Oceano", desc: "Acesso a estratégias globais, proteção cambial e mercado exterior." },
                         ].map((item) => (
-                            <div key={item.title} className="p-8 rounded-3xl bg-gray-50 hover:bg-white hover:shadow-xl hover:shadow-gray-200/50 transition-all border border-transparent hover:border-gray-100">
+                            <div key={item.title} className="p-8 rounded-[16px] bg-gray-50 hover:bg-white hover:shadow-xl hover:shadow-gray-200/50 transition-all border border-transparent hover:border-gray-100">
                                 <div className={`w-14 h-14 rounded-2xl ${item.bg} flex items-center justify-center mb-6`}>
                                     <item.icon className={`w-7 h-7 ${item.col}`} />
                                 </div>

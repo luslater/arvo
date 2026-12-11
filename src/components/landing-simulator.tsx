@@ -223,7 +223,7 @@ export default function ArvoSimulador() {
           }}>
             <div>
               <span style={{
-                fontSize: 10.5, letterSpacing: 1.5, textTransform: "uppercase",
+                fontSize: 12, letterSpacing: 1.5, textTransform: "uppercase",
                 color: "#4FA080", fontWeight: 600
               }}>
                 Simulação em tempo real
@@ -236,7 +236,7 @@ export default function ArvoSimulador() {
             </div>
             <div style={{
               display: "flex", alignItems: "center", gap: 4,
-              fontSize: 10.5, color: "#1f674f", background: "#e8f1ed",
+              fontSize: 12, color: "#2B6E76", background: "#e8f1ed",
               padding: "3px 7px", borderRadius: 8, fontWeight: 600,
               whiteSpace: "nowrap", flexShrink: 0
             }}>
@@ -299,13 +299,13 @@ export default function ArvoSimulador() {
             }}>
               <span style={{
                 fontSize: 9.5, letterSpacing: 1.5, textTransform: "uppercase",
-                color: "#1F674F", display: "block", marginBottom: 4, fontWeight: 600
+                color: "#2B6E76", display: "block", marginBottom: 4, fontWeight: 600
               }}>
                 Independência financeira
               </span>
               {anoAlvo ? (
                 <>
-                  <span className="ui-sim-val-lg" style={{ fontSize: 30, fontWeight: 300, letterSpacing: -1, display: "block", color: "#1F674F", lineHeight: 1.1 }}>
+                  <span className="ui-sim-val-lg" style={{ fontSize: 30, fontWeight: 500, letterSpacing: -1, display: "block", color: "#2B6E76", lineHeight: 1.1 }}>
                     {anoAlvo}
                   </span>
                   <span style={{ fontSize: 11.5, color: "#4A6B5D" }}>
@@ -314,7 +314,7 @@ export default function ArvoSimulador() {
                 </>
               ) : (
                 <>
-                  <span style={{ fontSize: 18, fontWeight: 400, display: "block", color: "#1F674F" }}>
+                  <span style={{ fontSize: 18, fontWeight: 400, display: "block", color: "#2B6E76" }}>
                     +40 anos
                   </span>
                   <span style={{ fontSize: 11.5, color: "#667085" }}>
@@ -335,7 +335,7 @@ export default function ArvoSimulador() {
               }}>
                 Retirada estimada em 20 anos
               </span>
-              <span className="ui-sim-val-lg" style={{ fontSize: 27, fontWeight: 300, letterSpacing: -1, color: "#123044", display: "block", lineHeight: 1.1 }}>
+              <span className="ui-sim-val-lg" style={{ fontSize: 27, fontWeight: 500, letterSpacing: -1, color: "#123044", display: "block", lineHeight: 1.1 }}>
                 {fmtCurrency(Math.round(proj.rendaMensal20))}
               </span>
               <span style={{ fontSize: 11.5, color: "#667085" }}>

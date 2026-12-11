@@ -97,7 +97,7 @@ export function AllocationTab({
                     <div className="grid md:grid-cols-3 gap-6">
                         {/* Score */}
                         <div className="text-center">
-                            <div className="text-5xl font-light mb-2 text-gray-900">
+                            <div className="text-5xl font-normal mb-2 text-gray-900">
                                 {adherenceScore.score}
                                 <span className="text-2xl text-gray-400">%</span>
                             </div>

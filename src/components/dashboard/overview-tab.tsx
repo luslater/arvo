@@ -143,7 +143,7 @@ export function OverviewTab({
                                 <p className="text-sm text-gray-500 font-medium uppercase tracking-wide">
                                     {isPreviewing ? "Visualizando Perfil" : "Seu Perfil de Investidor"}
                                 </p>
-                                <h3 className="text-3xl font-light text-gray-900 mt-1 flex items-center gap-3">
+                                <h3 className="text-3xl font-normal text-gray-900 mt-1 flex items-center gap-3">
                                     {userProfile ? `Carteira ${userProfile}` : "Perfil não definido"}
                                     {isPreviewing && <span className="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-md font-bold tracking-wider">MODO PREVISÃO</span>}
                                 </h3>
@@ -202,7 +202,7 @@ export function OverviewTab({
                                                     <div className="text-sm text-dash-text-muted italic">Média ponderada indisponível sem ativos.</div>
                                                 ) : (
                                                     <div className="flex items-baseline gap-2">
-                                                        <span className="text-3xl font-light text-dash-text">{weightedAverageReturn.toFixed(2).replace('.', ',')}%</span>
+                                                        <span className="text-3xl font-normal text-dash-text">{weightedAverageReturn.toFixed(2).replace('.', ',')}%</span>
                                                         <span className="text-sm text-dash-text-light">a.a.</span>
                                                     </div>
                                                 )}

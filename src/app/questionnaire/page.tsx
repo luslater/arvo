@@ -82,7 +82,7 @@ export default function QuestionnairePage() {
 
                         <div>
                             <p className="text-sm text-gray-600 mb-1">{profileInfo.subtitle}</p>
-                            <h1 className="text-4xl font-light mb-3">Carteira {profileInfo.title}</h1>
+                            <h1 className="text-4xl font-normal mb-3">Carteira {profileInfo.title}</h1>
                             <p className="text-gray-600 text-lg max-w-xl mx-auto mb-6">
                                 {profileInfo.description}
                             </p>
@@ -145,7 +145,7 @@ export default function QuestionnairePage() {
 
                 {/* Question Card */}
                 <Card className="p-8 border-gray-200 /10">
-                    <h2 className="text-2xl font-light mb-6">{question.question}</h2>
+                    <h2 className="text-2xl font-normal mb-6">{question.question}</h2>
 
                     <div className="space-y-3">
                         {question.options.map((option, index) => (

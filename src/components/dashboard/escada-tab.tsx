@@ -479,13 +479,13 @@ function BucketRow({ entry, bucketKey }: { entry: BucketEntry; bucketKey: StepKe
         <div className={`flex items-center justify-between gap-1 rounded-lg border ${c.border} ${c.bg} px-2 py-1.5`}>
             <div className="min-w-0 flex-1 group relative cursor-help">
                 <div className="truncate text-xs font-bold text-dash-text tracking-tight">{fund ? (fund.shortName || fund.name) : entry.customName ?? "Fundo externo"}</div>
-                <div className="truncate text-[9.5px] text-dash-text-light">{fund ? fund.type : "Externo"}</div>
+                <div className="truncate text-xs text-dash-text-light">{fund ? fund.type : "Externo"}</div>
 
                 {/* CSS Tooltip Hover Card */}
                 {fund && hist && (
                     <div className="pointer-events-none absolute left-0 bottom-full mb-2 w-48 opacity-0 group-hover:opacity-100 transition-opacity z-[100] bg-dash-surface rounded-xl border border-dash-border shadow-xl p-3 text-xs text-dash-text overflow-hidden">
                         <div className="font-bold border-b border-dash-border pb-1.5 mb-2 leading-tight text-xs">{fund.name}</div>
-                        <div className="grid grid-cols-2 gap-y-1.5 text-[10.5px]">
+                        <div className="grid grid-cols-2 gap-y-1.5 text-xs">
                             <span className="text-dash-text-muted">1 Mês:</span><span className={`font-semibold text-right ${hist.m1 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{(hist.m1 > 0 ? "+" : "")}{hist.m1.toFixed(2)}%</span>
                             <span className="text-dash-text-muted">12 Meses:</span><span className={`font-semibold text-right ${hist.m12 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{(hist.m12 > 0 ? "+" : "")}{hist.m12.toFixed(2)}%</span>
                             <span className="text-dash-text-muted">24 Meses:</span><span className={`font-semibold text-right ${hist.m24 >= 0 ? "text-emerald-500" : "text-red-500"}`}>{(hist.m24 > 0 ? "+" : "")}{hist.m24.toFixed(2)}%</span>

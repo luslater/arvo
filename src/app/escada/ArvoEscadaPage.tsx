@@ -637,7 +637,7 @@ function FundChip({ fund, inPot = false, onRemove }: { fund: FundDef; inPot?: bo
       {inPot && onRemove && (
         <button
           onClick={onRemove}
-          className="ml-1 rounded-full p-0.5 text-[10px] opacity-60 hover:opacity-100 transition"
+          className="ml-1 rounded-full p-0.5 text-xs opacity-60 hover:opacity-100 transition"
         >
           ✕
         </button>
@@ -739,7 +739,7 @@ function AllocationPot({
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <div className={`text-[10px] uppercase tracking-[0.18em] ${c.text}`}>
+          <div className={`text-xs uppercase tracking-[0.18em] ${c.text}`}>
             {label.title}
           </div>
           <div className="mt-0.5 text-sm font-semibold text-white">
@@ -757,7 +757,7 @@ function AllocationPot({
       {/* Range indicator */}
       {range && (
         <div className="mt-3">
-          <div className="mb-1 flex justify-between text-[10px] text-slate-500">
+          <div className="mb-1 flex justify-between text-xs text-slate-500">
             <span>Mín {range.min}%</span>
             <span>Alvo {targetPct}%</span>
             <span>Máx {range.max}%</span>
@@ -826,7 +826,7 @@ function AllocationPot({
                   >
                     <span className={`h-2 w-2 rounded-full ${c.fill}`} />
                     <span>{f.name}</span>
-                    <span className="ml-auto text-[10px] text-slate-500">{f.description}</span>
+                    <span className="ml-auto text-xs text-slate-500">{f.description}</span>
                   </button>
                 ))}
               </div>
@@ -950,7 +950,7 @@ function Section4Motor() {
           <div className="space-y-3">
             {availableByCamada.map(({ step, funds }) => (
               <div key={step}>
-                <div className={`mb-1.5 text-[10px] uppercase tracking-[0.14em] ${getLayerColor(STEP_LABELS[step].color).text}`}>
+                <div className={`mb-1.5 text-xs uppercase tracking-[0.14em] ${getLayerColor(STEP_LABELS[step].color).text}`}>
                   {STEP_LABELS[step].title}
                 </div>
                 <div className="flex flex-wrap gap-2">

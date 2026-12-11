@@ -12,9 +12,9 @@ const buttonVariants = cva(
                 primary: "bg-[var(--arvo-primary)] text-white hover:bg-[var(--arvo-primary-hover)]",
                 conclude: "bg-[var(--arvo-navy)] text-[var(--arvo-paper)] hover:bg-[var(--arvo-navy-hover)]",
                 secondary:
-                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[#B9C3C7] hover:bg-[var(--arvo-paper)]",
+                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[var(--arvo-line-hover)] hover:bg-[var(--arvo-paper)]",
                 outline:
-                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[#B9C3C7] hover:bg-[var(--arvo-paper)]",
+                    "border border-[var(--arvo-line)] bg-[var(--arvo-surface)] text-[var(--arvo-ink)] hover:border-[var(--arvo-line-hover)] hover:bg-[var(--arvo-paper)]",
                 ghost: "bg-transparent text-[var(--arvo-primary)] hover:bg-[var(--arvo-primary-tint)]",
                 destructive:
                     "bg-[var(--arvo-negative)] text-white hover:opacity-90",

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function TermosPage() {
     return (
-        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] font-sans selection:bg-[#1f674f]/15">
+        <div className="min-h-screen bg-[#fcfaf7] text-[#123044] font-sans selection:bg-[#2B6E76]/15">
             {/* Header */}
             <header className="border-b border-[#e4e0d7]/70 bg-[#fffdf8]/90 backdrop-blur-md sticky top-0 z-30">
                 <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -30,12 +30,12 @@ export default function TermosPage() {
             <main className="max-w-4xl mx-auto px-6 py-12 space-y-10">
                 {/* Title Section */}
                 <div className="space-y-4 text-left">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#1f674f] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f0ece1] text-[#2B6E76] text-xs font-bold tracking-widest uppercase border border-[#e4e0d7]">
                         <Scale className="w-3.5 h-3.5" />
                         Documento Oficial na Íntegra
                     </div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-[#123044] leading-tight">
-                        Termos e Condições de <span className="font-serif italic font-normal text-[#1f674f]">Uso e Contratação da Plataforma ARVO</span>
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal tracking-tight text-[#123044] leading-tight">
+                        Termos e Condições de <span className="font-serif italic font-normal text-[#2B6E76]">Uso e Contratação da Plataforma ARVO</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-[#667085]">
                         Última atualização: Agosto de 2026 · Versão 2.0
@@ -43,7 +43,7 @@ export default function TermosPage() {
                 </div>
 
                 {/* Opening Welcome */}
-                <div className="p-6 sm:p-8 rounded-3xl bg-white border border-[#e4e0d7] shadow-sm space-y-3 text-[#344054] text-base leading-relaxed">
+                <div className="p-6 sm:p-8 rounded-[16px] bg-white border border-[#e4e0d7] shadow-sm space-y-3 text-[#344054] text-base leading-relaxed">
                     <p className="font-medium text-[#123044] text-lg">
                         Bem-vindo à ARVO.
                     </p>
@@ -56,7 +56,7 @@ export default function TermosPage() {
                 </div>
 
                 {/* Avisos Importantes Antes de Começar */}
-                <div className="bg-white rounded-3xl p-8 sm:p-10 border border-[#e4e0d7] shadow-sm space-y-8 text-sm sm:text-base leading-relaxed text-[#344054]">
+                <div className="bg-white rounded-[16px] p-8 sm:p-10 border border-[#e4e0d7] shadow-sm space-y-8 text-sm sm:text-base leading-relaxed text-[#344054]">
                     <h2 className="text-xl font-bold text-[#123044] border-b border-[#e4e0d7] pb-3">
                         Avisos importantes antes de começar
                     </h2>
@@ -77,7 +77,7 @@ export default function TermosPage() {
                     {/* A ARVO não movimenta o seu dinheiro */}
                     <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-3 text-emerald-950">
                         <div className="flex items-center gap-2">
-                            <Lock className="w-5 h-5 text-[#1f674f] shrink-0" />
+                            <Lock className="w-5 h-5 text-[#2B6E76] shrink-0" />
                             <h3 className="font-bold text-base text-emerald-950">A ARVO não movimenta o seu dinheiro</h3>
                         </div>
                         <p>Salvo se futuramente houver serviço distinto expressamente contratado e legalmente autorizado:</p>
@@ -105,7 +105,7 @@ export default function TermosPage() {
                 </div>
 
                 {/* 44 Seções na Íntegra */}
-                <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#e4e0d7] shadow-sm space-y-10 text-sm sm:text-base leading-relaxed text-[#344054]">
+                <div className="bg-white rounded-[16px] p-8 sm:p-12 border border-[#e4e0d7] shadow-sm space-y-10 text-sm sm:text-base leading-relaxed text-[#344054]">
                     
                     {/* 1 */}
                     <section className="space-y-3">
@@ -115,8 +115,8 @@ export default function TermosPage() {
                         <p>A plataforma é disponibilizada por:</p>
                         <div className="p-4 rounded-2xl bg-[#fcfaf7] border border-[#e4e0d7] space-y-1 text-sm">
                             <p><strong>Nome comercial:</strong> ARVO / Meu Arvo</p>
-                            <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#1f674f] font-semibold underline">meuarvo.com.br</a></p>
-                            <p><strong>Contato:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#1f674f] font-semibold underline">contato@meuarvo.com.br</a></p>
+                            <p><strong>Site:</strong> <a href="https://meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">meuarvo.com.br</a></p>
+                            <p><strong>Contato:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">contato@meuarvo.com.br</a></p>
                         </div>
                         <p>Neste documento, essa empresa será denominada simplesmente “ARVO”.</p>
                     </section>
@@ -581,7 +581,7 @@ export default function TermosPage() {
                             43. Legislação aplicável e solução de controvérsias
                         </h2>
                         <p>Estes Termos são regidos pela legislação brasileira. A ARVO incentiva que eventuais dúvidas ou divergências sejam inicialmente encaminhadas para seus canais de atendimento, buscando uma solução simples e eficiente:</p>
-                        <p><strong>Contato:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#1f674f] font-semibold underline">contato@meuarvo.com.br</a></p>
+                        <p><strong>Contato:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#2B6E76] font-semibold underline">contato@meuarvo.com.br</a></p>
                         <p>Nas relações de consumo, fica assegurado ao consumidor o acesso ao foro competente de seu domicílio, conforme a legislação aplicável.</p>
                     </section>
 
@@ -593,12 +593,12 @@ export default function TermosPage() {
                         <p>Para dúvidas relacionadas aos Termos, planos ou utilização da plataforma:</p>
                         <div className="p-6 rounded-2xl bg-[#f0ece1]/60 border border-[#e4e0d7] space-y-2 text-sm">
                             <div className="flex items-center gap-2">
-                                <Mail className="w-4 h-4 text-[#1f674f]" />
-                                <p><strong>Dúvidas gerais, planos e suporte:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#1f674f] font-bold underline">contato@meuarvo.com.br</a></p>
+                                <Mail className="w-4 h-4 text-[#2B6E76]" />
+                                <p><strong>Dúvidas gerais, planos e suporte:</strong> <a href="mailto:contato@meuarvo.com.br" className="text-[#2B6E76] font-bold underline">contato@meuarvo.com.br</a></p>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Mail className="w-4 h-4 text-[#1f674f]" />
-                                <p><strong>Privacidade e proteção de dados:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#1f674f] font-bold underline">privacidade@meuarvo.com.br</a></p>
+                                <Mail className="w-4 h-4 text-[#2B6E76]" />
+                                <p><strong>Privacidade e proteção de dados:</strong> <a href="mailto:privacidade@meuarvo.com.br" className="text-[#2B6E76] font-bold underline">privacidade@meuarvo.com.br</a></p>
                             </div>
                         </div>
 

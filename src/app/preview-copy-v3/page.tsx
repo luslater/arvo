@@ -35,7 +35,7 @@ export default function PreviewCopyV3Page() {
           background: #e8e4db;
           padding: 24px 36px;
           color: var(--text-primary);
-          font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+          font-family: var(--arvo-font-display), ui-sans-serif, system-ui, sans-serif;
           font-size: 16px;
           line-height: 1.6;
           min-height: 100vh;
@@ -69,7 +69,7 @@ export default function PreviewCopyV3Page() {
         }
         
         .v3-mono {
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           text-transform: uppercase;
           letter-spacing: 0.06em;
         }
@@ -183,7 +183,7 @@ export default function PreviewCopyV3Page() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          font-family: 'IBM Plex Mono', monospace;
+          font-family: var(--arvo-font-sans);
           font-size: 11px;
           font-weight: 600;
           color: var(--deep-teal);

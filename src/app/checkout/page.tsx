@@ -65,7 +65,7 @@ export default function CheckoutPage() {
                             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#4fa080]/20 border border-[#4fa080]/30 shadow-lg shadow-[#4fa080]/20"
                         >
                             <Star className="w-3 h-3 fill-[#9bcbb4] !text-[#9bcbb4]" />
-                            <span className="!text-white text-[10px] font-black uppercase tracking-[0.2em]">Acesso Premium</span>
+                            <span className="!text-white text-xs font-semibold uppercase tracking-[0.2em]">Acesso Premium</span>
                         </motion.div>
 
                         <motion.h1
@@ -112,7 +112,7 @@ export default function CheckoutPage() {
                             <CardContent className="p-8 space-y-8">
                                 <div className="flex justify-between items-start">
                                     <div>
-                                        <h3 className="text-3xl font-black !text-white tracking-tight">ARVO Premium</h3>
+                                        <h3 className="text-3xl font-semibold !text-white tracking-tight">ARVO Premium</h3>
                                         <p className="!text-slate-100 text-sm font-bold uppercase tracking-wider mt-1">Plano de Assinatura (Beta)</p>
                                     </div>
                                     <Zap className="w-10 h-10 !text-[#9bcbb4] !fill-[#9bcbb4]" />
@@ -121,9 +121,9 @@ export default function CheckoutPage() {
                                 <div className="space-y-1">
                                     <div className="flex items-baseline gap-2">
                                         <span className="text-3xl font-bold !text-slate-100">12x</span>
-                                        <span className="text-6xl font-black !text-white">R$ 42,00</span>
+                                        <span className="text-6xl font-semibold !text-white">R$ 42,00</span>
                                     </div>
-                                    <p className="text-sm !text-[#9bcbb4] font-black uppercase tracking-widest mt-2">Acesso Premium · Oferta de Lançamento</p>
+                                    <p className="text-sm !text-[#9bcbb4] font-semibold uppercase tracking-widest mt-2">Acesso Premium · Oferta de Lançamento</p>
                                 </div>
 
                                 <div className="pt-6 border-t border-[#1E3A5F] space-y-4">
@@ -133,7 +133,7 @@ export default function CheckoutPage() {
                                             <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                         </Button>
                                     </Link>
-                                    <div className="flex items-center justify-center gap-2 text-xs !text-slate-100 uppercase tracking-widest font-black">
+                                    <div className="flex items-center justify-center gap-2 text-xs !text-slate-100 uppercase tracking-widest font-semibold">
                                         <ShieldCheck className="w-4 h-4 !text-[#9bcbb4]" />
                                         Pagamento Seguro · Acesso Imediato
                                     </div>
@@ -144,8 +144,8 @@ export default function CheckoutPage() {
                                         <div className="absolute inset-0 bg-[#4fa080]/20" />
                                     </div>
                                     <div className="text-sm">
-                                        <p className="font-black !text-white text-base">Dúvida sobre o acesso?</p>
-                                        <p className="!text-[#9bcbb4] text-xs font-black uppercase tracking-widest">Fale com nosso time agora.</p>
+                                        <p className="font-semibold !text-white text-base">Dúvida sobre o acesso?</p>
+                                        <p className="!text-[#9bcbb4] text-xs font-semibold uppercase tracking-widest">Fale com nosso time agora.</p>
                                     </div>
                                 </div>
                             </CardContent>

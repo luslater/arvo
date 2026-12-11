@@ -1465,7 +1465,7 @@ export default function PlanejamentoJornadaPage() {
                                             <Compass size={18} className="text-[#2B6E76]" />
                                             <span>Diagnóstico Complementar · Perfil de Investidor CVM</span>
                                         </div>
-                                        <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#123044]">
+                                        <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#123044]">
                                             Suitability & Tolerância ao Risco
                                         </h2>
                                         <p className="text-sm text-[#5B6B75] mt-1.5 max-w-2xl leading-relaxed">
@@ -1486,7 +1486,7 @@ export default function PlanejamentoJornadaPage() {
                                         {currentStepData.icon}
                                         <span>{currentStepData.status}</span>
                                     </div>
-                                    <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-[#123044]">
+                                    <h2 className="text-2xl sm:text-3xl font-normal tracking-tight text-[#123044]">
                                         {currentStepData.title}
                                     </h2>
                                     <p className="text-sm text-[#5B6B75] mt-1.5 max-w-2xl leading-relaxed">
